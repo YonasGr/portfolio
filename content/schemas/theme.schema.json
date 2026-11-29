@@ -5,7 +5,20 @@
     "$schema": {
       "type": "string"
     },
-    "colors": {
+    "defaultMode": {
+      "default": "system",
+      "type": "string",
+      "enum": [
+        "system",
+        "light",
+        "dark"
+      ]
+    },
+    "allowToggle": {
+      "default": true,
+      "type": "boolean"
+    },
+    "light": {
       "type": "object",
       "properties": {
         "background": {
@@ -24,6 +37,18 @@
           "type": "string",
           "minLength": 1
         },
+        "surfaceSubtle": {
+          "type": "string",
+          "minLength": 1
+        },
+        "surfaceSubtleHover": {
+          "type": "string",
+          "minLength": 1
+        },
+        "surfaceBadgeGlass": {
+          "type": "string",
+          "minLength": 1
+        },
         "surfacePortraitMobile": {
           "type": "string",
           "minLength": 1
@@ -33,6 +58,14 @@
           "minLength": 1
         },
         "surfaceMediaDark": {
+          "type": "string",
+          "minLength": 1
+        },
+        "buttonPrimaryBg": {
+          "type": "string",
+          "minLength": 1
+        },
+        "buttonPrimaryFg": {
           "type": "string",
           "minLength": 1
         },
@@ -56,6 +89,14 @@
           "type": "string",
           "minLength": 1
         },
+        "hoverTint": {
+          "type": "string",
+          "minLength": 1
+        },
+        "codeInlineBg": {
+          "type": "string",
+          "minLength": 1
+        },
         "statusPulse": {
           "type": "string",
           "minLength": 1
@@ -66,14 +107,129 @@
         "surfaceMuted",
         "surfaceCardLight",
         "surfaceCardLightHover",
+        "surfaceSubtle",
+        "surfaceSubtleHover",
+        "surfaceBadgeGlass",
         "surfacePortraitMobile",
         "surfaceDark",
         "surfaceMediaDark",
+        "buttonPrimaryBg",
+        "buttonPrimaryFg",
         "inkPrimary",
         "inkOnDark",
         "borderSubtle",
         "borderHover",
         "borderDarkCard",
+        "hoverTint",
+        "codeInlineBg",
+        "statusPulse"
+      ],
+      "additionalProperties": false
+    },
+    "dark": {
+      "type": "object",
+      "properties": {
+        "background": {
+          "type": "string",
+          "minLength": 1
+        },
+        "surfaceMuted": {
+          "type": "string",
+          "minLength": 1
+        },
+        "surfaceCardLight": {
+          "type": "string",
+          "minLength": 1
+        },
+        "surfaceCardLightHover": {
+          "type": "string",
+          "minLength": 1
+        },
+        "surfaceSubtle": {
+          "type": "string",
+          "minLength": 1
+        },
+        "surfaceSubtleHover": {
+          "type": "string",
+          "minLength": 1
+        },
+        "surfaceBadgeGlass": {
+          "type": "string",
+          "minLength": 1
+        },
+        "surfacePortraitMobile": {
+          "type": "string",
+          "minLength": 1
+        },
+        "surfaceDark": {
+          "type": "string",
+          "minLength": 1
+        },
+        "surfaceMediaDark": {
+          "type": "string",
+          "minLength": 1
+        },
+        "buttonPrimaryBg": {
+          "type": "string",
+          "minLength": 1
+        },
+        "buttonPrimaryFg": {
+          "type": "string",
+          "minLength": 1
+        },
+        "inkPrimary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "inkOnDark": {
+          "type": "string",
+          "minLength": 1
+        },
+        "borderSubtle": {
+          "type": "string",
+          "minLength": 1
+        },
+        "borderHover": {
+          "type": "string",
+          "minLength": 1
+        },
+        "borderDarkCard": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hoverTint": {
+          "type": "string",
+          "minLength": 1
+        },
+        "codeInlineBg": {
+          "type": "string",
+          "minLength": 1
+        },
+        "statusPulse": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "background",
+        "surfaceMuted",
+        "surfaceCardLight",
+        "surfaceCardLightHover",
+        "surfaceSubtle",
+        "surfaceSubtleHover",
+        "surfaceBadgeGlass",
+        "surfacePortraitMobile",
+        "surfaceDark",
+        "surfaceMediaDark",
+        "buttonPrimaryBg",
+        "buttonPrimaryFg",
+        "inkPrimary",
+        "inkOnDark",
+        "borderSubtle",
+        "borderHover",
+        "borderDarkCard",
+        "hoverTint",
+        "codeInlineBg",
         "statusPulse"
       ],
       "additionalProperties": false
@@ -96,12 +252,19 @@
           "type": "number",
           "minimum": 0,
           "maximum": 0.25
+        },
+        "darkNoiseOpacity": {
+          "default": 0.035,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.25
         }
       },
       "required": [
         "enableNoise",
         "heroNoiseOpacity",
-        "sectionNoiseOpacity"
+        "sectionNoiseOpacity",
+        "darkNoiseOpacity"
       ],
       "additionalProperties": false
     },
@@ -159,7 +322,10 @@
     }
   },
   "required": [
-    "colors",
+    "defaultMode",
+    "allowToggle",
+    "light",
+    "dark",
     "texture",
     "typography",
     "motion"

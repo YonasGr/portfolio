@@ -30,7 +30,7 @@ export function FoundationsBlock({ block }: { block: FoundationsData }) {
         </Reveal>
 
         {/* Swiss-Grid Architectural Frame */}
-        <Reveal delay={0.05} className="border border-[var(--theme-border)] rounded-2xl overflow-hidden bg-white/40">
+        <Reveal delay={0.05} className="border border-[var(--theme-border)] rounded-2xl overflow-hidden bg-[var(--theme-card-light)]">
           <div className="grid grid-cols-1 lg:grid-cols-12">
             {/* Left 8-col Philosophy Cell */}
             <div className="lg:col-span-8 p-7 sm:p-10 md:p-12 border-b lg:border-b-0 lg:border-r border-[var(--theme-border)] flex flex-col justify-between gap-10">
@@ -91,7 +91,7 @@ export function FoundationsBlock({ block }: { block: FoundationsData }) {
           </div>
 
           {/* Core Ecosystem Row */}
-          <div className="border-t border-[var(--theme-border)] p-6 sm:p-8 bg-white/30 space-y-6">
+          <div className="border-t border-[var(--theme-border)] p-6 sm:p-8 bg-[var(--theme-hover-tint)] space-y-6">
             <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.26em] text-[var(--theme-ink)]/50">
               <span>{block.ecosystem.label}</span>
               <span>{block.ecosystem.countLabel}</span>
@@ -102,7 +102,7 @@ export function FoundationsBlock({ block }: { block: FoundationsData }) {
                 <div
                   key={tool.name}
                   title={tool.name}
-                  className="group flex flex-col items-center gap-1.5 rounded-xl border border-[var(--theme-border)] bg-white/70 px-2 py-2.5 hover:bg-white hover:border-[var(--theme-border-hover)] transition-all"
+                  className="group flex flex-col items-center gap-1.5 rounded-xl border border-[var(--theme-border)] bg-[var(--theme-card-light)] px-2 py-2.5 hover:bg-[var(--theme-card-light-hover)] hover:border-[var(--theme-border-hover)] transition-all"
                 >
                   <span
                     className="w-7 h-7 rounded-md flex items-center justify-center text-[10px] font-mono font-bold text-white shadow-xs group-hover:scale-105 transition-transform"

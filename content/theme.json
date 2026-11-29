@@ -1,24 +1,56 @@
 {
   "$schema": "./schemas/theme.schema.json",
-  "colors": {
+  "defaultMode": "system",
+  "allowToggle": true,
+  "light": {
     "background": "#f5f4f0",
     "surfaceMuted": "#eeede9",
     "surfaceCardLight": "rgba(255, 255, 255, 0.6)",
     "surfaceCardLightHover": "#ffffff",
+    "surfaceSubtle": "rgba(255, 255, 255, 0.72)",
+    "surfaceSubtleHover": "#ffffff",
+    "surfaceBadgeGlass": "rgba(255, 255, 255, 0.9)",
     "surfacePortraitMobile": "#e8e7e3",
     "surfaceDark": "#111111",
     "surfaceMediaDark": "#0a0a0a",
+    "buttonPrimaryBg": "#111111",
+    "buttonPrimaryFg": "#ffffff",
     "inkPrimary": "#111111",
     "inkOnDark": "#ffffff",
     "borderSubtle": "rgba(0, 0, 0, 0.08)",
     "borderHover": "rgba(0, 0, 0, 0.16)",
     "borderDarkCard": "rgba(255, 255, 255, 0.06)",
+    "hoverTint": "rgba(0, 0, 0, 0.025)",
+    "codeInlineBg": "rgba(0, 0, 0, 0.05)",
+    "statusPulse": "#22c55e"
+  },
+  "dark": {
+    "background": "#0b0b0a",
+    "surfaceMuted": "#121210",
+    "surfaceCardLight": "rgba(255, 255, 255, 0.035)",
+    "surfaceCardLightHover": "rgba(255, 255, 255, 0.075)",
+    "surfaceSubtle": "rgba(255, 255, 255, 0.06)",
+    "surfaceSubtleHover": "rgba(255, 255, 255, 0.12)",
+    "surfaceBadgeGlass": "rgba(22, 22, 20, 0.88)",
+    "surfacePortraitMobile": "#161614",
+    "surfaceDark": "#161614",
+    "surfaceMediaDark": "#090908",
+    "buttonPrimaryBg": "#f2f0eb",
+    "buttonPrimaryFg": "#0b0b0a",
+    "inkPrimary": "#f2f0eb",
+    "inkOnDark": "#f2f0eb",
+    "borderSubtle": "rgba(255, 255, 255, 0.09)",
+    "borderHover": "rgba(255, 255, 255, 0.2)",
+    "borderDarkCard": "rgba(255, 255, 255, 0.1)",
+    "hoverTint": "rgba(255, 255, 255, 0.035)",
+    "codeInlineBg": "rgba(255, 255, 255, 0.08)",
     "statusPulse": "#22c55e"
   },
   "texture": {
     "enableNoise": true,
     "heroNoiseOpacity": 0.025,
-    "sectionNoiseOpacity": 0.05
+    "sectionNoiseOpacity": 0.05,
+    "darkNoiseOpacity": 0.035
   },
   "typography": {
     "displayFont": "outfit",
@@ -30,4 +62,3 @@
     "enableViewTransitions": true
   }
 }
-

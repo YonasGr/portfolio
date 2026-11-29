@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { ArrowUpRight, Copy, FileText, FolderKanban, Globe, Search, X } from 'lucide-react';
+import { ArrowUpRight, Copy, FileText, FolderKanban, Globe, Moon, Search, X } from 'lucide-react';
 
 export interface CommandEntry {
   id: string;
@@ -11,6 +11,7 @@ export interface CommandEntry {
   subtitle?: string;
   href?: string;
   copyValue?: string;
+  themeAction?: 'toggle' | 'light' | 'dark' | 'system';
 }
 
 interface CommandMenuProps {
@@ -61,6 +62,13 @@ export function CommandMenu({ enabled, placeholder, entries }: CommandMenuProps)
   if (!enabled || !open) return null;
 
   async function selectEntry(entry: CommandEntry) {
+    if (entry.themeAction) {
+      window.dispatchEvent(new CustomEvent('portfolio:set-theme', { detail: entry.themeAction }));
+      setOpen(false);
+      setQuery('');
+      return;
+    }
+
     if (entry.copyValue) {
       try {
         await navigator.clipboard.writeText(entry.copyValue);
@@ -87,10 +95,11 @@ export function CommandMenu({ enabled, placeholder, entries }: CommandMenuProps)
     }
   }
 
-  function renderIcon(group: CommandEntry['group']) {
-    if (group === 'Projects') return <FolderKanban className="w-4 h-4 text-white/60" />;
-    if (group === 'Writing') return <FileText className="w-4 h-4 text-white/60" />;
-    if (group === 'Actions') return <Copy className="w-4 h-4 text-white/60" />;
+  function renderIcon(entry: CommandEntry) {
+    if (entry.themeAction) return <Moon className="w-4 h-4 text-white/60" />;
+    if (entry.group === 'Projects') return <FolderKanban className="w-4 h-4 text-white/60" />;
+    if (entry.group === 'Writing') return <FileText className="w-4 h-4 text-white/60" />;
+    if (entry.group === 'Actions') return <Copy className="w-4 h-4 text-white/60" />;
     return <Globe className="w-4 h-4 text-white/60" />;
   }
 
@@ -103,7 +112,7 @@ export function CommandMenu({ enabled, placeholder, entries }: CommandMenuProps)
       onClick={() => setOpen(false)}
     >
       <div
-        className="w-full max-w-xl rounded-2xl border border-white/10 bg-[#111111] text-white shadow-2xl overflow-hidden"
+        className="w-full max-w-xl rounded-2xl border border-white/10 bg-[#141412] text-white shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-3 px-4 py-3.5 border-b border-white/10">
@@ -142,7 +151,7 @@ export function CommandMenu({ enabled, placeholder, entries }: CommandMenuProps)
                 className="w-full flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left hover:bg-white/[0.07] transition-colors cursor-pointer"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  {renderIcon(item.group)}
+                  {renderIcon(item)}
                   <div className="min-w-0">
                     <div className="text-xs font-bold tracking-wide truncate">{item.label}</div>
                     {item.subtitle && (
@@ -162,4 +171,3 @@ export function CommandMenu({ enabled, placeholder, entries }: CommandMenuProps)
     </div>
   );
 }
-

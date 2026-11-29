@@ -9,8 +9,9 @@ import {
   getThemeConfig,
   getWritingList,
 } from '@/lib/content/loader';
-import { buildThemeCssVars } from '@/lib/theme';
+import { buildThemeCssString } from '@/lib/theme';
 import { MotionProvider } from '@/components/providers/MotionProvider';
+import { ThemeProvider } from '@/components/providers/ThemeProvider';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { CommandMenu, type CommandEntry } from '@/components/layout/CommandMenu';
@@ -68,7 +69,8 @@ export default async function RootLayout({
     getCustomPages(),
   ]);
 
-  const themeVars = buildThemeCssVars(theme);
+  const themeCss = buildThemeCssString(theme);
+  const themeInitScript = `(function(){try{var d=document.documentElement;var s=localStorage.getItem('portfolio-theme-mode');var def='${theme.defaultMode}';var m=s==='light'||s==='dark'||s==='system'?s:def;var dark=m==='dark'||(m==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);d.classList.toggle('dark',dark);d.style.colorScheme=dark?'dark':'light';}catch(e){}})();`;
 
   const commandEntries: CommandEntry[] = [
     ...site.navigation.items.map((item) => ({
@@ -101,6 +103,38 @@ export default async function RootLayout({
       subtitle: `${post.publishedAt} · ${post.readingTime}`,
       href: `/writing/${post.slug}`,
     })),
+    ...(theme.allowToggle
+      ? [
+          {
+            id: 'theme-toggle',
+            group: 'Actions' as const,
+            label: 'Theme: Toggle Dark / Light',
+            subtitle: 'Switch between Stone Light and Obsidian Dark',
+            themeAction: 'toggle' as const,
+          },
+          {
+            id: 'theme-dark',
+            group: 'Actions' as const,
+            label: 'Theme: Dark Mode',
+            subtitle: 'Obsidian editorial charcoal',
+            themeAction: 'dark' as const,
+          },
+          {
+            id: 'theme-light',
+            group: 'Actions' as const,
+            label: 'Theme: Light Mode',
+            subtitle: 'Warm editorial stone',
+            themeAction: 'light' as const,
+          },
+          {
+            id: 'theme-system',
+            group: 'Actions' as const,
+            label: 'Theme: Follow System',
+            subtitle: 'Match OS appearance preference',
+            themeAction: 'system' as const,
+          },
+        ]
+      : []),
     {
       id: 'action-copy-email',
       group: 'Actions',
@@ -120,25 +154,30 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${outfit.variable} ${inter.variable} ${jetbrainsMono.variable}`}
-      style={themeVars}
     >
-      <body className="antialiased selection:bg-[var(--theme-dark)] selection:text-white">
-        <MotionProvider enableReveal={theme.motion.enableRevealAnimations}>
-          <Header site={site} />
-          <main id="main" className="min-h-screen">
-            {children}
-          </main>
-          {modal}
-          <Footer site={site} />
-          <CommandMenu
-            enabled={site.navigation.commandMenu.enabled}
-            placeholder={site.navigation.commandMenu.placeholder}
-            entries={commandEntries}
-          />
-        </MotionProvider>
+      <head>
+        <style id="theme-json-vars" dangerouslySetInnerHTML={{ __html: themeCss }} />
+        <script id="theme-init" dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body className="antialiased selection:bg-[var(--theme-btn-bg)] selection:text-[var(--theme-btn-fg)]">
+        <ThemeProvider defaultMode={theme.defaultMode} allowToggle={theme.allowToggle}>
+          <MotionProvider enableReveal={theme.motion.enableRevealAnimations}>
+            <Header site={site} allowThemeToggle={theme.allowToggle} />
+            <main id="main" className="min-h-screen">
+              {children}
+            </main>
+            {modal}
+            <Footer site={site} />
+            <CommandMenu
+              enabled={site.navigation.commandMenu.enabled}
+              placeholder={site.navigation.commandMenu.placeholder}
+              entries={commandEntries}
+            />
+          </MotionProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
 }
-

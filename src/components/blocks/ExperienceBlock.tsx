@@ -29,7 +29,7 @@ export function ExperienceBlock({ id = 'experience', experience }: ExperienceBlo
         <div>
           {experience.entries.map((entry, idx) => (
             <Reveal key={entry.id} delay={idx * 0.04}>
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 py-8 px-3 -mx-3 rounded-xl border-t border-[var(--theme-border)] hover:bg-black/[0.02] transition-colors">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 py-8 px-3 -mx-3 rounded-xl border-t border-[var(--theme-border)] hover:bg-[var(--theme-hover-tint)] transition-colors">
                 <div className="lg:col-span-3">
                   <span className="text-[11px] font-bold italic uppercase tracking-[0.18em] text-[var(--theme-ink)]/50">
                     {entry.period}

@@ -38,10 +38,10 @@ export default async function ContactPage() {
             {contact.direct.map((row) => (
               <div
                 key={row.label}
-                className="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-black/[0.02] px-3 -mx-3 rounded-xl transition-colors"
+                className="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[var(--theme-hover-tint)] px-3 -mx-3 rounded-xl transition-colors"
               >
                 <div className="flex items-center gap-4">
-                  <span className="w-10 h-10 rounded-xl bg-[var(--theme-dark)] text-white flex items-center justify-center shrink-0">
+                  <span className="w-10 h-10 rounded-xl bg-[var(--theme-btn-bg)] text-[var(--theme-btn-fg)] flex items-center justify-center shrink-0">
                     <DomainIcon name={row.icon} className="w-4 h-4" />
                   </span>
                   <div>
@@ -58,7 +58,7 @@ export default async function ContactPage() {
                     <CopyButton
                       value={row.copyValue}
                       label={`Copy ${row.label}`}
-                      className="w-9 h-9 border-[var(--theme-border)] bg-white/80 text-[var(--theme-ink)]/70 hover:text-[var(--theme-ink)]"
+                      className="w-9 h-9 border-[var(--theme-border)] bg-[var(--theme-subtle)] text-[var(--theme-ink)]/70 hover:text-[var(--theme-ink)] hover:bg-[var(--theme-subtle-hover)]"
                     />
                   )}
                   {row.href && (
@@ -66,7 +66,7 @@ export default async function ContactPage() {
                       href={row.href}
                       target={row.href.startsWith('http') ? '_blank' : undefined}
                       rel={row.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--theme-dark)] px-4 py-2 text-xs font-bold text-white hover:opacity-90"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--theme-btn-bg)] px-4 py-2 text-xs font-bold text-[var(--theme-btn-fg)] hover:opacity-90"
                     >
                       <span>Open</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
@@ -87,7 +87,7 @@ export default async function ContactPage() {
             {site.socials.map((social) => (
               <div
                 key={social.id}
-                className="py-4 flex items-center justify-between gap-4 hover:bg-black/[0.02] px-3 -mx-3 rounded-xl transition-colors"
+                className="py-4 flex items-center justify-between gap-4 hover:bg-[var(--theme-hover-tint)] px-3 -mx-3 rounded-xl transition-colors"
               >
                 <div className="flex items-center gap-3.5 min-w-0">
                   <span
@@ -107,14 +107,14 @@ export default async function ContactPage() {
                   <CopyButton
                     value={social.handle}
                     label={`Copy ${social.name}`}
-                    className="w-8 h-8 border-[var(--theme-border)] bg-white/80 text-[var(--theme-ink)]/65"
+                    className="w-8 h-8 border-[var(--theme-border)] bg-[var(--theme-subtle)] text-[var(--theme-ink)]/65 hover:bg-[var(--theme-subtle-hover)]"
                   />
                   <a
                     href={social.url}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Open ${social.name}`}
-                    className="w-8 h-8 rounded-lg border border-[var(--theme-border)] bg-white/80 flex items-center justify-center text-[var(--theme-ink)]/70 hover:bg-[var(--theme-dark)] hover:text-white transition-colors"
+                    className="w-8 h-8 rounded-lg border border-[var(--theme-border)] bg-[var(--theme-subtle)] flex items-center justify-center text-[var(--theme-ink)]/70 hover:bg-[var(--theme-btn-bg)] hover:text-[var(--theme-btn-fg)] transition-colors"
                   >
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </a>

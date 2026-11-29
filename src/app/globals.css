@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
   --font-sans: var(--font-display-active, var(--font-outfit)), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -11,14 +12,21 @@
   --theme-surface-muted: #eeede9;
   --theme-card-light: rgba(255, 255, 255, 0.6);
   --theme-card-light-hover: #ffffff;
+  --theme-subtle: rgba(255, 255, 255, 0.72);
+  --theme-subtle-hover: #ffffff;
+  --theme-badge-glass: rgba(255, 255, 255, 0.9);
   --theme-portrait-mobile: #e8e7e3;
   --theme-dark: #111111;
   --theme-media-dark: #0a0a0a;
+  --theme-btn-bg: #111111;
+  --theme-btn-fg: #ffffff;
   --theme-ink: #111111;
   --theme-ink-dark: #ffffff;
   --theme-border: rgba(0, 0, 0, 0.08);
   --theme-border-hover: rgba(0, 0, 0, 0.16);
   --theme-border-dark-card: rgba(255, 255, 255, 0.06);
+  --theme-hover-tint: rgba(0, 0, 0, 0.025);
+  --theme-code-inline: rgba(0, 0, 0, 0.05);
   --theme-status-pulse: #22c55e;
   --theme-hero-noise: 0.025;
   --theme-section-noise: 0.05;
@@ -41,12 +49,17 @@ body {
   color: var(--theme-ink);
   font-family: var(--font-body-active, var(--font-outfit)), var(--font-inter), system-ui, sans-serif;
   overflow-x: hidden;
+  transition: background-color 220ms ease, color 220ms ease;
 }
 
 .noise-overlay {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-repeat: repeat;
   background-size: 180px 180px;
+}
+
+html.dark .noise-overlay {
+  filter: invert(1);
 }
 
 .text-stroke-ink {
@@ -61,7 +74,6 @@ body {
   }
 }
 
-/* Native React ViewTransition polish */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation-duration: 240ms;

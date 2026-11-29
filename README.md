@@ -9,7 +9,7 @@ Every piece of copy, theme styling, project, service, milestone, essay, and dyna
 | File / Directory | Controls |
 | --- | --- |
 | `content/site.json` | Wordmark, bio metadata, header/footer links, socials, SEO, `⌘K` command menu |
-| `content/theme.json` | Warm-stone & carbon color tokens, fractal grain opacity, font assignments, motion switches |
+| `content/theme.json` | Dual `light` & `dark` palettes, `defaultMode` (`system`/`light`/`dark`), fractal grain opacity, fonts, and motion toggles |
 | `content/pages/home.json` | Ordered homepage section blocks (`hero`, `foundations`, `services`, `experience`, `projects`, `personal-pulse`, `contact`, plus custom blocks) |
 | `content/services.json` | Capabilities rows, modal deliverables, stat cards, and CTA banner |
 | `content/experience.json` | Career & education milestones |

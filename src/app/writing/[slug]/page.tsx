@@ -135,7 +135,7 @@ export default async function WritingArticlePage({
             {post.tags.map((tag) => (
               <span
                 key={tag}
-                className="rounded-full border border-[var(--theme-border)] bg-white/60 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[var(--theme-ink)]/75"
+                className="rounded-full border border-[var(--theme-border)] bg-[var(--theme-subtle)] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[var(--theme-ink)]/75"
               >
                 {tag}
               </span>

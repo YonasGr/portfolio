@@ -5,13 +5,15 @@ import Link from 'next/link';
 import { Menu, Search, X } from 'lucide-react';
 import type { SiteConfig } from '@/lib/content/schemas';
 import { BrandIcon } from '@/components/ui/BrandIcon';
+import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { cn } from '@/lib/utils';
 
 interface HeaderProps {
   site: SiteConfig;
+  allowThemeToggle?: boolean;
 }
 
-export function Header({ site }: HeaderProps) {
+export function Header({ site, allowThemeToggle = true }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -32,7 +34,7 @@ export function Header({ site }: HeaderProps) {
     <>
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:rounded-md focus:bg-[var(--theme-dark)] focus:px-4 focus:py-2 focus:text-xs focus:font-bold focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:rounded-md focus:bg-[var(--theme-btn-bg)] focus:px-4 focus:py-2 focus:text-xs focus:font-bold focus:text-[var(--theme-btn-fg)]"
       >
         {site.navigation.skipLabel}
       </a>
@@ -41,7 +43,7 @@ export function Header({ site }: HeaderProps) {
         className={cn(
           'fixed top-0 left-0 right-0 z-[100] px-4 sm:px-6 md:px-12 py-4 md:py-5 transition-all duration-500',
           scrolled
-            ? 'bg-[var(--theme-bg)]/95 backdrop-blur-md shadow-[0_1px_0_rgba(0,0,0,0.06)]'
+            ? 'bg-[var(--theme-bg)]/92 backdrop-blur-md shadow-[0_1px_0_var(--theme-border)]'
             : 'bg-transparent'
         )}
       >
@@ -57,8 +59,8 @@ export function Header({ site }: HeaderProps) {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-6 lg:gap-8">
-            <nav aria-label="Primary navigation" className="flex items-center gap-5 lg:gap-7">
+          <div className="hidden md:flex items-center gap-5 lg:gap-7">
+            <nav aria-label="Primary navigation" className="flex items-center gap-5 lg:gap-6">
               {site.navigation.items.map((item) => (
                 <Link
                   key={item.href}
@@ -87,34 +89,39 @@ export function Header({ site }: HeaderProps) {
               ))}
             </div>
 
-            {site.navigation.commandMenu.enabled && (
-              <button
-                type="button"
-                onClick={openCommandMenu}
-                aria-label="Open quick command menu"
-                className="inline-flex items-center gap-1.5 rounded-md border border-[var(--theme-border)] bg-white/50 px-2.5 py-1.5 text-[11px] font-mono font-semibold text-[var(--theme-ink)]/70 hover:bg-white hover:text-[var(--theme-ink)] transition-colors cursor-pointer"
-              >
-                <Search className="w-3 h-3" />
-                <span>{site.navigation.commandMenu.shortcutHint}</span>
-              </button>
-            )}
+            <div className="flex items-center gap-2">
+              {allowThemeToggle && <ThemeToggle className="h-8 w-8" />}
 
-            <a
-              href={site.navigation.cta.href}
-              className="rounded-md bg-[var(--theme-dark)] px-5 py-2.5 text-xs font-bold tracking-wide text-[var(--theme-ink-dark)] hover:opacity-90 active:scale-95 transition-all"
-            >
-              {site.navigation.cta.label}
-            </a>
+              {site.navigation.commandMenu.enabled && (
+                <button
+                  type="button"
+                  onClick={openCommandMenu}
+                  aria-label="Open quick command menu"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[var(--theme-border)] bg-[var(--theme-subtle)] px-2.5 text-[11px] font-mono font-semibold text-[var(--theme-ink)]/70 hover:bg-[var(--theme-subtle-hover)] hover:text-[var(--theme-ink)] transition-colors cursor-pointer"
+                >
+                  <Search className="w-3 h-3" />
+                  <span>{site.navigation.commandMenu.shortcutHint}</span>
+                </button>
+              )}
+
+              <a
+                href={site.navigation.cta.href}
+                className="rounded-md bg-[var(--theme-btn-bg)] px-5 py-2 text-xs font-bold tracking-wide text-[var(--theme-btn-fg)] hover:opacity-90 active:scale-95 transition-all"
+              >
+                {site.navigation.cta.label}
+              </a>
+            </div>
           </div>
 
           {/* Mobile Controls */}
           <div className="flex md:hidden items-center gap-2">
+            {allowThemeToggle && <ThemeToggle className="w-9 h-9" />}
             {site.navigation.commandMenu.enabled && (
               <button
                 type="button"
                 onClick={openCommandMenu}
                 aria-label="Open search menu"
-                className="p-2 rounded-md border border-[var(--theme-border)] bg-white/60 text-[var(--theme-ink)]"
+                className="p-2 rounded-md border border-[var(--theme-border)] bg-[var(--theme-subtle)] text-[var(--theme-ink)]"
               >
                 <Search className="w-4 h-4" />
               </button>
@@ -124,7 +131,7 @@ export function Header({ site }: HeaderProps) {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label="Toggle menu"
               aria-expanded={mobileOpen}
-              className="p-2 rounded-md border border-[var(--theme-border)] bg-white/60 text-[var(--theme-ink)]"
+              className="p-2 rounded-md border border-[var(--theme-border)] bg-[var(--theme-subtle)] text-[var(--theme-ink)]"
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -140,7 +147,7 @@ export function Header({ site }: HeaderProps) {
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="rounded-xl border border-[var(--theme-border)] bg-white/60 px-4 py-3 text-sm font-bold text-[var(--theme-ink)]"
+                  className="rounded-xl border border-[var(--theme-border)] bg-[var(--theme-subtle)] px-4 py-3 text-sm font-bold text-[var(--theme-ink)]"
                 >
                   {item.label}
                 </Link>
@@ -148,14 +155,14 @@ export function Header({ site }: HeaderProps) {
               <Link
                 href="/now"
                 onClick={() => setMobileOpen(false)}
-                className="rounded-xl border border-[var(--theme-border)] bg-white/60 px-4 py-3 text-sm font-bold text-[var(--theme-ink)]"
+                className="rounded-xl border border-[var(--theme-border)] bg-[var(--theme-subtle)] px-4 py-3 text-sm font-bold text-[var(--theme-ink)]"
               >
                 Now
               </Link>
               <Link
                 href="/lab"
                 onClick={() => setMobileOpen(false)}
-                className="rounded-xl border border-[var(--theme-border)] bg-white/60 px-4 py-3 text-sm font-bold text-[var(--theme-ink)]"
+                className="rounded-xl border border-[var(--theme-border)] bg-[var(--theme-subtle)] px-4 py-3 text-sm font-bold text-[var(--theme-ink)]"
               >
                 Lab
               </Link>
@@ -179,7 +186,7 @@ export function Header({ site }: HeaderProps) {
               <a
                 href={site.navigation.cta.href}
                 onClick={() => setMobileOpen(false)}
-                className="rounded-md bg-[var(--theme-dark)] px-4 py-2 text-xs font-bold text-white"
+                className="rounded-md bg-[var(--theme-btn-bg)] px-4 py-2 text-xs font-bold text-[var(--theme-btn-fg)]"
               >
                 {site.navigation.cta.label}
               </a>
@@ -190,4 +197,3 @@ export function Header({ site }: HeaderProps) {
     </>
   );
 }
-

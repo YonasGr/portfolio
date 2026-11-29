@@ -79,7 +79,7 @@ export function ServicesBlock({ id = 'services', services }: ServicesBlockProps)
                           {item.title}
                         </h3>
                         {item.popular && (
-                          <span className="rounded-full bg-[var(--theme-ink)]/8 px-2.5 py-0.5 text-[9px] font-black uppercase tracking-[0.18em] text-[var(--theme-ink)]/65">
+                          <span className="rounded-full bg-[var(--theme-code-inline)] px-2.5 py-0.5 text-[9px] font-black uppercase tracking-[0.18em] text-[var(--theme-ink)]/65">
                             POPULAR
                           </span>
                         )}
@@ -93,7 +93,7 @@ export function ServicesBlock({ id = 'services', services }: ServicesBlockProps)
                   </p>
 
                   <div className="hidden md:flex md:col-span-1 justify-end">
-                    <span className="w-9 h-9 rounded-lg border border-[var(--theme-border)] flex items-center justify-center text-[var(--theme-ink)]/55 group-hover:bg-[var(--theme-dark)] group-hover:text-white group-hover:border-transparent transition-colors">
+                    <span className="w-9 h-9 rounded-lg border border-[var(--theme-border)] flex items-center justify-center text-[var(--theme-ink)]/55 group-hover:bg-[var(--theme-btn-bg)] group-hover:text-[var(--theme-btn-fg)] group-hover:border-transparent transition-colors">
                       <ArrowRight className="w-4 h-4" />
                     </span>
                   </div>
@@ -122,7 +122,7 @@ export function ServicesBlock({ id = 'services', services }: ServicesBlockProps)
 
         {/* Dark CTA Banner */}
         <Reveal>
-          <div className="rounded-2xl bg-[var(--theme-dark)] text-[var(--theme-ink-dark)] p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="rounded-2xl bg-[var(--theme-dark)] text-[var(--theme-ink-dark)] border border-[var(--theme-border-dark-card)] p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-2 max-w-xl">
               <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-white/50">
                 {services.ctaBanner.eyebrow}

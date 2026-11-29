@@ -86,7 +86,7 @@ export function PersonalPulseBlock({
 
           {/* Right: Dark Now + Lab Card */}
           <Reveal delay={0.1} className="lg:col-span-5">
-            <div className="h-full rounded-2xl bg-[var(--theme-dark)] text-white p-6 sm:p-8 flex flex-col justify-between gap-6">
+            <div className="h-full rounded-2xl bg-[var(--theme-dark)] text-white border border-[var(--theme-border-dark-card)] p-6 sm:p-8 flex flex-col justify-between gap-6">
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <span className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.22em] text-white/55">

@@ -24,7 +24,7 @@ export default async function WritingIndexPage() {
           </h1>
           <p className="text-sm sm:text-base text-[var(--theme-ink)]/70 max-w-2xl leading-relaxed">
             Essays and technical notes rendered directly from typed JSON blocks inside{' '}
-            <code className="font-mono text-xs bg-black/5 px-1.5 py-0.5 rounded">
+            <code className="font-mono text-xs bg-[var(--theme-code-inline)] px-1.5 py-0.5 rounded">
               content/writing/*.json
             </code>
             .
@@ -36,7 +36,7 @@ export default async function WritingIndexPage() {
             <Reveal key={post.slug} delay={idx * 0.04}>
               <Link
                 href={`/writing/${post.slug}`}
-                className="group block py-8 px-3 -mx-3 rounded-xl hover:bg-black/[0.02] transition-colors"
+                className="group block py-8 px-3 -mx-3 rounded-xl hover:bg-[var(--theme-hover-tint)] transition-colors"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono uppercase tracking-[0.18em] text-[var(--theme-ink)]/50">
                   <span>{post.publishedAt}</span>
@@ -53,7 +53,7 @@ export default async function WritingIndexPage() {
                     {post.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-full border border-[var(--theme-border)] bg-white/60 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[var(--theme-ink)]/70"
+                        className="rounded-full border border-[var(--theme-border)] bg-[var(--theme-subtle)] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[var(--theme-ink)]/70"
                       >
                         {tag}
                       </span>

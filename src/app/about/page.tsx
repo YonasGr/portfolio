@@ -48,19 +48,19 @@ export default async function AboutPage() {
               <a
                 href={site.identity.cvUrl}
                 download
-                className="inline-flex items-center gap-2 rounded-md bg-[var(--theme-dark)] px-5 py-3 text-xs font-bold text-white hover:opacity-90"
+                className="inline-flex items-center gap-2 rounded-md bg-[var(--theme-btn-bg)] px-5 py-3 text-xs font-bold text-[var(--theme-btn-fg)] hover:opacity-90"
               >
                 <span>{site.identity.cvLabel}</span>
                 <ArrowDown className="w-3.5 h-3.5" />
               </a>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 rounded-md border border-[var(--theme-border)] bg-white/70 px-5 py-3 text-xs font-bold text-[var(--theme-ink)] hover:bg-white"
+                className="inline-flex items-center gap-2 rounded-md border border-[var(--theme-border)] bg-[var(--theme-subtle)] px-5 py-3 text-xs font-bold text-[var(--theme-ink)] hover:bg-[var(--theme-subtle-hover)]"
               >
                 <span>{site.navigation.cta.label}</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </Link>
-              <span className="inline-flex items-center gap-2 rounded-full border border-[var(--theme-border)] bg-white/60 px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--theme-ink)]/75">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[var(--theme-border)] bg-[var(--theme-subtle)] px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--theme-ink)]/75">
                 <span
                   className="w-2 h-2 rounded-full animate-pulse"
                   style={{ backgroundColor: 'var(--theme-status-pulse)' }}
@@ -80,7 +80,7 @@ export default async function AboutPage() {
                 sizes="(min-width: 1024px) 480px, 100vw"
                 className="object-cover"
               />
-              <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full bg-white/90 backdrop-blur-sm border border-[var(--theme-border)] px-3.5 py-1.5 text-[10px] font-black uppercase tracking-[0.18em] text-[var(--theme-ink)]">
+              <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full bg-[var(--theme-badge-glass)] backdrop-blur-sm border border-[var(--theme-border)] px-3.5 py-1.5 text-[10px] font-black uppercase tracking-[0.18em] text-[var(--theme-ink)]">
                 <MapPin className="w-3 h-3" />
                 {about.portrait.badge}
               </span>
@@ -152,7 +152,7 @@ export default async function AboutPage() {
                         <span className="font-bold text-sm text-[var(--theme-ink)]">
                           {skill.name}
                         </span>
-                        <span className="rounded-full bg-[var(--theme-ink)]/8 px-2.5 py-0.5 text-[10px] font-mono uppercase tracking-wider text-[var(--theme-ink)]/65">
+                        <span className="rounded-full bg-[var(--theme-code-inline)] px-2.5 py-0.5 text-[10px] font-mono uppercase tracking-wider text-[var(--theme-ink)]/65">
                           {skill.tier}
                         </span>
                       </div>
@@ -243,7 +243,7 @@ export default async function AboutPage() {
 
       {/* Personal Sketchbook & Links Banner */}
       <section className="px-4 sm:px-6 md:px-12 py-20 border-b border-[var(--theme-border)]">
-        <div className="max-w-7xl mx-auto rounded-[2rem] border border-[var(--theme-border)] bg-white/50 overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center">
+        <div className="max-w-7xl mx-auto rounded-[2rem] border border-[var(--theme-border)] bg-[var(--theme-card-light)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center">
           <div className="lg:col-span-7 p-8 sm:p-12 space-y-5">
             <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[var(--theme-ink)]/50">
               {about.personalBanner.eyebrow}
@@ -259,7 +259,7 @@ export default async function AboutPage() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--theme-dark)] px-4 py-2.5 text-xs font-bold text-white hover:opacity-90"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--theme-btn-bg)] px-4 py-2.5 text-xs font-bold text-[var(--theme-btn-fg)] hover:opacity-90"
                 >
                   <span>{link.label}</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />

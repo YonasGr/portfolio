@@ -17,8 +17,8 @@ export default async function OpenGraphImage() {
           flexDirection: 'column',
           justifyContent: 'space-between',
           padding: '64px',
-          backgroundColor: theme.colors.background,
-          color: theme.colors.inkPrimary,
+          backgroundColor: theme.light.background,
+          color: theme.light.inkPrimary,
           fontFamily: 'sans-serif',
         }}
       >

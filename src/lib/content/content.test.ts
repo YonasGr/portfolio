@@ -4,7 +4,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { createContentLoaders, readValidatedJson } from './loader';
 import { ProjectSchema } from './schemas';
-import { buildThemeCssVars } from '../theme';
+import { buildThemeCssString } from '../theme';
 
 describe('JSON Content Architecture', () => {
   it('validates all production content JSON files without errors', async () => {
@@ -26,7 +26,8 @@ describe('JSON Content Architecture', () => {
       ]);
 
     expect(site.identity.fullName).toBe('Yonas Girma');
-    expect(theme.colors.background).toBe('#f5f4f0');
+    expect(theme.light.background).toBe('#f5f4f0');
+    expect(theme.dark.background).toBe('#0b0b0a');
     expect(home.blocks.length).toBeGreaterThanOrEqual(7);
     expect(services.items.length).toBe(6);
     expect(experience.entries.length).toBe(4);
@@ -105,18 +106,21 @@ describe('JSON Content Architecture', () => {
     }
   });
 
-  it('builds theme CSS custom properties with noise toggle', async () => {
+  it('builds theme CSS custom properties for light and dark modes with noise toggle', async () => {
     const loaders = createContentLoaders(path.join(process.cwd(), 'content'));
     const theme = await loaders.getThemeConfig();
-    const vars = buildThemeCssVars(theme) as Record<string, string>;
-    expect(vars['--theme-bg']).toBe('#f5f4f0');
-    expect(vars['--theme-hero-noise']).toBe('0.025');
+    const css = buildThemeCssString(theme);
+    expect(css).toContain(':root { color-scheme: light;');
+    expect(css).toContain('--theme-bg: #f5f4f0;');
+    expect(css).toContain('html.dark { color-scheme: dark;');
+    expect(css).toContain('--theme-bg: #0b0b0a;');
+    expect(css).toContain('--theme-hero-noise: 0.025;');
 
-    const noNoiseVars = buildThemeCssVars({
+    const noNoiseCss = buildThemeCssString({
       ...theme,
       texture: { ...theme.texture, enableNoise: false },
-    }) as Record<string, string>;
-    expect(noNoiseVars['--theme-hero-noise']).toBe('0');
+    });
+    expect(noNoiseCss).toContain('--theme-hero-noise: 0;');
   });
 });
 

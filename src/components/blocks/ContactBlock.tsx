@@ -92,7 +92,7 @@ export function ContactBlock({
               <Reveal key={item.label} delay={idx * 0.04}>
                 <div className="rounded-2xl border border-[var(--theme-border)] bg-[var(--theme-card-light)] hover:bg-[var(--theme-card-light-hover)] p-4 flex items-center justify-between gap-3 transition-colors">
                   <div className="flex items-center gap-3.5 min-w-0">
-                    <span className="w-10 h-10 rounded-xl bg-[var(--theme-dark)] text-white flex items-center justify-center shrink-0">
+                    <span className="w-10 h-10 rounded-xl bg-[var(--theme-btn-bg)] text-[var(--theme-btn-fg)] flex items-center justify-center shrink-0">
                       <DomainIcon name={item.icon} className="w-4 h-4" />
                     </span>
                     <div className="min-w-0">
@@ -117,7 +117,7 @@ export function ContactBlock({
                     <CopyButton
                       value={item.copyValue}
                       label={`Copy ${item.label}`}
-                      className="w-8 h-8 border-[var(--theme-border)] bg-white/80 text-[var(--theme-ink)]/65 hover:text-[var(--theme-ink)] shrink-0"
+                      className="w-8 h-8 border-[var(--theme-border)] bg-[var(--theme-subtle)] text-[var(--theme-ink)]/65 hover:text-[var(--theme-ink)] hover:bg-[var(--theme-subtle-hover)] shrink-0"
                     />
                   )}
                 </div>
@@ -125,7 +125,7 @@ export function ContactBlock({
             ))}
 
             <Reveal delay={0.12}>
-              <div className="rounded-2xl bg-[var(--theme-dark)] text-white p-6 space-y-4">
+              <div className="rounded-2xl bg-[var(--theme-dark)] text-white border border-[var(--theme-border-dark-card)] p-6 space-y-4">
                 <div className="inline-flex items-center gap-2">
                   <span
                     className="w-2 h-2 rounded-full animate-pulse"
