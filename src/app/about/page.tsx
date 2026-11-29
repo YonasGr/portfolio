@@ -5,6 +5,7 @@ import { ArrowDown, ArrowUpRight, MapPin } from 'lucide-react';
 import { getAbout, getExperience, getSiteConfig } from '@/lib/content/loader';
 import { FaqAccordion } from '@/components/about/FaqAccordion';
 import { Reveal } from '@/components/ui/Reveal';
+import { TechIcon } from '@/components/ui/TechIcon';
 
 export const metadata: Metadata = {
   title: 'About',
@@ -142,23 +143,28 @@ export default async function AboutPage() {
                   </h3>
                   <p className="text-xs text-[var(--theme-ink)]/55">{cat.description}</p>
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
                   {cat.skills.map((skill) => (
                     <div
                       key={skill.name}
-                      className="rounded-2xl border border-[var(--theme-border)] bg-[var(--theme-card-light)] p-5 space-y-1.5"
+                      className="group rounded-2xl border border-[var(--theme-border)] bg-[var(--theme-card-light)] hover:bg-[var(--theme-card-light-hover)] hover:border-[var(--theme-border-hover)] p-5 flex items-start gap-4 transition-all"
                     >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-bold text-sm text-[var(--theme-ink)]">
-                          {skill.name}
-                        </span>
-                        <span className="rounded-full bg-[var(--theme-code-inline)] px-2.5 py-0.5 text-[10px] font-mono uppercase tracking-wider text-[var(--theme-ink)]/65">
-                          {skill.tier}
-                        </span>
+                      <div className="w-11 h-11 rounded-xl border border-[var(--theme-border)] bg-[var(--theme-subtle)] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-200">
+                        <TechIcon name={skill.icon} label={skill.name} className="w-6 h-6" />
                       </div>
-                      <p className="text-xs text-[var(--theme-ink)]/65 leading-relaxed">
-                        {skill.detail}
-                      </p>
+                      <div className="min-w-0 flex-1 space-y-1.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-bold text-sm text-[var(--theme-ink)] truncate">
+                            {skill.name}
+                          </span>
+                          <span className="rounded-full bg-[var(--theme-code-inline)] px-2.5 py-0.5 text-[10px] font-mono uppercase tracking-wider text-[var(--theme-ink)]/65 shrink-0">
+                            {skill.tier}
+                          </span>
+                        </div>
+                        <p className="text-xs text-[var(--theme-ink)]/65 leading-relaxed">
+                          {skill.detail}
+                        </p>
+                      </div>
                     </div>
                   ))}
                 </div>

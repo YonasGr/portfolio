@@ -3,6 +3,7 @@ import { ArrowUpRight, ShieldCheck, Zap } from 'lucide-react';
 import type { z } from 'zod';
 import type { FoundationsBlockSchema } from '@/lib/content/schemas';
 import { Reveal } from '@/components/ui/Reveal';
+import { TechIcon } from '@/components/ui/TechIcon';
 
 type FoundationsData = z.infer<typeof FoundationsBlockSchema>;
 
@@ -102,18 +103,12 @@ export function FoundationsBlock({ block }: { block: FoundationsData }) {
                 <div
                   key={tool.name}
                   title={tool.name}
-                  className="group flex flex-col items-center gap-1.5 rounded-xl border border-[var(--theme-border)] bg-[var(--theme-card-light)] px-2 py-2.5 hover:bg-[var(--theme-card-light-hover)] hover:border-[var(--theme-border-hover)] transition-all"
+                  className="group flex flex-col items-center gap-2 rounded-xl border border-[var(--theme-border)] bg-[var(--theme-card-light)] px-2 py-3 hover:bg-[var(--theme-card-light-hover)] hover:border-[var(--theme-border-hover)] transition-all"
                 >
-                  <span
-                    className="w-7 h-7 rounded-md flex items-center justify-center text-[10px] font-mono font-bold text-white shadow-xs group-hover:scale-105 transition-transform"
-                    style={{
-                      backgroundColor: tool.accent,
-                      color: tool.accent.toUpperCase() === '#F7DF1E' ? '#111111' : '#ffffff',
-                    }}
-                  >
-                    {tool.short}
-                  </span>
-                  <span className="text-[9px] font-bold text-[var(--theme-ink)]/65 truncate max-w-full">
+                  <div className="w-9 h-9 rounded-lg flex items-center justify-center bg-[var(--theme-hover-tint)] group-hover:scale-110 transition-transform duration-200">
+                    <TechIcon name={tool.icon} label={tool.name} className="w-6 h-6" />
+                  </div>
+                  <span className="text-[10px] font-bold text-[var(--theme-ink)]/75 truncate max-w-full">
                     {tool.name}
                   </span>
                 </div>

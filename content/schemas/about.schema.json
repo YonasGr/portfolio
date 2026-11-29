@@ -127,6 +127,10 @@
                   "type": "string",
                   "minLength": 1
                 },
+                "icon": {
+                  "type": "string",
+                  "minLength": 1
+                },
                 "tier": {
                   "type": "string",
                   "minLength": 1
@@ -138,6 +142,7 @@
               },
               "required": [
                 "name",
+                "icon",
                 "tier",
                 "detail"
               ],

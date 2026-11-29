@@ -39,38 +39,49 @@
     {
       "id": "languages",
       "title": "Core Languages",
-      "description": "Primary languages for full-stack systems, type safety, and native tooling.",
+      "description": "Primary programming languages for full-stack systems, type safety, and native performance.",
       "skills": [
-        { "name": "TypeScript", "tier": "Daily Driver", "detail": "Strict generics & end-to-end contracts" },
-        { "name": "JavaScript", "tier": "Daily Driver", "detail": "ESNext, Web APIs & runtime performance" },
-        { "name": "Python", "tier": "Advanced", "detail": "FastAPI services & AI/ML pipelines" },
-        { "name": "Go", "tier": "Proficient", "detail": "Concurrent microservices & CLI tools" },
-        { "name": "Rust", "tier": "Proficient", "detail": "High-speed systems & developer tooling" },
-        { "name": "C++ / C#", "tier": "Proficient", "detail": "Algorithms, systems logic & OOP" }
+        { "name": "TypeScript", "icon": "typescript", "tier": "Daily Driver", "detail": "Strict generics, discriminated unions & end-to-end contracts" },
+        { "name": "JavaScript", "icon": "javascript", "tier": "Daily Driver", "detail": "ESNext, async runtime optimization & Web APIs" },
+        { "name": "Python", "icon": "python", "tier": "Advanced", "detail": "FastAPI services, automation & AI/ML model pipelines" },
+        { "name": "Go", "icon": "go", "tier": "Proficient", "detail": "Concurrent microservices, goroutines & network tooling" },
+        { "name": "Rust", "icon": "rust", "tier": "Proficient", "detail": "Memory-safe native CLI binaries & high-speed systems" },
+        { "name": "C++", "icon": "cplusplus", "tier": "Proficient", "detail": "Data structures, algorithms & systems benchmarking" },
+        { "name": "C#", "icon": "csharp", "tier": "Proficient", "detail": "Object-oriented architectures & .NET tooling" },
+        { "name": "Dart", "icon": "dart", "tier": "Proficient", "detail": "Typed async mobile state & Flutter UI engineering" },
+        { "name": "SQL", "icon": "sql", "tier": "Daily Driver", "detail": "Relational modeling, query tuning & indexing strategies" }
       ]
     },
     {
       "id": "frontend-mobile",
       "title": "Frontend, Creative & Mobile",
-      "description": "UI systems, interactive 3D rendering, and cross-platform mobile clients.",
+      "description": "Interactive user interfaces, 3D WebGL pipelines, and cross-platform mobile clients.",
       "skills": [
-        { "name": "React & Next.js 16", "tier": "Daily Driver", "detail": "App Router, RSC, View Transitions" },
-        { "name": "Tailwind CSS v4", "tier": "Daily Driver", "detail": "Design tokens & Swiss-grid precision" },
-        { "name": "Three.js / WebGL", "tier": "Creative Tech", "detail": "Custom GLSL shaders & 60 FPS PBR" },
-        { "name": "React Native & Expo", "tier": "Daily Driver", "detail": "Offline-first sync & native bridges" },
-        { "name": "Flutter", "tier": "Proficient", "detail": "Cross-platform Dart UI engineering" }
+        { "name": "React", "icon": "react", "tier": "Daily Driver", "detail": "React 19 hooks, concurrent rendering & composable UI" },
+        { "name": "Next.js", "icon": "nextjs", "tier": "Daily Driver", "detail": "App Router, Server Components, View Transitions & RSC" },
+        { "name": "Tailwind CSS", "icon": "tailwindcss", "tier": "Daily Driver", "detail": "v4 @theme design tokens & Swiss-grid precision" },
+        { "name": "Three.js / WebGL", "icon": "threejs", "tier": "Creative Tech", "detail": "Custom GLSL shaders, Draco LOD & 60 FPS configurators" },
+        { "name": "React Native", "icon": "react-native", "tier": "Daily Driver", "detail": "Expo mobile apps, SQLite offline-first delta sync" },
+        { "name": "Flutter", "icon": "flutter", "tier": "Proficient", "detail": "Cross-platform iOS & Android UI with BLoC architecture" }
       ]
     },
     {
       "id": "backend-infra",
       "title": "Backend, Data & DevOps",
-      "description": "Durable persistence, caching, real-time transport, and CI/CD automation.",
+      "description": "Scalable server APIs, relational/in-memory stores, CI/CD automation, and design workflows.",
       "skills": [
-        { "name": "Node.js & FastAPI", "tier": "Daily Driver", "detail": "REST, GraphQL, WebSockets & WebRTC" },
-        { "name": "PostgreSQL & Supabase", "tier": "Daily Driver", "detail": "Indexing, RLS & relational design" },
-        { "name": "Redis", "tier": "Advanced", "detail": "Streams, caching & distributed locks" },
-        { "name": "Docker & CI/CD", "tier": "Advanced", "detail": "Containers, GitHub Actions & Vercel" },
-        { "name": "Jest & Playwright", "tier": "Advanced", "detail": "Automated unit & E2E verification" }
+        { "name": "Node.js", "icon": "nodejs", "tier": "Daily Driver", "detail": "REST/GraphQL, WebSockets, WebRTC & streaming I/O" },
+        { "name": "FastAPI", "icon": "fastapi", "tier": "Advanced", "detail": "High-performance async Python APIs & Pydantic schemas" },
+        { "name": "PostgreSQL", "icon": "postgresql", "tier": "Daily Driver", "detail": "Indexed schemas, RLS policies & transactional durability" },
+        { "name": "Supabase", "icon": "supabase", "tier": "Daily Driver", "detail": "Auth, realtime subscriptions & PostgreSQL edge workflows" },
+        { "name": "Redis", "icon": "redis", "tier": "Advanced", "detail": "Streams, distributed locks, pub/sub & p95 caching" },
+        { "name": "Docker", "icon": "docker", "tier": "Advanced", "detail": "Multi-stage containers & reproducible environments" },
+        { "name": "Git", "icon": "git", "tier": "Daily Driver", "detail": "Clean commit workflows, rebasing & release tagging" },
+        { "name": "GitHub", "icon": "github", "tier": "Daily Driver", "detail": "GitHub Actions CI/CD, Fastlane & automated checks" },
+        { "name": "Vercel", "icon": "vercel", "tier": "Daily Driver", "detail": "Edge deployments, preview environments & analytics" },
+        { "name": "Jest", "icon": "jest", "tier": "Advanced", "detail": "Automated unit & integration contract testing" },
+        { "name": "Playwright", "icon": "playwright", "tier": "Advanced", "detail": "Cross-browser E2E & visual regression testing" },
+        { "name": "Figma", "icon": "figma", "tier": "Advanced", "detail": "Design systems, typography scales & interactive prototypes" }
       ]
     }
   ],
@@ -118,4 +129,3 @@
     }
   ]
 }
-

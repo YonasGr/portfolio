@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { createContentLoaders, readValidatedJson } from './loader';
 import { ProjectSchema } from './schemas';
 import { buildThemeCssString } from '../theme';
+import { resolveTechIcon } from '../tech-icons';
 
 describe('JSON Content Architecture', () => {
   it('validates all production content JSON files without errors', async () => {
@@ -121,6 +122,27 @@ describe('JSON Content Architecture', () => {
       texture: { ...theme.texture, enableNoise: false },
     });
     expect(noNoiseCss).toContain('--theme-hero-noise: 0;');
+  });
+
+  it('resolves real SVG icons for every Core Ecosystem tool and About tech skill', async () => {
+    const loaders = createContentLoaders(path.join(process.cwd(), 'content'));
+    const [home, about] = await Promise.all([loaders.getHomePage(), loaders.getAbout()]);
+
+    const foundations = home.blocks.find((b) => b.type === 'foundations');
+    expect(foundations).toBeDefined();
+    if (foundations && foundations.type === 'foundations') {
+      for (const tool of foundations.ecosystem.tools) {
+        const icon = resolveTechIcon(tool.icon);
+        expect(icon, `Missing SVG icon for ecosystem tool: ${tool.name} (${tool.icon})`).not.toBeNull();
+      }
+    }
+
+    for (const category of about.techCategories) {
+      for (const skill of category.skills) {
+        const icon = resolveTechIcon(skill.icon);
+        expect(icon, `Missing SVG icon for about skill: ${skill.name} (${skill.icon})`).not.toBeNull();
+      }
+    }
   });
 });
 

@@ -272,6 +272,7 @@ export const AboutSchema = z.object({
       skills: z.array(
         z.object({
           name: z.string().min(1),
+          icon: z.string().min(1),
           tier: z.string().min(1),
           detail: z.string().min(1),
         })
@@ -473,8 +474,9 @@ export const FoundationsBlockSchema = z.object({
     tools: z.array(
       z.object({
         name: z.string().min(1),
-        short: z.string().min(1),
-        accent: z.string().min(1),
+        icon: z.string().min(1),
+        short: z.string().optional(),
+        accent: z.string().optional(),
       })
     ),
     footerLeft: z.string().min(1),

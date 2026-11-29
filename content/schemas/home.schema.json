@@ -279,19 +279,20 @@
                           "type": "string",
                           "minLength": 1
                         },
-                        "short": {
+                        "icon": {
                           "type": "string",
                           "minLength": 1
                         },
+                        "short": {
+                          "type": "string"
+                        },
                         "accent": {
-                          "type": "string",
-                          "minLength": 1
+                          "type": "string"
                         }
                       },
                       "required": [
                         "name",
-                        "short",
-                        "accent"
+                        "icon"
                       ],
                       "additionalProperties": false
                     }
