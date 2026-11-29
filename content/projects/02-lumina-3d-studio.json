@@ -1,0 +1,42 @@
+{
+  "$schema": "../schemas/project.schema.json",
+  "slug": "lumina-3d-studio",
+  "order": 2,
+  "featured": true,
+  "title": "LUMINA 3D STUDIO",
+  "subtitle": "Interactive WebGL Product Configurator",
+  "category": "Creative Tech & WebGL",
+  "year": "2024",
+  "hasVideo": false,
+  "screenshots": [],
+  "previewVariant": "webgl-configurator",
+  "platforms": ["Web", "Desktop"],
+  "stack": ["Three.js", "TypeScript", "React", "WebGL", "GLSL", "Tailwind CSS"],
+  "highlights": [
+    "Locked 60 FPS physically-based rendering across desktop and mobile browsers",
+    "Compressed Draco geometry LOD streaming over HTTP/3 in under 1.8s",
+    "Increased customization engagement 3.4x and reduced customer returns by 28%"
+  ],
+  "overview": "Real-time physically-based 3D rendering pipeline enabling enterprise customers to inspect finishes, swap materials, and customize photorealistic product models directly in the browser using Three.js, custom GLSL shaders, and Web Workers.",
+  "metrics": [
+    { "label": "Frame Rate", "value": "60 FPS" },
+    { "label": "Session Engagement", "value": "3.4x" },
+    { "label": "Return Reduction", "value": "-28%" },
+    { "label": "Initial Load", "value": "<1.8s" }
+  ],
+  "keyFeatures": [
+    "Custom PBR shader passes with dynamic environment lighting and SSAO",
+    "Progressive Draco mesh LOD pipeline running off the main UI thread",
+    "Declarative React-Three-Fiber state bridge for instant UI controls",
+    "Zero-jank camera orbit presets and material snapshot export"
+  ],
+  "architecture": "GPU-Accelerated Three.js + WebAssembly Worker Pipeline",
+  "roadmap": [
+    "WebGPU compute shader path for real-time raymarched reflections",
+    "USDZ / AR Quick Look direct mobile export"
+  ],
+  "links": {
+    "github": "https://github.com/yonasgr"
+  }
+}
+

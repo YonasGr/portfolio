@@ -1,0 +1,121 @@
+{
+  "$schema": "./schemas/about.schema.json",
+  "eyebrow": "ABOUT ME",
+  "headlinePrimary": "YONAS GIRMA",
+  "headlineSecondary": "FULL-STACK & CREATIVE",
+  "headlineTertiary": "DEVELOPER",
+  "paragraphs": [
+    "I'm a Full-Stack Software Engineer and Creative Developer based in Addis Ababa, Ethiopia. With 3+ years of production engineering, I bridge resilient distributed backends with tactile, high-performance web and mobile interfaces.",
+    "Across React, Next.js, TypeScript, React Native, Node.js, Python (FastAPI), and Go, I focus on systems that scale cleanly—from offline-first apps serving 15,000+ monthly active users at 99.9% crash-free stability to PostgreSQL and Redis pipelines running at 45ms p95 latency."
+  ],
+  "portrait": {
+    "src": "/media/portrait-desk.webp",
+    "alt": "Yonas Girma at his engineering desk",
+    "badge": "ADDIS ABABA · UTC+3"
+  },
+  "statusPill": "OPEN TO FULL-TIME & SELECT FREELANCE",
+  "whatIBuild": {
+    "eyebrow": "WHAT I BUILD",
+    "heading": "End-to-End Engineering.",
+    "cards": [
+      {
+        "title": "FULL-STACK WEB PLATFORMS",
+        "subtitle": "Next.js 16, TypeScript & Edge APIs",
+        "description": "Accessible, sub-second React & Next.js applications engineered with strict end-to-end type safety, Zod contracts, and clean visual craft."
+      },
+      {
+        "title": "OFFLINE-FIRST MOBILE APPS",
+        "subtitle": "React Native, Flutter & Delta Sync",
+        "description": "Cross-platform iOS and Android products designed for resilient local storage, conflict-free delta syncing, and low-bandwidth streaming."
+      },
+      {
+        "title": "DISTRIBUTED SYSTEMS & 3D",
+        "subtitle": "Go, Redis, PostgreSQL & WebGL",
+        "description": "High-throughput event pipelines, real-time WebRTC workflows, and custom 60 FPS Three.js / GLSL interactive browser configurators."
+      }
+    ]
+  },
+  "techCategories": [
+    {
+      "id": "languages",
+      "title": "Core Languages",
+      "description": "Primary languages for full-stack systems, type safety, and native tooling.",
+      "skills": [
+        { "name": "TypeScript", "tier": "Daily Driver", "detail": "Strict generics & end-to-end contracts" },
+        { "name": "JavaScript", "tier": "Daily Driver", "detail": "ESNext, Web APIs & runtime performance" },
+        { "name": "Python", "tier": "Advanced", "detail": "FastAPI services & AI/ML pipelines" },
+        { "name": "Go", "tier": "Proficient", "detail": "Concurrent microservices & CLI tools" },
+        { "name": "Rust", "tier": "Proficient", "detail": "High-speed systems & developer tooling" },
+        { "name": "C++ / C#", "tier": "Proficient", "detail": "Algorithms, systems logic & OOP" }
+      ]
+    },
+    {
+      "id": "frontend-mobile",
+      "title": "Frontend, Creative & Mobile",
+      "description": "UI systems, interactive 3D rendering, and cross-platform mobile clients.",
+      "skills": [
+        { "name": "React & Next.js 16", "tier": "Daily Driver", "detail": "App Router, RSC, View Transitions" },
+        { "name": "Tailwind CSS v4", "tier": "Daily Driver", "detail": "Design tokens & Swiss-grid precision" },
+        { "name": "Three.js / WebGL", "tier": "Creative Tech", "detail": "Custom GLSL shaders & 60 FPS PBR" },
+        { "name": "React Native & Expo", "tier": "Daily Driver", "detail": "Offline-first sync & native bridges" },
+        { "name": "Flutter", "tier": "Proficient", "detail": "Cross-platform Dart UI engineering" }
+      ]
+    },
+    {
+      "id": "backend-infra",
+      "title": "Backend, Data & DevOps",
+      "description": "Durable persistence, caching, real-time transport, and CI/CD automation.",
+      "skills": [
+        { "name": "Node.js & FastAPI", "tier": "Daily Driver", "detail": "REST, GraphQL, WebSockets & WebRTC" },
+        { "name": "PostgreSQL & Supabase", "tier": "Daily Driver", "detail": "Indexing, RLS & relational design" },
+        { "name": "Redis", "tier": "Advanced", "detail": "Streams, caching & distributed locks" },
+        { "name": "Docker & CI/CD", "tier": "Advanced", "detail": "Containers, GitHub Actions & Vercel" },
+        { "name": "Jest & Playwright", "tier": "Advanced", "detail": "Automated unit & E2E verification" }
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Haramaya University",
+      "degree": "B.Sc. in Information Technology",
+      "period": "2018 — 2022",
+      "location": "Dire Dawa / Haramaya, Ethiopia",
+      "highlights": [
+        "Graduated with High Academic Distinction in distributed systems & software engineering",
+        "Capstone: Automated Campus Scheduling & Resource Allocation System",
+        "Technical Lead at University Computing Society; taught bootcamps for 200+ students"
+      ]
+    }
+  ],
+  "languages": [
+    { "name": "English", "level": "Fluent / Professional Proficiency" },
+    { "name": "Amharic", "level": "Native Speaker" },
+    { "name": "Afan Oromo", "level": "Fluent / Conversational Proficiency" }
+  ],
+  "personalBanner": {
+    "eyebrow": "BEHIND THE CODE",
+    "title": "Builder Mindset & Journey",
+    "image": "/media/sketchbook.webp",
+    "caption": "From systems architecture and Fedora Linux tinkering to shipping user-first mobile apps and interactive 3D web craft.",
+    "links": [
+      { "label": "What I'm Doing Now", "href": "/now" },
+      { "label": "Read Field Notes", "href": "/writing" },
+      { "label": "Explore Lab", "href": "/lab" }
+    ]
+  },
+  "faq": [
+    {
+      "question": "What kinds of roles or projects are you open to?",
+      "answer": "I'm open to senior/mid-senior Full-Stack or Creative Engineering full-time roles (remote worldwide or relocation) as well as select architecture consulting and end-to-end product builds."
+    },
+    {
+      "question": "What is your typical engineering workflow?",
+      "answer": "Start from strict data models and contracts (TypeScript + Zod), validate latency and offline resilience early, and finish with crisp, accessible UI craft verified by automated tests."
+    },
+    {
+      "question": "How is this website content managed?",
+      "answer": "Every text block, metric, project, essay, service, and theme token on this site is rendered from Zod-validated .json files—zero hardcoded copy in React components."
+    }
+  ]
+}
+

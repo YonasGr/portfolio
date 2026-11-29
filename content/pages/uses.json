@@ -1,0 +1,56 @@
+{
+  "$schema": "../schemas/custom-page.schema.json",
+  "slug": "uses",
+  "eyebrow": "PERSONAL / USES",
+  "headlineLine1": "TOOLS, SETUP",
+  "headlineLine2": "& WORKFLOW.",
+  "subtitle": "An automatically routed page generated purely from content/pages/uses.json—drop any new file in content/pages/ to add a page with zero code edits.",
+  "sections": [
+    {
+      "id": "os-dev",
+      "type": "custom-bento",
+      "eyebrow": "01 / ENVIRONMENT",
+      "title": "Operating System & Terminal",
+      "cards": [
+        {
+          "title": "FEDORA LINUX WORKSTATION",
+          "meta": "DAILY DRIVER OS",
+          "description": "Clean Linux workspace tuned for fast container builds, native Rust/Go compilation, and distraction-free terminal workflows."
+        },
+        {
+          "title": "DOCKER & GITHUB ACTIONS",
+          "meta": "INFRASTRUCTURE",
+          "description": "Reproducible multi-stage containers, automated CI/CD pipelines, and preview deployments on Vercel."
+        }
+      ]
+    },
+    {
+      "id": "web-stack",
+      "type": "custom-list",
+      "eyebrow": "02 / PREFERRED LIBRARIES",
+      "title": "Go-To Web & Mobile Defaults",
+      "items": [
+        {
+          "label": "NEXT.JS 16 + TAILWIND V4",
+          "value": "Server Components, Turbopack, CSS-first @theme design tokens",
+          "note": "Web"
+        },
+        {
+          "label": "REACT NATIVE (EXPO) + SQLITE",
+          "value": "Offline-first sync pipelines with sub-100ms delta recovery",
+          "note": "Mobile"
+        },
+        {
+          "label": "POSTGRESQL + REDIS STREAMS",
+          "value": "Relational integrity paired with low-latency caching & queues",
+          "note": "Data"
+        },
+        {
+          "label": "ZOD + TYPESCRIPT STRICT",
+          "value": "Runtime-validated boundaries across APIs and JSON content files",
+          "note": "Contracts"
+        }
+      ]
+    }
+  ]
+}

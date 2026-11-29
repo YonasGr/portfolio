@@ -1,0 +1,33 @@
+{
+  "$schema": "./schemas/theme.schema.json",
+  "colors": {
+    "background": "#f5f4f0",
+    "surfaceMuted": "#eeede9",
+    "surfaceCardLight": "rgba(255, 255, 255, 0.6)",
+    "surfaceCardLightHover": "#ffffff",
+    "surfacePortraitMobile": "#e8e7e3",
+    "surfaceDark": "#111111",
+    "surfaceMediaDark": "#0a0a0a",
+    "inkPrimary": "#111111",
+    "inkOnDark": "#ffffff",
+    "borderSubtle": "rgba(0, 0, 0, 0.08)",
+    "borderHover": "rgba(0, 0, 0, 0.16)",
+    "borderDarkCard": "rgba(255, 255, 255, 0.06)",
+    "statusPulse": "#22c55e"
+  },
+  "texture": {
+    "enableNoise": true,
+    "heroNoiseOpacity": 0.025,
+    "sectionNoiseOpacity": 0.05
+  },
+  "typography": {
+    "displayFont": "outfit",
+    "bodyFont": "outfit",
+    "monoFont": "jetbrains-mono"
+  },
+  "motion": {
+    "enableRevealAnimations": true,
+    "enableViewTransitions": true
+  }
+}
+

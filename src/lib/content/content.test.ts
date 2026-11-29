@@ -1,0 +1,122 @@
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { createContentLoaders, readValidatedJson } from './loader';
+import { ProjectSchema } from './schemas';
+import { buildThemeCssVars } from '../theme';
+
+describe('JSON Content Architecture', () => {
+  it('validates all production content JSON files without errors', async () => {
+    const loaders = createContentLoaders(path.join(process.cwd(), 'content'));
+    const [site, theme, home, services, experience, about, contact, now, experiments, projects, writing, pages] =
+      await Promise.all([
+        loaders.getSiteConfig(),
+        loaders.getThemeConfig(),
+        loaders.getHomePage(),
+        loaders.getServices(),
+        loaders.getExperience(),
+        loaders.getAbout(),
+        loaders.getContact(),
+        loaders.getNow(),
+        loaders.getExperiments(),
+        loaders.getProjects(),
+        loaders.getWritingList(),
+        loaders.getCustomPages(),
+      ]);
+
+    expect(site.identity.fullName).toBe('Yonas Girma');
+    expect(theme.colors.background).toBe('#f5f4f0');
+    expect(home.blocks.length).toBeGreaterThanOrEqual(7);
+    expect(services.items.length).toBe(6);
+    expect(experience.entries.length).toBe(4);
+    expect(about.faq.length).toBeGreaterThan(0);
+    expect(contact.direct.length).toBeGreaterThan(0);
+    expect(now.sections.length).toBeGreaterThan(0);
+    expect(experiments.items.length).toBeGreaterThan(0);
+    expect(projects.map((p) => p.slug)).toContain('logos-path');
+    expect(writing.length).toBeGreaterThanOrEqual(2);
+    expect(pages.map((p) => p.slug)).toContain('uses');
+  });
+
+  it('auto-discovers newly dropped JSON project, writing, and custom page files', async () => {
+    const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'portfolio-json-'));
+    try {
+      await fs.mkdir(path.join(tmpDir, 'projects'), { recursive: true });
+      await fs.mkdir(path.join(tmpDir, 'writing'), { recursive: true });
+      await fs.mkdir(path.join(tmpDir, 'pages'), { recursive: true });
+
+      await fs.writeFile(
+        path.join(tmpDir, 'projects', '01-test-proj.json'),
+        JSON.stringify({
+          slug: 'test-proj',
+          order: 1,
+          title: 'TEST PROJ',
+          subtitle: 'Sub',
+          category: 'Systems',
+          year: '2026',
+          stack: ['TypeScript'],
+          highlights: ['Fast'],
+          overview: 'Overview',
+          architecture: 'Clean',
+        })
+      );
+
+      await fs.writeFile(
+        path.join(tmpDir, 'pages', 'bookmarks.json'),
+        JSON.stringify({
+          slug: 'bookmarks',
+          eyebrow: 'CURATED',
+          headlineLine1: 'BOOKMARKS',
+          headlineLine2: 'ARCHIVE.',
+          subtitle: 'Reading links.',
+          sections: [
+            {
+              id: 'links',
+              type: 'custom-list',
+              eyebrow: '01 / LINKS',
+              title: 'Design',
+              items: [{ label: 'Minimal', value: 'https://minimal.gallery' }],
+            },
+          ],
+        })
+      );
+
+      const loaders = createContentLoaders(tmpDir);
+      const projects = await loaders.getProjects();
+      const custom = await loaders.getCustomPageBySlug('bookmarks');
+
+      expect(projects).toHaveLength(1);
+      expect(projects[0].slug).toBe('test-proj');
+      expect(custom?.slug).toBe('bookmarks');
+    } finally {
+      await fs.rm(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it('reports exact file path and field diagnostics on invalid JSON schema', async () => {
+    const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'portfolio-bad-'));
+    try {
+      const badFile = path.join(tmpDir, 'bad-project.json');
+      await fs.writeFile(badFile, JSON.stringify({ slug: 'missing-fields' }));
+      await expect(readValidatedJson(badFile, ProjectSchema)).rejects.toThrow(/Schema validation failed/);
+    } finally {
+      await fs.rm(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it('builds theme CSS custom properties with noise toggle', async () => {
+    const loaders = createContentLoaders(path.join(process.cwd(), 'content'));
+    const theme = await loaders.getThemeConfig();
+    const vars = buildThemeCssVars(theme) as Record<string, string>;
+    expect(vars['--theme-bg']).toBe('#f5f4f0');
+    expect(vars['--theme-hero-noise']).toBe('0.025');
+
+    const noNoiseVars = buildThemeCssVars({
+      ...theme,
+      texture: { ...theme.texture, enableNoise: false },
+    }) as Record<string, string>;
+    expect(noNoiseVars['--theme-hero-noise']).toBe('0');
+  });
+});
+

@@ -1,0 +1,61 @@
+{
+  "$schema": "./schemas/experience.schema.json",
+  "eyebrow": "MILESTONES",
+  "headlineLine1": "Professional Journey",
+  "headlineLine2": "System Evolution.",
+  "entries": [
+    {
+      "id": "logos-path-studio",
+      "period": "2023 — PRESENT",
+      "role": "LEAD FULL-STACK & MOBILE ENGINEER",
+      "organization": "LOGOS PATH / INDEPENDENT PRODUCT STUDIO",
+      "location": "ADDIS ABABA · GLOBAL REMOTE",
+      "summary": "Spearheading architectural design and cross-platform product engineering for mobile and web platforms scaling to 15,000+ monthly active users across 12 countries.",
+      "highlights": [
+        "99.9% crash-free offline-first React Native client",
+        "Conflict-free delta sync (<100ms latency) via Node.js & PostgreSQL",
+        "Automated media pipelines cutting bandwidth by 45% & CI/CD release overhead by 50%"
+      ]
+    },
+    {
+      "id": "fintech-cloud",
+      "period": "2022 — 2023",
+      "role": "FULL-STACK SOFTWARE ENGINEER",
+      "organization": "FINTECH & CLOUD SOLUTIONS",
+      "location": "ADDIS ABABA, ETHIOPIA",
+      "summary": "Engineered core financial payment gateways, webhook event pipelines, and real-time compliance analytics dashboards in Next.js, TypeScript, Python, and PostgreSQL.",
+      "highlights": [
+        "High-throughput payment webhooks with zero idempotency failures",
+        "PostgreSQL indexing & Redis caching dropping p95 latency from 340ms to 45ms",
+        "Mentored engineers on strict TypeScript contracts & Jest integration tests"
+      ]
+    },
+    {
+      "id": "creative-agency",
+      "period": "2021 — 2022",
+      "role": "FRONTEND & INTERACTIVE WEB DEVELOPER",
+      "organization": "CREATIVE DIGITAL AGENCY",
+      "location": "ADDIS ABABA, ETHIOPIA",
+      "summary": "Delivered 12+ production client portals, custom 3D WebGL experiences, and standardized component systems for international brands and startups.",
+      "highlights": [
+        "12+ client apps hitting 98+ Lighthouse performance & accessibility scores",
+        "Custom Three.js & GLSL fragment shader product visualizations",
+        "Shared Figma + Tailwind UI library cutting delivery time by 35%"
+      ]
+    },
+    {
+      "id": "haramaya-university",
+      "period": "2018 — 2022",
+      "role": "BSC IN INFORMATION TECHNOLOGY",
+      "organization": "HARAMAYA UNIVERSITY",
+      "location": "DIRE DAWA / HARAMAYA, ETHIOPIA",
+      "summary": "Graduated with High Academic Distinction, specializing in distributed systems, relational databases, networking, and algorithms.",
+      "highlights": [
+        "Capstone: Automated Campus Scheduling & Resource Allocation System",
+        "Technical Lead at University Computing Society (bootcamps for 200+ students)",
+        "Strong foundation in C++, Python, algorithms & systems design"
+      ]
+    }
+  ]
+}
+

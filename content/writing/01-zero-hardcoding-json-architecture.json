@@ -1,0 +1,38 @@
+{
+  "$schema": "../schemas/writing.schema.json",
+  "slug": "zero-hardcoding-json-architecture",
+  "title": "Designing a Zero-Hardcoding JSON Engine for Next.js 16",
+  "subtitle": "How strict Zod contracts, JSON Schema generation, and Server Components turn static files into an extensible personal CMS.",
+  "publishedAt": "2026-11-24",
+  "readingTime": "4 min read",
+  "tags": ["Next.js 16", "TypeScript", "Zod", "Architecture"],
+  "featured": true,
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Most developer portfolios start clean and slowly accumulate hardcoded strings inside JSX components. When you want to update a project highlight, reorder homepage sections, or launch a new personal page, you end up hunting through TSX files."
+    },
+    {
+      "type": "heading",
+      "text": "1. Schema-First Boundaries Instead of Loose JSON"
+    },
+    {
+      "type": "paragraph",
+      "text": "Treating .json files as a typed contract solves both ergonomics and safety. Every file inside content/ points to a generated JSON Schema for instant IDE autocomplete, while Next.js Server Components validate files through Zod on the server—shipping zero parser weight to the browser."
+    },
+    {
+      "type": "callout",
+      "label": "KEY RULE",
+      "text": "Drop a new JSON file into content/projects/, content/writing/, or content/pages/, and routing, sitemap generation, and the ⌘K command menu update automatically."
+    },
+    {
+      "type": "heading",
+      "text": "2. Theme Tokens as Data"
+    },
+    {
+      "type": "paragraph",
+      "text": "Even the warm-stone canvas (#f5f4f0), subtle fractal grain opacity, and carbon card contrast (#111111) flow from content/theme.json into CSS custom properties before first paint—avoiding theme flash while keeping the visual system editable."
+    }
+  ]
+}
+

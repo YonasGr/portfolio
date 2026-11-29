@@ -1,0 +1,46 @@
+{
+  "$schema": "../schemas/project.schema.json",
+  "slug": "logos-path",
+  "order": 1,
+  "featured": true,
+  "title": "LOGOS PATH",
+  "subtitle": "Offline-First Mobile & Learning Ecosystem",
+  "category": "Full-Stack & Mobile",
+  "year": "2024",
+  "hasVideo": false,
+  "coverImage": "/media/projects/logos-path.webp",
+  "screenshots": [
+    "/media/projects/logos-path.webp"
+  ],
+  "previewVariant": "mobile-showcase",
+  "platforms": ["iOS", "Android", "Web"],
+  "stack": ["React Native", "TypeScript", "Node.js", "PostgreSQL", "Redis", "Docker"],
+  "highlights": [
+    "Scaled to 15,000+ monthly active users across 12 countries at 99.9% crash-free sessions",
+    "Conflict-free delta sync engine cutting reconnect latency below 100ms",
+    "Automated media transcode pipeline reducing mobile bandwidth usage by 45%"
+  ],
+  "overview": "An end-to-end multi-platform ecosystem connecting communities with curated daily study content, interactive progress tracking, and low-bandwidth media streaming—engineered specifically for resilient performance across intermittent mobile networks.",
+  "metrics": [
+    { "label": "Monthly Active Users", "value": "15k+" },
+    { "label": "Crash-Free Sessions", "value": "99.9%" },
+    { "label": "Delta Sync Latency", "value": "<100ms" },
+    { "label": "Store Rating", "value": "4.8★" }
+  ],
+  "keyFeatures": [
+    "Offline-first SQLite / WatermelonDB local persistence with seamless background reconciliation",
+    "Monotonic delta synchronization engine built on Node.js and PostgreSQL",
+    "Adaptive audio streaming and automated transcoding reducing payload size by 45%",
+    "End-to-end Zod + TypeScript API contracts with generated client SDK types"
+  ],
+  "architecture": "Offline-First Delta Sync Architecture (React Native + Node.js + PostgreSQL + Redis)",
+  "roadmap": [
+    "Collaborative group study notes with real-time CRDT conflict merging",
+    "Automated multi-language semantic search indexing"
+  ],
+  "links": {
+    "live": "https://logospath-web.onrender.com/",
+    "github": "https://github.com/yonasgr"
+  }
+}
+

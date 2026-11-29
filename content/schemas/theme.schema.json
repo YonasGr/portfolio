@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "colors": {
+      "type": "object",
+      "properties": {
+        "background": {
+          "type": "string",
+          "minLength": 1
+        },
+        "surfaceMuted": {
+          "type": "string",
+          "minLength": 1
+        },
+        "surfaceCardLight": {
+          "type": "string",
+          "minLength": 1
+        },
+        "surfaceCardLightHover": {
+          "type": "string",
+          "minLength": 1
+        },
+        "surfacePortraitMobile": {
+          "type": "string",
+          "minLength": 1
+        },
+        "surfaceDark": {
+          "type": "string",
+          "minLength": 1
+        },
+        "surfaceMediaDark": {
+          "type": "string",
+          "minLength": 1
+        },
+        "inkPrimary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "inkOnDark": {
+          "type": "string",
+          "minLength": 1
+        },
+        "borderSubtle": {
+          "type": "string",
+          "minLength": 1
+        },
+        "borderHover": {
+          "type": "string",
+          "minLength": 1
+        },
+        "borderDarkCard": {
+          "type": "string",
+          "minLength": 1
+        },
+        "statusPulse": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "background",
+        "surfaceMuted",
+        "surfaceCardLight",
+        "surfaceCardLightHover",
+        "surfacePortraitMobile",
+        "surfaceDark",
+        "surfaceMediaDark",
+        "inkPrimary",
+        "inkOnDark",
+        "borderSubtle",
+        "borderHover",
+        "borderDarkCard",
+        "statusPulse"
+      ],
+      "additionalProperties": false
+    },
+    "texture": {
+      "type": "object",
+      "properties": {
+        "enableNoise": {
+          "default": true,
+          "type": "boolean"
+        },
+        "heroNoiseOpacity": {
+          "default": 0.025,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.25
+        },
+        "sectionNoiseOpacity": {
+          "default": 0.05,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.25
+        }
+      },
+      "required": [
+        "enableNoise",
+        "heroNoiseOpacity",
+        "sectionNoiseOpacity"
+      ],
+      "additionalProperties": false
+    },
+    "typography": {
+      "type": "object",
+      "properties": {
+        "displayFont": {
+          "default": "outfit",
+          "type": "string",
+          "enum": [
+            "outfit",
+            "inter"
+          ]
+        },
+        "bodyFont": {
+          "default": "outfit",
+          "type": "string",
+          "enum": [
+            "outfit",
+            "inter"
+          ]
+        },
+        "monoFont": {
+          "default": "jetbrains-mono",
+          "type": "string",
+          "enum": [
+            "jetbrains-mono"
+          ]
+        }
+      },
+      "required": [
+        "displayFont",
+        "bodyFont",
+        "monoFont"
+      ],
+      "additionalProperties": false
+    },
+    "motion": {
+      "type": "object",
+      "properties": {
+        "enableRevealAnimations": {
+          "default": true,
+          "type": "boolean"
+        },
+        "enableViewTransitions": {
+          "default": true,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "enableRevealAnimations",
+        "enableViewTransitions"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "colors",
+    "texture",
+    "typography",
+    "motion"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,45 @@
+{
+  "$schema": "./schemas/contact.schema.json",
+  "eyebrow": "GET IN TOUCH",
+  "headlineLine1": "CONTACT",
+  "headlineLine2": "YONAS GIRMA.",
+  "subtitle": "Open for full-time engineering roles, technical consulting, and ambitious product collaborations worldwide.",
+  "direct": [
+    {
+      "label": "EMAIL",
+      "value": "yonasgirma222@gmail.com",
+      "href": "mailto:yonasgirma222@gmail.com",
+      "copyValue": "yonasgirma222@gmail.com",
+      "icon": "mail"
+    },
+    {
+      "label": "PHONE / WHATSAPP",
+      "value": "+251 909 823 587",
+      "href": "tel:+251909823587",
+      "copyValue": "+251909823587",
+      "icon": "phone"
+    },
+    {
+      "label": "TELEGRAM",
+      "value": "@yonasgr",
+      "href": "https://t.me/yonasgr",
+      "copyValue": "@yonasgr",
+      "icon": "send"
+    },
+    {
+      "label": "LOCATION",
+      "value": "Addis Ababa, Ethiopia (UTC+3) — Remote Worldwide",
+      "icon": "map-pin"
+    }
+  ],
+  "availabilityCard": {
+    "badge": "STATUS",
+    "heading": "OPEN FOR HIRE",
+    "description": "Currently accepting full-time full-stack roles, technical architecture engagements, and select product builds.",
+    "ctaLabel": "EMAIL ME",
+    "ctaHref": "mailto:yonasgirma222@gmail.com",
+    "responseTimeLabel": "Avg. response time",
+    "responseTimeValue": "Within 24 hours"
+  }
+}
+

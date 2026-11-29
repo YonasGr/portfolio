@@ -1,0 +1,144 @@
+import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
+import { Inter, JetBrains_Mono, Outfit } from 'next/font/google';
+import './globals.css';
+import {
+  getCustomPages,
+  getProjects,
+  getSiteConfig,
+  getThemeConfig,
+  getWritingList,
+} from '@/lib/content/loader';
+import { buildThemeCssVars } from '@/lib/theme';
+import { MotionProvider } from '@/components/providers/MotionProvider';
+import { Header } from '@/components/layout/Header';
+import { Footer } from '@/components/layout/Footer';
+import { CommandMenu, type CommandEntry } from '@/components/layout/CommandMenu';
+
+const outfit = Outfit({
+  subsets: ['latin'],
+  variable: '--font-outfit',
+  display: 'swap',
+});
+
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+  display: 'swap',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  variable: '--font-jetbrains-mono',
+  display: 'swap',
+});
+
+export async function generateMetadata(): Promise<Metadata> {
+  const site = await getSiteConfig();
+  return {
+    metadataBase: new URL(site.seo.siteUrl),
+    title: {
+      default: site.seo.title,
+      template: site.seo.titleTemplate,
+    },
+    description: site.seo.description,
+    keywords: site.seo.keywords,
+    icons: site.identity.logoUrl ? [{ rel: 'icon', url: site.identity.logoUrl }] : undefined,
+    openGraph: {
+      title: site.seo.title,
+      description: site.seo.description,
+      type: 'website',
+      url: site.seo.siteUrl,
+    },
+  };
+}
+
+export default async function RootLayout({
+  children,
+  modal,
+}: {
+  children: ReactNode;
+  modal: ReactNode;
+}) {
+  const [site, theme, projects, writingList, customPages] = await Promise.all([
+    getSiteConfig(),
+    getThemeConfig(),
+    getProjects(),
+    getWritingList(),
+    getCustomPages(),
+  ]);
+
+  const themeVars = buildThemeCssVars(theme);
+
+  const commandEntries: CommandEntry[] = [
+    ...site.navigation.items.map((item) => ({
+      id: `nav-${item.href}`,
+      group: 'Navigation' as const,
+      label: item.label,
+      subtitle: item.href,
+      href: item.href,
+    })),
+    { id: 'page-now', group: 'Pages', label: 'Now', subtitle: 'Current focus & builds', href: '/now' },
+    { id: 'page-lab', group: 'Pages', label: 'Lab & Experiments', subtitle: 'Prototypes & benchmarks', href: '/lab' },
+    ...customPages.map((page) => ({
+      id: `custom-${page.slug}`,
+      group: 'Pages' as const,
+      label: `${page.headlineLine1} ${page.headlineLine2}`,
+      subtitle: `/${page.slug}`,
+      href: `/${page.slug}`,
+    })),
+    ...projects.map((p) => ({
+      id: `proj-${p.slug}`,
+      group: 'Projects' as const,
+      label: p.title,
+      subtitle: p.subtitle,
+      href: `/projects/${p.slug}`,
+    })),
+    ...writingList.map((post) => ({
+      id: `post-${post.slug}`,
+      group: 'Writing' as const,
+      label: post.title,
+      subtitle: `${post.publishedAt} · ${post.readingTime}`,
+      href: `/writing/${post.slug}`,
+    })),
+    {
+      id: 'action-copy-email',
+      group: 'Actions',
+      label: 'Copy Email Address',
+      subtitle: site.identity.email,
+      copyValue: site.identity.email,
+    },
+    {
+      id: 'action-cv',
+      group: 'Actions',
+      label: site.identity.cvLabel,
+      subtitle: site.identity.cvUrl,
+      href: site.identity.cvUrl,
+    },
+  ];
+
+  return (
+    <html
+      lang="en"
+      className={`${outfit.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      style={themeVars}
+    >
+      <body className="antialiased selection:bg-[var(--theme-dark)] selection:text-white">
+        <MotionProvider enableReveal={theme.motion.enableRevealAnimations}>
+          <Header site={site} />
+          <main id="main" className="min-h-screen">
+            {children}
+          </main>
+          {modal}
+          <Footer site={site} />
+          <CommandMenu
+            enabled={site.navigation.commandMenu.enabled}
+            placeholder={site.navigation.commandMenu.placeholder}
+            entries={commandEntries}
+          />
+        </MotionProvider>
+      </body>
+    </html>
+  );
+}
+

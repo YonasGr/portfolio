@@ -1,0 +1,149 @@
+{
+  "$schema": "./schemas/site.schema.json",
+  "identity": {
+    "wordmark": "Yonas",
+    "accentDot": true,
+    "fullName": "Yonas Girma",
+    "role": "Full-Stack Software Engineer & Creative Developer",
+    "location": "Addis Ababa, Ethiopia (UTC+3)",
+    "availabilityText": "Available Worldwide",
+    "email": "yonasgirma222@gmail.com",
+    "phone": "+251 909 823 587",
+    "cvUrl": "/yonasgr-resume.pdf",
+    "cvLabel": "Download CV",
+    "logoUrl": "/media/y-logo.png"
+  },
+  "seo": {
+    "title": "Yonas Girma — Full-Stack & Creative Developer",
+    "titleTemplate": "%s — Yonas Girma",
+    "description": "Personal portfolio and engineering journal of Yonas Girma—architecting resilient distributed backends, offline-first mobile apps, and tactile web experiences.",
+    "siteUrl": "https://yonasgr.dev",
+    "keywords": [
+      "Yonas Girma",
+      "Full-Stack Engineer",
+      "Creative Developer",
+      "Next.js",
+      "React Native",
+      "TypeScript",
+      "Addis Ababa"
+    ]
+  },
+  "navigation": {
+    "skipLabel": "Skip to content",
+    "items": [
+      { "label": "Services", "href": "/#services" },
+      { "label": "Projects", "href": "/#projects" },
+      { "label": "Experience", "href": "/#experience" },
+      { "label": "Writing", "href": "/writing" },
+      { "label": "About", "href": "/about" },
+      { "label": "Contact", "href": "/contact" }
+    ],
+    "cta": {
+      "label": "Contact Me",
+      "href": "mailto:yonasgirma222@gmail.com"
+    },
+    "commandMenu": {
+      "enabled": true,
+      "placeholder": "Jump to a section, project, note, or page...",
+      "shortcutHint": "⌘K"
+    }
+  },
+  "socials": [
+    {
+      "id": "linkedin",
+      "name": "LinkedIn",
+      "url": "https://linkedin.com/in/yonasgr",
+      "handle": "in/yonasgr",
+      "accentHex": "#0A66C2",
+      "showInHeader": true,
+      "showInContact": true,
+      "showInFooter": true
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "url": "https://github.com/yonasgr",
+      "handle": "@yonasgr",
+      "accentHex": "#111111",
+      "showInHeader": true,
+      "showInContact": true,
+      "showInFooter": true
+    },
+    {
+      "id": "x",
+      "name": "Twitter / X",
+      "url": "https://twitter.com/yonasggr",
+      "handle": "@yonasggr",
+      "accentHex": "#000000",
+      "showInHeader": true,
+      "showInContact": true,
+      "showInFooter": true
+    },
+    {
+      "id": "telegram",
+      "name": "Telegram",
+      "url": "https://t.me/yonasgr",
+      "handle": "@yonasgr",
+      "accentHex": "#229ED9",
+      "showInHeader": true,
+      "showInContact": true,
+      "showInFooter": true
+    },
+    {
+      "id": "instagram",
+      "name": "Instagram",
+      "url": "https://www.instagram.com/yonasggr/",
+      "handle": "@yonasggr",
+      "accentHex": "#E1306C",
+      "showInHeader": true,
+      "showInContact": true,
+      "showInFooter": true
+    },
+    {
+      "id": "whatsapp",
+      "name": "WhatsApp",
+      "url": "https://wa.me/251909823587",
+      "handle": "+251 909 823 587",
+      "accentHex": "#25D366",
+      "showInHeader": true,
+      "showInContact": true,
+      "showInFooter": true
+    },
+    {
+      "id": "leetcode",
+      "name": "LeetCode",
+      "url": "https://leetcode.com/u/yonasgr/",
+      "handle": "@yonasgr",
+      "accentHex": "#FFA116",
+      "showInHeader": false,
+      "showInContact": false,
+      "showInFooter": false
+    },
+    {
+      "id": "sponsors",
+      "name": "GitHub Sponsors",
+      "url": "https://github.com/sponsors/YonasGr",
+      "handle": "Sponsor @YonasGr",
+      "accentHex": "#DB61A2",
+      "showInHeader": false,
+      "showInContact": false,
+      "showInFooter": false
+    }
+  ],
+  "footer": {
+    "tagline": "Engineering resilient full-stack systems & tactile interfaces.",
+    "links": [
+      { "label": "SERVICES", "href": "/#services" },
+      { "label": "PROJECTS", "href": "/#projects" },
+      { "label": "EXPERIENCE", "href": "/#experience" },
+      { "label": "WRITING", "href": "/writing" },
+      { "label": "NOW", "href": "/now" },
+      { "label": "LAB", "href": "/lab" },
+      { "label": "USES", "href": "/uses" },
+      { "label": "ABOUT", "href": "/about" },
+      { "label": "CONTACT", "href": "/contact" }
+    ],
+    "copyright": "© 2026 YONAS GIRMA — ALL RIGHTS RESERVED."
+  }
+}
+

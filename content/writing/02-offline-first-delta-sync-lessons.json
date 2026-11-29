@@ -1,0 +1,37 @@
+{
+  "$schema": "../schemas/writing.schema.json",
+  "slug": "offline-first-delta-sync-lessons",
+  "title": "Lessons from Sub-100ms Delta Sync at 15,000+ Monthly Users",
+  "subtitle": "Engineering resilient offline-first mobile synchronization and bandwidth-friendly media delivery across 12 countries.",
+  "publishedAt": "2026-10-12",
+  "readingTime": "5 min read",
+  "tags": ["React Native", "PostgreSQL", "Offline-First", "Systems"],
+  "featured": true,
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "When users open an educational mobile client on a flaky 3G link, naive request-response fetching fails immediately. Achieving 99.9% crash-free reliability on Logos Path meant treating local storage as the primary source of truth."
+    },
+    {
+      "type": "heading",
+      "text": "Delta Sync Over Full Payload Refetches"
+    },
+    {
+      "type": "paragraph",
+      "text": "Instead of re-downloading full collections, our Node.js and PostgreSQL sync layer tracks monotonic version checkpoints and merges idempotent patches locally—cutting reconnect sync latency below 100ms."
+    },
+    {
+      "type": "quote",
+      "text": "Resilience isn't a fallback banner—it's designing data flows so weak networks feel invisible to the person using your app."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Local-first SQLite persistence keeps study progress instant offline",
+        "Automated media transcoding cut streaming bandwidth consumption by 45%",
+        "Shared Zod API contracts eliminated client/server payload drift"
+      ]
+    }
+  ]
+}
+

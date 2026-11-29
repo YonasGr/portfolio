@@ -1,0 +1,54 @@
+{
+  "$schema": "./schemas/experiments.schema.json",
+  "eyebrow": "PERSONAL / PLAYGROUND",
+  "headlineLine1": "LAB &",
+  "headlineLine2": "EXPERIMENTS.",
+  "subtitle": "Small technical explorations, shaders, CLI benchmarks, and UI prototypes—registered in content/experiments.json.",
+  "items": [
+    {
+      "id": "delta-sync-sim",
+      "number": "01",
+      "title": "DELTA-SYNC LATENCY SIM",
+      "category": "Distributed Systems",
+      "status": "PROTOTYPE",
+      "year": "2026",
+      "summary": "Visualizing conflict-free patch queues and exponential backoff recovery across flaky 3G mobile links.",
+      "stack": ["TypeScript", "Redis Streams", "WebSockets"],
+      "href": "https://github.com/yonasgr"
+    },
+    {
+      "id": "pbr-draco-bench",
+      "number": "02",
+      "title": "DRACO LOD SHADER BENCH",
+      "category": "WebGL / GLSL",
+      "status": "INTERACTIVE",
+      "year": "2026",
+      "summary": "Comparing progressive mesh LOD decompression times over HTTP/3 with custom screen-space lighting passes.",
+      "stack": ["Three.js", "GLSL", "WebAssembly"],
+      "href": "https://github.com/yonasgr"
+    },
+    {
+      "id": "json-block-compiler",
+      "number": "03",
+      "title": "ZOD BLOCK SCHEMA ENGINE",
+      "category": "Architecture",
+      "status": "LIVE HERE",
+      "year": "2026",
+      "summary": "Zero-runtime-bloat schema compiler powering every layout, theme variable, and custom route on this site.",
+      "stack": ["Next.js 16", "Zod", "Tailwind v4"],
+      "href": "/writing/zero-hardcoding-json-architecture"
+    },
+    {
+      "id": "git-velocity-tui",
+      "number": "04",
+      "title": "GIT VELOCITY TUI",
+      "category": "Rust / CLI",
+      "status": "OPEN SOURCE",
+      "year": "2025",
+      "summary": "Sub-50ms terminal dashboard indexing multi-repo commit cadence, bundle deltas, and CI health.",
+      "stack": ["Rust", "Go", "Terminal UI"],
+      "href": "https://github.com/yonasgr"
+    }
+  ]
+}
+

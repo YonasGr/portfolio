@@ -1,0 +1,147 @@
+{
+  "$schema": "./schemas/services.schema.json",
+  "eyebrow": "WHAT I DO",
+  "headlineLine1": "Services &",
+  "headlineLine2": "Expertise.",
+  "items": [
+    {
+      "id": "full-stack-web",
+      "number": "01",
+      "title": "FULL-STACK WEB ENGINEERING",
+      "tagline": "Fast, type-safe, production-ready.",
+      "summary": "End-to-end web platforms architected with Next.js 16, React Server Components, and PostgreSQL.",
+      "popular": true,
+      "accentFrom": "#10b981",
+      "accentTo": "#059669",
+      "icon": "globe",
+      "description": "Production web applications engineered from database schema to sub-second React interfaces. Built for strict TypeScript safety, SEO performance, and crisp responsive design.",
+      "deliverables": [
+        "Next.js 16 App Router & Server Actions",
+        "Zod end-to-end typed API contracts",
+        "PostgreSQL / Supabase schema & RLS",
+        "98+ Lighthouse performance & accessibility",
+        "Automated CI/CD & Playwright E2E checks",
+        "Clean documentation & maintainable handoff"
+      ],
+      "ctaLabel": "DISCUSS A WEB PROJECT"
+    },
+    {
+      "id": "mobile-offline",
+      "number": "02",
+      "title": "MOBILE & OFFLINE-FIRST APPS",
+      "tagline": "Cross-platform. Native feel.",
+      "summary": "Resilient React Native & Flutter apps with conflict-free delta sync and low-bandwidth media.",
+      "popular": true,
+      "accentFrom": "#3b82f6",
+      "accentTo": "#06b6d4",
+      "icon": "smartphone",
+      "description": "Mobile experiences built to thrive even under intermittent connectivity—combining smooth native animations, SQLite/WatermelonDB offline persistence, and background media pipelines.",
+      "deliverables": [
+        "React Native (Expo) & Flutter architectures",
+        "Conflict-free delta sync (<100ms recovery)",
+        "Offline-first SQLite / local state caching",
+        "Audio/video streaming & bandwidth tuning",
+        "Fastlane & GitHub Actions store automation",
+        "Crash telemetry & 99.9% stability targets"
+      ],
+      "ctaLabel": "BUILD A MOBILE APP"
+    },
+    {
+      "id": "distributed-backends",
+      "number": "03",
+      "title": "DISTRIBUTED BACKENDS & APIS",
+      "tagline": "Scalable. Secure. Sub-50ms.",
+      "summary": "High-throughput Node.js, FastAPI, and Go services backed by Redis Streams and PostgreSQL.",
+      "popular": false,
+      "accentFrom": "#f43f5e",
+      "accentTo": "#e11d48",
+      "icon": "server",
+      "description": "Resilient backend infrastructure built for real-time workloads, financial idempotency, event orchestration, and aggressive query-latency optimization.",
+      "deliverables": [
+        "Node.js, Python FastAPI & Go microservices",
+        "Redis Streams, caching & distributed locks",
+        "Idempotent payment & webhook pipelines",
+        "WebSockets & peer-to-peer WebRTC signaling",
+        "PostgreSQL query & index profiling",
+        "Docker containerization & observability"
+      ],
+      "ctaLabel": "ARCHITECT A BACKEND"
+    },
+    {
+      "id": "creative-webgl",
+      "number": "04",
+      "title": "INTERACTIVE 3D & WEBGL",
+      "tagline": "Locked 60 FPS visual craft.",
+      "summary": "Custom Three.js configurators, GLSL fragment shaders, and tactile motion choreography.",
+      "popular": true,
+      "accentFrom": "#a855f7",
+      "accentTo": "#ec4899",
+      "icon": "sparkles",
+      "description": "Immersive product configurators and expressive interactive experiences that convert visitors without sacrificing frame rate or mobile responsiveness.",
+      "deliverables": [
+        "Three.js & React-Three-Fiber pipelines",
+        "Custom GLSL shaders & PBR material passes",
+        "Compressed Draco mesh & LOD streaming",
+        "GPU-friendly Motion & View Transitions",
+        "Reduced-motion & fallback accessibility",
+        "60 FPS profiling across desktop & mobile"
+      ],
+      "ctaLabel": "EXPLORE CREATIVE TECH"
+    },
+    {
+      "id": "design-systems",
+      "number": "05",
+      "title": "DESIGN SYSTEMS & UI/UX",
+      "tagline": "Tokenized. Accessible. Reusable.",
+      "summary": "Composable React component libraries, Figma design tokens, and WCAG AA accessibility.",
+      "popular": false,
+      "accentFrom": "#f97316",
+      "accentTo": "#d97706",
+      "icon": "layers",
+      "description": "Shared UI foundations that align design and engineering teams—eliminating visual drift and accelerating feature delivery across products.",
+      "deliverables": [
+        "Zero-runtime CSS variable & Tailwind v4 tokens",
+        "Accessible headless Radix UI primitives",
+        "Interactive Storybook documentation",
+        "Visual regression testing suites",
+        "Editorial typography & layout grids",
+        "Dark/light & JSON-driven theme pipelines"
+      ],
+      "ctaLabel": "STANDARDIZE YOUR UI"
+    },
+    {
+      "id": "architecture-audits",
+      "number": "06",
+      "title": "ARCHITECTURE & PERFORMANCE AUDITS",
+      "tagline": "Eliminate bottlenecks early.",
+      "summary": "Deep database, bundle, and API diagnostics that turn slow systems into sub-second products.",
+      "popular": false,
+      "accentFrom": "#6366f1",
+      "accentTo": "#4f46e5",
+      "icon": "cpu",
+      "description": "Hands-on codebase and infrastructure reviews focused on cutting tail latency, tightening type safety, and establishing clean deployment pipelines.",
+      "deliverables": [
+        "PostgreSQL slow-query & index remediation",
+        "Next.js / React bundle & RSC profiling",
+        "TypeScript strictness & Zod boundary checks",
+        "Caching strategy (Redis / Edge / CDN)",
+        "CI/CD & automated testing roadmap",
+        "Actionable prioritized engineering plan"
+      ],
+      "ctaLabel": "BOOK AN AUDIT"
+    }
+  ],
+  "stats": [
+    { "value": "3+", "label": "YEARS ENGINEERING" },
+    { "value": "25K+", "label": "USERS REACHED" },
+    { "value": "45ms", "label": "P95 API LATENCY" }
+  ],
+  "ctaBanner": {
+    "eyebrow": "READY TO BUILD",
+    "headline": "HAVE A PROJECT IN MIND?",
+    "description": "From distributed backends to tactile web and mobile interfaces—let's ship something engineered to last.",
+    "buttonLabel": "START A PROJECT",
+    "buttonHref": "/contact"
+  }
+}
+

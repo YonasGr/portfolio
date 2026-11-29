@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "eyebrow": {
+      "type": "string",
+      "minLength": 1
+    },
+    "headlineLine1": {
+      "type": "string",
+      "minLength": 1
+    },
+    "headlineLine2": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subtitle": {
+      "type": "string",
+      "minLength": 1
+    },
+    "direct": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value": {
+            "type": "string",
+            "minLength": 1
+          },
+          "href": {
+            "type": "string"
+          },
+          "copyValue": {
+            "type": "string"
+          },
+          "icon": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "label",
+          "value",
+          "icon"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "availabilityCard": {
+      "type": "object",
+      "properties": {
+        "badge": {
+          "type": "string",
+          "minLength": 1
+        },
+        "heading": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ctaLabel": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ctaHref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "responseTimeLabel": {
+          "type": "string",
+          "minLength": 1
+        },
+        "responseTimeValue": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "badge",
+        "heading",
+        "description",
+        "ctaLabel",
+        "ctaHref",
+        "responseTimeLabel",
+        "responseTimeValue"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "eyebrow",
+    "headlineLine1",
+    "headlineLine2",
+    "subtitle",
+    "direct",
+    "availabilityCard"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "../schemas/project.schema.json",
+  "slug": "aether-design-system",
+  "order": 6,
+  "featured": true,
+  "title": "AETHER DESIGN SYSTEM",
+  "subtitle": "Tokenized Accessible React Component Kit",
+  "category": "Frontend & Design Systems",
+  "year": "2024",
+  "hasVideo": false,
+  "screenshots": [],
+  "previewVariant": "token-matrix",
+  "platforms": ["Web", "NPM Package"],
+  "stack": ["React", "TypeScript", "Tailwind CSS", "Storybook", "Figma", "Jest"],
+  "highlights": [
+    "40+ accessible headless primitives passing 100% WCAG AA audits",
+    "Zero-runtime CSS token pipeline standardized across 5 client products",
+    "Cut new frontend feature implementation cycles by 40%"
+  ],
+  "overview": "Production design system and component library built for enterprise React and Next.js teams—unifying Figma design tokens, CSS custom variables, Playwright visual regression tests, and interactive Storybook playgrounds.",
+  "metrics": [
+    { "label": "Components", "value": "40+" },
+    { "label": "Accessibility", "value": "WCAG AA" },
+    { "label": "Runtime CSS", "value": "0 KB" },
+    { "label": "Delivery Gain", "value": "40%" }
+  ],
+  "keyFeatures": [
+    "Zero-runtime CSS variable token compiler synced with Tailwind CSS",
+    "Keyboard-navigable, ARIA-compliant primitives built for complex UI",
+    "Automated Playwright visual diff checks in GitHub Actions",
+    "Interactive Storybook playground with live theme switching"
+  ],
+  "architecture": "Headless Primitive + CSS Variable Design Token Pipeline",
+  "roadmap": [
+    "Tailwind CSS v4 @theme preset export package"
+  ],
+  "links": {
+    "github": "https://github.com/yonasgr"
+  }
+}
+

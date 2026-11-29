@@ -1,0 +1,39 @@
+{
+  "$schema": "./schemas/now.schema.json",
+  "eyebrow": "PERSONAL / NOW",
+  "headlineLine1": "WHAT I'M",
+  "headlineLine2": "DOING NOW.",
+  "updatedAt": "November 2026",
+  "location": "Addis Ababa, Ethiopia (UTC+3)",
+  "summary": "A living snapshot of what I'm currently building, exploring, and refining—updated directly from content/now.json.",
+  "sections": [
+    {
+      "id": "building",
+      "label": "01 / CURRENTLY BUILDING",
+      "title": "Modular Web Architecture & Offline-First Sync",
+      "items": [
+        "Re-architecting my personal web platform on Next.js 16 App Router with a 100% JSON-driven section engine and strict Zod schemas.",
+        "Iterating on Logos Path's low-bandwidth media transcoding and delta synchronization workflows for 15k+ monthly active users.",
+        "Experimenting with lightweight WebGL/GLSL shader surfaces that maintain locked 60 FPS on mid-range mobile devices."
+      ]
+    },
+    {
+      "id": "learning",
+      "label": "02 / EXPLORING & STUDYING",
+      "title": "Systems Craft & Type-Safe Tooling",
+      "items": [
+        "Building faster Rust + Go developer CLI utilities and studying local-first CRDT conflict resolution patterns.",
+        "Deepening Fedora Linux desktop workflow automation, container profiling, and React 19 native View Transitions."
+      ]
+    },
+    {
+      "id": "offscreen",
+      "label": "03 / OFF-SCREEN",
+      "title": "Outside the Terminal",
+      "items": [
+        "Following Premier League football (Manchester United), sketching system diagrams, and mentoring early-career developers in Addis Ababa."
+      ]
+    }
+  ]
+}
+

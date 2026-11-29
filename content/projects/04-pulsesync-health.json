@@ -1,0 +1,41 @@
+{
+  "$schema": "../schemas/project.schema.json",
+  "slug": "pulsesync-health",
+  "order": 4,
+  "featured": true,
+  "title": "PULSESYNC HEALTH",
+  "subtitle": "Telemedicine & Clinical Records Platform",
+  "category": "Full-Stack Web & Real-Time",
+  "year": "2023",
+  "hasVideo": false,
+  "screenshots": [],
+  "previewVariant": "telehealth-mesh",
+  "platforms": ["Web", "Mobile Web"],
+  "stack": ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "WebRTC", "Tailwind CSS"],
+  "highlights": [
+    "Facilitated 10,000+ remote consultations with wait times under 20 minutes",
+    "Peer-to-peer WebRTC video with automatic SFU fallback on weak links",
+    "PostgreSQL Row-Level Security + client-side payload encryption"
+  ],
+  "overview": "HIPAA-aligned clinical web application connecting remote patients with certified practitioners—featuring encrypted health records, WebRTC video consultations, automated triage, and WCAG 2.1 AA accessibility.",
+  "metrics": [
+    { "label": "Consultations", "value": "10k+" },
+    { "label": "Median Wait", "value": "<20m" },
+    { "label": "Security Standard", "value": "HIPAA" },
+    { "label": "Satisfaction", "value": "4.9★" }
+  ],
+  "keyFeatures": [
+    "Strict PostgreSQL RLS policies and client-encrypted clinical records",
+    "Adaptive WebRTC mesh + SFU relay switching for low-bandwidth regions",
+    "Automated post-visit structured clinical summaries and scheduling",
+    "Accessible, high-contrast UI tailored for assistive devices"
+  ],
+  "architecture": "Encrypted Next.js + Supabase RLS + WebRTC Signaling Architecture",
+  "roadmap": [
+    "Offline prescription queue synchronization for rural clinics"
+  ],
+  "links": {
+    "github": "https://github.com/yonasgr"
+  }
+}
+

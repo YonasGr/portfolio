@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "slug": {
+      "type": "string",
+      "minLength": 1
+    },
+    "order": {
+      "default": 99,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "featured": {
+      "default": true,
+      "type": "boolean"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subtitle": {
+      "type": "string",
+      "minLength": 1
+    },
+    "category": {
+      "type": "string",
+      "minLength": 1
+    },
+    "year": {
+      "type": "string",
+      "minLength": 1
+    },
+    "hasVideo": {
+      "default": false,
+      "type": "boolean"
+    },
+    "videoUrl": {
+      "type": "string"
+    },
+    "coverImage": {
+      "type": "string"
+    },
+    "screenshots": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "previewVariant": {
+      "default": "default",
+      "type": "string",
+      "enum": [
+        "mobile-showcase",
+        "webgl-configurator",
+        "distributed-pipeline",
+        "telehealth-mesh",
+        "terminal-cli",
+        "token-matrix",
+        "default"
+      ]
+    },
+    "platforms": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "stack": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "highlights": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "overview": {
+      "type": "string",
+      "minLength": 1
+    },
+    "metrics": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "label",
+          "value"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "keyFeatures": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "architecture": {
+      "type": "string",
+      "minLength": 1
+    },
+    "roadmap": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "links": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "live": {
+          "type": "string"
+        },
+        "github": {
+          "type": "string"
+        },
+        "store": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "slug",
+    "order",
+    "featured",
+    "title",
+    "subtitle",
+    "category",
+    "year",
+    "hasVideo",
+    "screenshots",
+    "previewVariant",
+    "platforms",
+    "stack",
+    "highlights",
+    "overview",
+    "metrics",
+    "keyFeatures",
+    "architecture",
+    "roadmap",
+    "links"
+  ],
+  "additionalProperties": false
+}
