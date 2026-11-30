@@ -9,7 +9,11 @@
   "year": "2026",
   "hasVideo": false,
   "coverImage": "/media/projects/Telegram-Bot.webp",
-  "screenshots": [],
+  "screenshots": [
+    "/media/projects/Safari-Games-ShowCase.png",
+    "/media/projects/Safari-Games-Admin-Dashboard.png",
+    "/media/projects/Safari-Games-Admin-Referrals.png"
+  ],
   "previewVariant": "default",
   "platforms": ["Telegram Mini App", "Web", "WebSockets", "PostgreSQL", "Docker"],
   "stack": [
