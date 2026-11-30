@@ -1,0 +1,56 @@
+{
+  "$schema": "../schemas/project.schema.json",
+  "slug": "attendify",
+  "order": 4,
+  "featured": true,
+  "title": "ATTENDIFY",
+  "subtitle": "Cross-Platform QR & Biometric Attendance System",
+  "category": "Mobile & Web Platform",
+  "year": "2026",
+  "hasVideo": false,
+  "coverImage": "/media/projects/attendify-adaptive-icon.png",
+  "screenshots": [
+    "/media/projects/attendify-adaptive-icon.png"
+  ],
+  "previewVariant": "mobile-showcase",
+  "platforms": ["iOS", "Android", "Web", "Supabase"],
+  "stack": [
+    "React Native",
+    "Expo",
+    "TypeScript",
+    "Supabase",
+    "PostgreSQL",
+    "React",
+    "Vite",
+    "Tailwind CSS",
+    "SQLite"
+  ],
+  "highlights": [
+    "Time-limited QR check-ins with Expo Camera verification and biometric (Face ID / Fingerprint) authentication",
+    "Dedicated React Native + Expo SDK 54 glassmorphic mobile app paired with a React + Vite Admin & Instructor web portal",
+    "Supabase PostgreSQL RLS across 5 core tables, offline SQLite/SecureStore caching, and 58–70% APK size optimization"
+  ],
+  "overview": "A cross-platform university attendance ecosystem pairing an Expo (React Native 0.81) mobile app for students and instructors with a responsive React + Vite web dashboard for administrators and faculty. Built on a unified Supabase PostgreSQL backend with Row-Level Security across five relational tables (users, courses, sessions, enrollments, and attendance records), time-bound QR code check-ins, biometric device authentication, offline SQLite/SecureStore caching, and CSV attendance reporting.",
+  "metrics": [
+    { "label": "APK Reduction", "value": "58–70%" },
+    { "label": "Auth Security", "value": "Biometric + RLS" },
+    { "label": "Core Stack", "value": "Expo 54 + Vite" },
+    { "label": "Data Schema", "value": "5 PG Tables" }
+  ],
+  "keyFeatures": [
+    "Instant QR code attendance sessions with active/expired window enforcement, live Expo Camera scanning, and manual override fallback",
+    "Biometric quick-login via Expo Local Authentication and encrypted credential persistence with Expo Secure Store",
+    "Admin & Instructor Web Portal (React 18, Vite 5, Tailwind CSS, Recharts) featuring system analytics, print-ready QR sheets, and CSV exports",
+    "Offline-resilient mobile experience powered by Expo SQLite and AsyncStorage with bilingual i18next localization",
+    "Glassmorphism UI built with React Native Paper, Reanimated, Expo Blur, and Linear Gradient across mobile workflows",
+    "Production Android release pipeline enabling ProGuard/R8 code shrinking and resource optimization to cut APK size from ~119 MB to 35–50 MB"
+  ],
+  "architecture": "Expo SDK 54 Mobile App + Vite/React Web Portal + Supabase PostgreSQL (RLS) + Local SQLite",
+  "roadmap": [
+    "Automated low-attendance early-warning digests for instructors and academic advisors",
+    "Campus geofence validation and multi-campus semester archive rollups"
+  ],
+  "links": {
+    "github": "https://github.com/yonasGr/attendify"
+  }
+}
