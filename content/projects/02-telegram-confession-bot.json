@@ -1,0 +1,52 @@
+{
+  "$schema": "../schemas/project.schema.json",
+  "slug": "telegram-confession-bot",
+  "order": 2,
+  "featured": true,
+  "title": "TELEGRAM CONFESSION BOT",
+  "subtitle": "Privacy-First Anonymous Community & Moderation Platform",
+  "category": "Backend & Bot Systems",
+  "year": "2026",
+  "hasVideo": false,
+  "screenshots": [],
+  "previewVariant": "default",
+  "platforms": ["Telegram", "Docker", "PostgreSQL", "AWS EC2"],
+  "stack": [
+    "Python",
+    "aiogram 3",
+    "SQLAlchemy",
+    "PostgreSQL",
+    "Alembic",
+    "Docker",
+    "Pydantic",
+    "GitHub Actions"
+  ],
+  "highlights": [
+    "4 registry-driven section pipelines (Confess, Sound/Music, Meme, Others) with semi-blind admin moderation",
+    "Zero-forward privacy shield stripping sender headers via file_id re-sending and SHA-256 salted pseudonyms",
+    "2-way anonymous comment threads, persona anonymization, nested replies, and persistent Postgres Admin Console"
+  ],
+  "overview": "An enterprise-ready, privacy-first Telegram community platform built with Python 3.11+, aiogram 3.x, async SQLAlchemy, and PostgreSQL/SQLite. Community members submit anonymous confessions, music, memes, and media into a semi-blind moderation queue; approved posts publish to a public channel with deep-linked comment threads, randomized commenter personas, and 2-way anonymous author replies.",
+  "metrics": [
+    { "label": "Privacy Model", "value": "Semi-Blind" },
+    { "label": "Post Sections", "value": "4 Types" },
+    { "label": "Relay Flow", "value": "2-Way Anon" },
+    { "label": "Deploy Target", "value": "Docker / EC2" }
+  ],
+  "keyFeatures": [
+    "Metadata stripping using copy_message() and Telegram file_id re-sending—never leaks forward headers or user profiles",
+    "Deterministic SHA-256 salted author pseudonyms (#anon_xxxx) with hidden-ID one-click admin bans and audit logs",
+    "TTL leaky-bucket throttling, ban-check guard, admin-only access guard, and async SQLAlchemy session middleware",
+    "Deep-linked public comment threads with randomized personas, 👍/👎 voting, nested replies, and abuse reporting",
+    "Persistent /admin Command Center in PostgreSQL featuring live analytics, staff lifecycle management, user dossiers, and throttled broadcasts",
+    "Automated CI/CD deployment to AWS EC2 via Docker and GitHub Actions plus /delete_my_data privacy purge support"
+  ],
+  "architecture": "Async FSM Bot Core (aiogram 3.x + SQLAlchemy Async + PostgreSQL/SQLite + TTLCache)",
+  "roadmap": [
+    "Automated toxicity pre-scoring before posts enter the admin review queue",
+    "Scheduled channel digest summaries and configurable community polls"
+  ],
+  "links": {
+    "github": "https://github.com/YonasGr/confession-bot"
+  }
+}

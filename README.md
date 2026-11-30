@@ -2,6 +2,8 @@
 
 Built with **Next.js 16** (App Router, Turbopack, React 19 Server Components, `<ViewTransition>`, Intercepting Routes), **Tailwind CSS v4**, **Motion**, and **Zod-validated JSON content**.
 
+> **For AI Agents & Contributors:** Read [DESIGN_DIRECTIVE.md](./DESIGN_DIRECTIVE.md) before modifying content or adding features.
+
 ## Content Architecture (`content/`)
 
 Every piece of copy, theme styling, project, service, milestone, essay, and dynamic page lives in `.json`:
