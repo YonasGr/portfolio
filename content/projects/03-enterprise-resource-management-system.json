@@ -1,0 +1,53 @@
+{
+  "$schema": "../schemas/project.schema.json",
+  "slug": "enterprise-resource-management-system",
+  "order": 3,
+  "featured": true,
+  "title": "ENTERPRISE RESOURCE MANAGEMENT SYSTEM",
+  "subtitle": "Modular Multi-Role Inventory, Procurement & Requisition Platform",
+  "category": "Full-Stack & Enterprise Systems",
+  "year": "2026",
+  "hasVideo": false,
+  "screenshots": [],
+  "previewVariant": "default",
+  "platforms": ["Web", "REST API", "Docker", "PostgreSQL"],
+  "stack": [
+    "NestJS",
+    "React",
+    "TypeScript",
+    "Prisma",
+    "PostgreSQL",
+    "Redis",
+    "BullMQ",
+    "Tailwind CSS",
+    "Docker"
+  ],
+  "highlights": [
+    "Organization-agnostic store inventory, purchase order, goods-receipt, and department requisition workflows",
+    "5-role JWT + store-scoped RBAC with segregation-of-duties guards across approvals and inspections",
+    "Atomic stock ledgers (Stock-In/Out, Returns, Adjustments), low-stock alerts, audit trails, and operational reports"
+  ],
+  "overview": "A modular, organization-agnostic enterprise inventory, procurement, and material requisition system built with NestJS, Prisma, PostgreSQL, Redis/BullMQ, and React + TypeScript. Engineered so any organization can customize stores, departments, catalogs, and access policies—managing end-to-end workflows from purchase orders and goods inspection to departmental requests, transactional stock issuance, audit logs, and operational reporting.",
+  "metrics": [
+    { "label": "Access Model", "value": "5 Roles + Scope" },
+    { "label": "Stock Ledger", "value": "Atomic TX" },
+    { "label": "Backend Stack", "value": "NestJS + Prisma" },
+    { "label": "Deploy Stack", "value": "Docker + Nginx" }
+  ],
+  "keyFeatures": [
+    "Configurable material catalog and transactional ledger supporting stock-in, stock-out, returns, physical count adjustments, and barcodes",
+    "End-to-end procurement pipeline covering draft purchase orders, approvals, partial deliveries, and inspected goods-receipt linkage",
+    "Segregation-of-duties controls preventing self-approval across requisitions, purchase orders, receipt inspections, and count variances",
+    "Five-role JWT authorization (Administrator, Store Manager, Storekeeper, Requester, Auditor) with store-level and global scope checks",
+    "Live operational dashboard, low-stock threshold notifications, audit-log queries, and interactive Swagger OpenAPI documentation",
+    "Production Docker Compose stack with PostgreSQL, Redis/BullMQ queues, Nginx reverse proxy, and automated DB backup/restore scripts"
+  ],
+  "architecture": "Modular NestJS + Prisma + PostgreSQL + Redis/BullMQ + React/Vite",
+  "roadmap": [
+    "Organization manifest for customizable branding, units, and tenant presets",
+    "Serialized fixed-asset tracking and automated inter-warehouse balance transfers"
+  ],
+  "links": {
+    "github": "https://github.com/YonasGr/AMU-Resource-Management-System"
+  }
+}
