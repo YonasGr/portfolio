@@ -8,6 +8,7 @@
   "category": "Backend & Bot Systems",
   "year": "2026",
   "hasVideo": false,
+  "coverImage": "/media/projects/Telegram-Bot.webp",
   "screenshots": [],
   "previewVariant": "default",
   "platforms": ["Telegram", "Docker", "PostgreSQL", "AWS EC2"],
