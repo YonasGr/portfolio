@@ -1,0 +1,54 @@
+{
+  "$schema": "../schemas/project.schema.json",
+  "slug": "safari-games",
+  "order": 5,
+  "featured": true,
+  "title": "SAFARI GAMES",
+  "subtitle": "Real-Time Multiplayer Telegram Mini App Gaming Suite",
+  "category": "Real-Time Backend & Mini Apps",
+  "year": "2026",
+  "hasVideo": false,
+  "coverImage": "/media/projects/Telegram-Bot.webp",
+  "screenshots": [],
+  "previewVariant": "default",
+  "platforms": ["Telegram Mini App", "Web", "WebSockets", "PostgreSQL", "Docker"],
+  "stack": [
+    "Python",
+    "FastAPI",
+    "PostgreSQL",
+    "asyncpg",
+    "Telegram Bot API",
+    "WebSockets",
+    "HTML5 Canvas",
+    "Docker",
+    "Caddy 2"
+  ],
+  "highlights": [
+    "Four server-authoritative game engines (Ethio Bingo, Fruit Reels, Aviator Crash, Keno Master) built for Telegram Mini Apps",
+    "Provably fair HMAC-SHA256 commit-reveal Aviator RNG with 100ms WebSocket ticks, auto-cashout, and 30k-trial slot RTP verification",
+    "Segregated 3-tier anti-laundering ledger (Real, Won, Bonus) plus 11-module TOTP 2FA Admin Command Center"
+  ],
+  "overview": "A high-concurrency, real-time multiplayer gaming and Telegram Mini App ecosystem unifying Ethio Bingo (75-ball), Fruit Reels (3×3 video slot), Aviator Crash (100ms trajectory), and Keno Master (80-ball synchronized lottery) on FastAPI 4.0.0, asyncpg PostgreSQL 16, and HTML5 Canvas frontends. Engineered with server-authoritative game loops, HMAC-SHA256 commit-reveal fairness, advisory-locked room debits, segregated Real/Won/Bonus wallets with proportional payouts, SMS receipt deduplication, and TOTP 2FA admin operations.",
+  "metrics": [
+    { "label": "Game Engines", "value": "4 Live Modes" },
+    { "label": "Crash Ticks", "value": "100ms WSS" },
+    { "label": "Test Suite", "value": "170 Passing" },
+    { "label": "Backend Core", "value": "FastAPI + PG16" }
+  ],
+  "keyFeatures": [
+    "Ethio Bingo 75-ball multiplayer rooms across 3 stake tracks (250 deterministic cartelas, 30s countdown, 2s ball broadcast, advisory-locked charging)",
+    "Aviator Crash featuring HMAC-SHA256 commit-reveal seeds, dual independent betting panels, 100ms multiplier streaming, and server auto-cashout",
+    "Fruit Reels 3×3 slots with 5 paylines, Monte Carlo 30k-spin RTP presets (85.0–94.5%), daily stop-loss guards, and Keno Master 106s synchronized rounds",
+    "Zero-trust player auth via Telegram WebApp HMAC-SHA256 initData validation (6-hour replay TTL) and Sec-WebSocket-Protocol handshakes",
+    "Three-tier anti-laundering wallet architecture separating Real, Withdrawable (won_balance), and Bonus balances with proportional prize-pool payouts",
+    "11-module Admin Command Center guarded by RFC 6238 TOTP 2FA, Telegram inline cashier deposit/withdrawal alerts, SMS deduplication, and 50-bot rotation"
+  ],
+  "architecture": "FastAPI 4.0 ASGI + Asyncio Game Loops + WebSockets + PostgreSQL 16 (asyncpg) + Caddy 2 / Docker",
+  "roadmap": [
+    "Horizontal multi-worker WebSocket pub/sub synchronization for multi-region tournaments",
+    "Automated seasonal leaderboard brackets and configurable loyalty cashback tiers"
+  ],
+  "links": {
+    "github": "https://github.com/YonasGr/Safari-Games"
+  }
+}
