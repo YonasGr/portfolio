@@ -24,7 +24,10 @@ function paletteToVarMap(p: Palette): Record<string, string> {
     '--theme-border-dark-card': p.borderDarkCard,
     '--theme-hover-tint': p.hoverTint,
     '--theme-code-inline': p.codeInlineBg,
-    '--theme-status-pulse': p.statusPulse,
+    '--theme-accent': p.accent,
+    '--theme-accent-fg': p.accentFg,
+    '--theme-portrait-halo': p.portraitHalo,
+    '--theme-status-pulse': p.statusPulse ?? p.accent,
   };
 }
 

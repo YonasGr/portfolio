@@ -37,7 +37,7 @@ export function FoundationsBlock({ block }: { block: FoundationsData }) {
             <div className="lg:col-span-8 p-7 sm:p-10 md:p-12 border-b lg:border-b-0 lg:border-r border-[var(--theme-border)] flex flex-col justify-between gap-10">
               <p className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight leading-[1.2] text-[var(--theme-ink)] max-w-2xl">
                 {block.statementPrefix}{' '}
-                <span className="underline decoration-4 underline-offset-8">
+                <span className="underline decoration-4 decoration-[var(--theme-accent)] underline-offset-8">
                   {block.statementUnderline}
                 </span>{' '}
                 {block.statementSuffix}
@@ -66,9 +66,9 @@ export function FoundationsBlock({ block }: { block: FoundationsData }) {
             {/* Right 4-col Metric + Security Stack */}
             <div className="lg:col-span-4 flex flex-col">
               <div className="p-8 md:p-10 bg-[var(--theme-dark)] text-[var(--theme-ink-dark)] flex flex-col justify-between min-h-[210px]">
-                <Zap className="w-5 h-5 text-white/40" aria-hidden="true" />
+                <Zap className="w-5 h-5 text-[var(--theme-accent)]" aria-hidden="true" />
                 <div className="space-y-1.5 pt-6">
-                  <p className="font-display font-black text-5xl sm:text-6xl tracking-tighter">
+                  <p className="font-display font-black text-5xl sm:text-6xl tracking-tighter text-[var(--theme-accent)]">
                     {block.metricCard.value}
                   </p>
                   <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-white/55">

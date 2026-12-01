@@ -22,10 +22,6 @@ export default async function NowPage() {
           </h1>
           <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-[var(--theme-ink)]/60">
             <span className="inline-flex items-center gap-2 rounded-full border border-[var(--theme-border)] bg-[var(--theme-subtle)] px-3 py-1">
-              <span
-                className="w-2 h-2 rounded-full animate-pulse"
-                style={{ backgroundColor: 'var(--theme-status-pulse)' }}
-              />
               Updated {now.updatedAt}
             </span>
             <span>·</span>

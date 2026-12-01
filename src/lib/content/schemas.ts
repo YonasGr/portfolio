@@ -86,7 +86,10 @@ export const ThemePaletteSchema = z.object({
   borderDarkCard: z.string().min(1),
   hoverTint: z.string().min(1),
   codeInlineBg: z.string().min(1),
-  statusPulse: z.string().min(1),
+  accent: z.string().min(1),
+  accentFg: z.string().min(1),
+  portraitHalo: z.string().min(1),
+  statusPulse: z.string().min(1).optional(),
 });
 
 export const ThemeSchema = z.object({
@@ -252,7 +255,7 @@ export const AboutSchema = z.object({
     alt: z.string().min(1),
     badge: z.string().min(1),
   }),
-  statusPill: z.string().min(1),
+  statusPill: z.string().min(1).optional(),
   whatIBuild: z.object({
     eyebrow: z.string().min(1),
     heading: z.string().min(1),
@@ -429,7 +432,7 @@ export const HeroBlockSchema = z.object({
   id: z.string().min(1),
   type: z.literal('hero'),
   visible: z.boolean().default(true),
-  availabilityBadge: z.string().min(1),
+  availabilityBadge: z.string().min(1).optional(),
   eyebrow: z.string().min(1),
   displayLine1: z.string().min(1),
   displayLine2: z.string().min(1),

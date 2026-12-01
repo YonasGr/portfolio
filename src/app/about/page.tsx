@@ -61,13 +61,6 @@ export default async function AboutPage() {
                 <span>{site.navigation.cta.label}</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </Link>
-              <span className="inline-flex items-center gap-2 rounded-full border border-[var(--theme-border)] bg-[var(--theme-subtle)] px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--theme-ink)]/75">
-                <span
-                  className="w-2 h-2 rounded-full animate-pulse"
-                  style={{ backgroundColor: 'var(--theme-status-pulse)' }}
-                />
-                {about.statusPill}
-              </span>
             </div>
           </div>
 

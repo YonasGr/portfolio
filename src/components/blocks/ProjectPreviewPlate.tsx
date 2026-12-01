@@ -27,7 +27,7 @@ export function ProjectPreviewPlate({ project }: { project: ProjectData }) {
       <div className="relative z-10 my-auto py-3">
         {project.previewVariant === 'terminal-cli' ? (
           <div className="rounded-xl border border-white/10 bg-black/70 p-3 font-mono text-[10px] text-white/75 space-y-1">
-            <div className="text-emerald-400">$ devpulse audit --workspace</div>
+            <div className="text-[var(--theme-accent)]">$ devpulse audit --workspace</div>
             <div className="text-white/45">✓ 0 vulnerable edges · 42ms cold boot</div>
             <div className="text-white/45">✓ Velocity +60% across release pipeline</div>
           </div>
@@ -58,7 +58,7 @@ export function ProjectPreviewPlate({ project }: { project: ProjectData }) {
           </div>
         ) : project.previewVariant === 'token-matrix' ? (
           <div className="grid grid-cols-4 gap-2">
-            {['#f5f4f0', '#111111', '#22c55e', '#3b82f6'].map((swatch) => (
+            {['#f5f4f0', '#111111', '#c4f835', '#3b82f6'].map((swatch) => (
               <div key={swatch} className="rounded-lg border border-white/15 p-1.5 bg-black/50 space-y-1">
                 <div className="h-4 rounded" style={{ backgroundColor: swatch }} />
                 <div className="text-[8px] font-mono text-white/50 truncate">{swatch}</div>
@@ -75,7 +75,7 @@ export function ProjectPreviewPlate({ project }: { project: ProjectData }) {
                 {project.architecture}
               </div>
             </div>
-            <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
+            <span className="w-2 h-2 rounded-[2px] bg-[var(--theme-accent)] shrink-0" />
           </div>
         )}
       </div>

@@ -79,7 +79,7 @@ This document is the authoritative architectural and visual rulebook for **any A
      * Page & surfaces: `var(--theme-bg)`, `var(--theme-surface-muted)`, `var(--theme-card-light)`, `var(--theme-card-light-hover)`, `var(--theme-subtle)`, `var(--theme-subtle-hover)`, `var(--theme-badge-glass)`
      * Primary buttons & ink: `var(--theme-btn-bg)`, `var(--theme-btn-fg)`, `var(--theme-ink)`, `var(--theme-hover-tint)`, `var(--theme-code-inline)`
      * Dark anchor monoliths: `var(--theme-dark)`, `var(--theme-media-dark)`, `var(--theme-ink-dark)`, `var(--theme-border-dark-card)`
-     * Borders & status: `var(--theme-border)`, `var(--theme-border-hover)`, `var(--theme-status-pulse)`
+     * Borders & acid accent: `var(--theme-border)`, `var(--theme-border-hover)`, `var(--theme-accent)`, `var(--theme-accent-fg)`, `var(--theme-portrait-halo)`
    * Note: Tailwind `dark:` variants work via `@custom-variant dark (&:where(.dark, .dark *));` in `src/app/globals.css`.
 4. **Performance & Motion Discipline:**
    * Keep `src/lib/content/loader.ts` and `src/lib/tech-icons.ts` strictly on the server (React Server Components).

@@ -22,7 +22,10 @@
     "borderDarkCard": "rgba(255, 255, 255, 0.06)",
     "hoverTint": "rgba(0, 0, 0, 0.025)",
     "codeInlineBg": "rgba(0, 0, 0, 0.05)",
-    "statusPulse": "#22c55e"
+    "accent": "#b9f229",
+    "accentFg": "#111111",
+    "portraitHalo": "radial-gradient(closest-side at 50% 46%, rgba(196, 248, 53, 0.74) 0%, rgba(196, 248, 53, 0.38) 54%, rgba(196, 248, 53, 0) 98%)",
+    "statusPulse": "#b9f229"
   },
   "dark": {
     "background": "#0b0b0a",
@@ -44,7 +47,10 @@
     "borderDarkCard": "rgba(255, 255, 255, 0.1)",
     "hoverTint": "rgba(255, 255, 255, 0.035)",
     "codeInlineBg": "rgba(255, 255, 255, 0.08)",
-    "statusPulse": "#22c55e"
+    "accent": "#ccf948",
+    "accentFg": "#0b0b0a",
+    "portraitHalo": "radial-gradient(closest-side at 50% 46%, rgba(204, 249, 72, 0.36) 0%, rgba(196, 248, 53, 0.14) 55%, rgba(196, 248, 53, 0) 98%)",
+    "statusPulse": "#ccf948"
   },
   "texture": {
     "enableNoise": true,

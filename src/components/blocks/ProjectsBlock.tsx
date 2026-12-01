@@ -27,7 +27,7 @@ function ProjectCard({ project }: { project: ProjectData }) {
   const usesGithubIcon = !project.links.live && !project.links.store && Boolean(project.links.github);
 
   return (
-    <article className="group flex flex-col justify-between rounded-[2rem] bg-[var(--theme-dark)] text-[var(--theme-ink-dark)] border border-[var(--theme-border-dark-card)] p-5 sm:p-6 hover:-translate-y-1 hover:shadow-2xl transition-all duration-300">
+    <article className="group flex flex-col justify-between min-w-0 w-full rounded-[2rem] bg-[var(--theme-dark)] text-[var(--theme-ink-dark)] border border-[var(--theme-border-dark-card)] p-5 sm:p-6 hover:-translate-y-1 hover:shadow-2xl transition-all duration-300">
       <div className="space-y-5">
         {/* Media Frame */}
         <div className="relative h-48 rounded-2xl bg-[var(--theme-media-dark)] border border-white/8 overflow-hidden">
@@ -131,7 +131,7 @@ function ProjectCard({ project }: { project: ProjectData }) {
         <Link
           href={`/projects/${project.slug}`}
           scroll={false}
-          className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 text-xs font-black uppercase tracking-[0.14em] text-[#111111] hover:bg-white/90 active:scale-95 transition-all"
+          className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 text-xs font-black uppercase tracking-[0.14em] text-[#111111] hover:bg-[var(--theme-accent)] hover:text-[var(--theme-accent-fg)] active:scale-95 transition-all"
         >
           <span>DETAILS</span>
           <ArrowRight className="w-3.5 h-3.5" />
@@ -191,7 +191,7 @@ export function ProjectsBlock({
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {projects.map((project, idx) => (
-            <Reveal key={project.slug} delay={idx * 0.04} className="flex">
+            <Reveal key={project.slug} delay={idx * 0.04} className="flex min-w-0">
               <ProjectCard project={project} />
             </Reveal>
           ))}

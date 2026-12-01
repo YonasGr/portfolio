@@ -126,15 +126,9 @@ export function ContactBlock({
 
             <Reveal delay={0.12}>
               <div className="rounded-2xl bg-[var(--theme-dark)] text-white border border-[var(--theme-border-dark-card)] p-6 space-y-4">
-                <div className="inline-flex items-center gap-2">
-                  <span
-                    className="w-2 h-2 rounded-full animate-pulse"
-                    style={{ backgroundColor: 'var(--theme-status-pulse)' }}
-                  />
-                  <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-white/55">
-                    {contact.availabilityCard.badge}
-                  </span>
-                </div>
+                <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-white/55">
+                  {contact.availabilityCard.badge}
+                </p>
                 <div className="space-y-1.5">
                   <h3 className="font-display font-black italic uppercase text-xl tracking-tight">
                     {contact.availabilityCard.heading}
@@ -145,7 +139,7 @@ export function ContactBlock({
                 </div>
                 <a
                   href={contact.availabilityCard.ctaHref}
-                  className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-xs font-black uppercase tracking-[0.14em] text-[#111111] hover:bg-white/90 active:scale-95 transition-all"
+                  className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-xs font-black uppercase tracking-[0.14em] text-[#111111] hover:bg-[var(--theme-accent)] hover:text-[var(--theme-accent-fg)] active:scale-95 transition-all"
                 >
                   <span>{contact.availabilityCard.ctaLabel}</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />

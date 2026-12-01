@@ -97,6 +97,18 @@
           "type": "string",
           "minLength": 1
         },
+        "accent": {
+          "type": "string",
+          "minLength": 1
+        },
+        "accentFg": {
+          "type": "string",
+          "minLength": 1
+        },
+        "portraitHalo": {
+          "type": "string",
+          "minLength": 1
+        },
         "statusPulse": {
           "type": "string",
           "minLength": 1
@@ -122,7 +134,9 @@
         "borderDarkCard",
         "hoverTint",
         "codeInlineBg",
-        "statusPulse"
+        "accent",
+        "accentFg",
+        "portraitHalo"
       ],
       "additionalProperties": false
     },
@@ -205,6 +219,18 @@
           "type": "string",
           "minLength": 1
         },
+        "accent": {
+          "type": "string",
+          "minLength": 1
+        },
+        "accentFg": {
+          "type": "string",
+          "minLength": 1
+        },
+        "portraitHalo": {
+          "type": "string",
+          "minLength": 1
+        },
         "statusPulse": {
           "type": "string",
           "minLength": 1
@@ -230,7 +256,9 @@
         "borderDarkCard",
         "hoverTint",
         "codeInlineBg",
-        "statusPulse"
+        "accent",
+        "accentFg",
+        "portraitHalo"
       ],
       "additionalProperties": false
     },

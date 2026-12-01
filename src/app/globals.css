@@ -27,9 +27,17 @@
   --theme-border-dark-card: rgba(255, 255, 255, 0.06);
   --theme-hover-tint: rgba(0, 0, 0, 0.025);
   --theme-code-inline: rgba(0, 0, 0, 0.05);
-  --theme-status-pulse: #22c55e;
+  --theme-accent: #b9f229;
+  --theme-accent-fg: #111111;
+  --theme-portrait-halo: radial-gradient(circle at 50% 44%, rgba(196, 248, 53, 0.72) 0%, rgba(196, 248, 53, 0.36) 46%, rgba(196, 248, 53, 0) 71%);
+  --theme-status-pulse: #b9f229;
   --theme-hero-noise: 0.025;
   --theme-section-noise: 0.05;
+}
+
+::selection {
+  background-color: var(--theme-accent);
+  color: var(--theme-accent-fg);
 }
 
 html {

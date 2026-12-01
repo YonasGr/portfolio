@@ -113,8 +113,11 @@ describe('JSON Content Architecture', () => {
     const css = buildThemeCssString(theme);
     expect(css).toContain(':root { color-scheme: light;');
     expect(css).toContain('--theme-bg: #f5f4f0;');
+    expect(css).toContain('--theme-accent: #b9f229;');
+    expect(css).toContain('--theme-portrait-halo:');
     expect(css).toContain('html.dark { color-scheme: dark;');
     expect(css).toContain('--theme-bg: #0b0b0a;');
+    expect(css).toContain('--theme-accent: #ccf948;');
     expect(css).toContain('--theme-hero-noise: 0.025;');
 
     const noNoiseCss = buildThemeCssString({

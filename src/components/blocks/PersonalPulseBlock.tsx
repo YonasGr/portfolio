@@ -90,7 +90,7 @@ export function PersonalPulseBlock({
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <span className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.22em] text-white/55">
-                    <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
+                    <Sparkles className="w-3.5 h-3.5 text-[var(--theme-accent)]" />
                     NOW · {now.updatedAt}
                   </span>
                   <span className="text-[10px] font-mono text-white/40">{now.location}</span>
@@ -101,7 +101,7 @@ export function PersonalPulseBlock({
                 <ul className="space-y-2 text-xs sm:text-sm text-white/70 leading-relaxed">
                   {now.sections[0]?.items.slice(0, 2).map((line) => (
                     <li key={line} className="flex items-start gap-2">
-                      <span className="mt-1.5 w-1 h-1 rounded-full bg-emerald-400 shrink-0" />
+                      <span className="mt-1.5 w-1.5 h-1.5 rounded-[2px] bg-[var(--theme-accent)] shrink-0" />
                       <span>{line}</span>
                     </li>
                   ))}
