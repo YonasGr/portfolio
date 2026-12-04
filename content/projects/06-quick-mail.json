@@ -1,0 +1,57 @@
+{
+  "$schema": "../schemas/project.schema.json",
+  "slug": "quick-mail",
+  "order": 6,
+  "featured": true,
+  "title": "QUICK MAIL",
+  "subtitle": "Chrome Side-Panel Extension for Gmail (Contribution)",
+  "category": "Browser Extensions",
+  "year": "2026",
+  "hasVideo": false,
+  "coverImage": "/media/projects/QuickMail-Beside.webp",
+  "screenshots": [
+    "/media/projects/QuickMail-Beside.webp",
+    "/media/projects/QuickMail-Tour.webp",
+    "/media/projects/QuickMail-Search.webp",
+    "/media/projects/QuickMail-Tidy.webp",
+    "/media/projects/QuickMail-InboxDark.webp"
+  ],
+  "previewVariant": "default",
+  "platforms": ["Chrome Extension", "Manifest V3", "Side Panel", "Gmail"],
+  "stack": [
+    "TypeScript",
+    "Chrome Manifest V3",
+    "Chrome Side Panel API",
+    "Gmail API",
+    "Gmail Search Operators",
+    "OAuth 2.0"
+  ],
+  "highlights": [
+    "Opens Gmail in a side panel so you can read, search, and tidy mail without ever leaving the tab you're working in",
+    "Gmail-class search with operators like has:attachment, from:, and older_than:1y — any search can be pinned as a saved tab",
+    "Bulk actions across many messages: mark read, star, archive, delete, report spam — with one-click undo"
+  ],
+  "overview": "Quick Mail is a Chrome extension that keeps Gmail beside whatever you're doing. Instead of switching tabs to check email, it renders the inbox in the browser's side panel: news, unread, starred, sent, drafts, and spam are one click apart, and newsletters keep their own design scaled to fit. You can search with full Gmail operators, save searches as tabs, and tidy mail in bulk — mark read, star, archive, delete, or report spam for one message or fifty, with undo a click away. Writing stays in Gmail: compose, reply, and forward open the real app, and the extension itself never sends anything. Contributed as part of a small team on this open-source project.",
+  "metrics": [
+    { "label": "Panel Modes", "value": "Side + Popup" },
+    { "label": "Bulk Tidy", "value": "Unlimited" },
+    { "label": "Manifest", "value": "V3" },
+    { "label": "Chrome", "value": "125+" }
+  ],
+  "keyFeatures": [
+    "Side-panel inbox with one-click tabs for primary, unread, starred, sent, drafts, and spam — plus light and dark themes and reorderable tabs",
+    "Full Gmail operator search (has:attachment, from:ada, older_than:1y) with filters by sender, date, size, and label; any query can be saved as a tab",
+    "Multi-select tidy bar: mark read, star, archive, delete, report spam in one pass over many messages, with a single undo action",
+    "Unread-count badge on the extension icon and configurable notifications — all new mail, primary only, or none",
+    "Read-only by design: composing, replying, and forwarding hand off to Gmail, and the extension never sends email"
+  ],
+  "architecture": "Manifest V3 service worker + Chrome Side Panel API + Gmail API (OAuth 2.0) + TypeScript",
+  "roadmap": [
+    "Extension popup mode for quick single-message glances without the full panel",
+    "Label management and custom search-tab sharing"
+  ],
+  "links": {
+    "live": "https://quickmail.miftahfentaw.site/",
+    "github": "https://github.com/Miftah-Fentaw/quick-mail"
+  }
+}
