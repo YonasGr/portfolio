@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { ArrowUpRight, Copy, FileText, FolderKanban, Globe, Moon, Search, X } from 'lucide-react';
+import { usePageScrollLock } from '@/hooks/usePageScrollLock';
 
 export interface CommandEntry {
   id: string;
@@ -25,6 +26,8 @@ export function CommandMenu({ enabled, placeholder, entries }: CommandMenuProps)
   const [query, setQuery] = useState('');
   const [copiedMsg, setCopiedMsg] = useState<string | null>(null);
   const router = useRouter();
+
+  usePageScrollLock(enabled && open);
 
   useEffect(() => {
     if (!enabled) return;
@@ -108,11 +111,12 @@ export function CommandMenu({ enabled, placeholder, entries }: CommandMenuProps)
       role="dialog"
       aria-modal="true"
       aria-label="Quick navigation command menu"
-      className="fixed inset-0 z-[300] flex items-start justify-center bg-black/55 backdrop-blur-sm px-4 pt-20 sm:pt-28"
+      data-lenis-prevent
+      className="fixed inset-0 z-[300] flex items-start justify-center overflow-y-auto overscroll-contain bg-black/55 backdrop-blur-sm px-4 pt-20 pb-4 sm:pt-28"
       onClick={() => setOpen(false)}
     >
       <div
-        className="w-full max-w-xl rounded-2xl border border-white/10 bg-[#141412] text-white shadow-2xl overflow-hidden"
+        className="flex w-full max-w-xl max-h-[calc(100dvh-6rem)] flex-col rounded-2xl border border-white/10 bg-[#141412] text-white shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-3 px-4 py-3.5 border-b border-white/10">
@@ -134,7 +138,7 @@ export function CommandMenu({ enabled, placeholder, entries }: CommandMenuProps)
           </button>
         </div>
 
-        <div className="max-h-80 overflow-y-auto p-2 space-y-1">
+        <div data-lenis-prevent className="min-h-0 max-h-80 flex-1 overflow-y-auto overscroll-contain p-2 space-y-1">
           {copiedMsg && (
             <div className="px-3 py-2 text-xs font-mono text-emerald-400">{copiedMsg}</div>
           )}

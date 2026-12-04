@@ -4,6 +4,7 @@ import { createContext, useContext, useEffect, useMemo, useSyncExternalStore, ty
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
+import { isPageScrollLocked } from '@/lib/page-scroll-lock';
 
 // Register plugins exactly once for the lifetime of the client bundle.
 gsap.registerPlugin(ScrollTrigger);
@@ -53,11 +54,20 @@ export function ExperienceProvider({ children, enableEffects = true }: Experienc
       smoothWheel: true,
     });
 
+    const onScrollLockChange = (event: Event) => {
+      if ((event as CustomEvent<boolean>).detail) lenis.stop();
+      else lenis.start();
+    };
+
+    window.addEventListener('portfolio:scroll-lock', onScrollLockChange);
+    if (isPageScrollLocked()) lenis.stop();
+
     // Drive ScrollTrigger's refresh off Lenis's smooth scroll, so every
     // scrubbed/pinned timeline samples the smoothed position.
     lenis.on('scroll', ScrollTrigger.update);
 
     return () => {
+      window.removeEventListener('portfolio:scroll-lock', onScrollLockChange);
       lenis.destroy();
     };
   }, [effectsEnabled]);

@@ -8,6 +8,7 @@ import type { ProjectData } from '@/lib/content/schemas';
 import { BrandIcon } from '@/components/ui/BrandIcon';
 import { ProjectPreviewPlate } from '@/components/blocks/ProjectPreviewPlate';
 import { cn } from '@/lib/utils';
+import { usePageScrollLock } from '@/hooks/usePageScrollLock';
 
 interface ProjectDetailViewProps {
   project: ProjectData;
@@ -19,10 +20,12 @@ export function ProjectDetailView({ project, isModal = false, onClose }: Project
   const tabs = ['OVERVIEW', ...(project.hasVideo && project.videoUrl ? ['VIDEO'] : []), ...(project.screenshots.length > 0 ? [`SCREENSHOTS (${project.screenshots.length})`] : [])];
   const [activeTab, setActiveTab] = useState(tabs[0]);
 
+  usePageScrollLock(isModal);
+
   const content = (
-    <div className="rounded-3xl bg-[#111111] text-white border border-white/10 shadow-2xl overflow-hidden">
+    <div className={cn('rounded-3xl bg-[#111111] text-white border border-white/10 shadow-2xl overflow-hidden', isModal && 'flex max-h-[calc(100dvh-1.5rem)] flex-col')}>
       {/* Header */}
-      <div className="px-6 sm:px-8 pt-6 sm:pt-8 pb-4 border-b border-white/10 space-y-5">
+      <div className={cn('px-6 sm:px-8 pt-6 sm:pt-8 pb-4 border-b border-white/10 space-y-5', isModal && 'shrink-0')}>
         <div className="flex items-start justify-between gap-4">
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2 text-[10px] font-mono uppercase tracking-[0.2em] text-white/45">
@@ -90,7 +93,13 @@ export function ProjectDetailView({ project, isModal = false, onClose }: Project
       </div>
 
       {/* Body */}
-      <div className="p-6 sm:p-8 space-y-8 max-h-[75vh] overflow-y-auto">
+      <div
+        data-lenis-prevent={isModal || undefined}
+        className={cn(
+          'p-6 sm:p-8 space-y-8 overflow-y-auto',
+          isModal ? 'min-h-0 flex-1 overscroll-contain' : 'max-h-[75vh]'
+        )}
+      >
         {activeTab === 'OVERVIEW' && (
           <>
             <p className="text-sm sm:text-base text-white/80 leading-relaxed">{project.overview}</p>
@@ -249,7 +258,8 @@ export function ProjectDetailView({ project, isModal = false, onClose }: Project
         role="dialog"
         aria-modal="true"
         aria-label={project.title}
-        className="fixed inset-0 z-[260] flex items-center justify-center bg-black/70 backdrop-blur-sm p-3 sm:p-6"
+        data-lenis-prevent
+        className="fixed inset-0 z-[260] flex items-center justify-center overflow-y-auto overscroll-contain bg-black/70 backdrop-blur-sm p-3 sm:p-6"
         onClick={onClose}
       >
         <div className="w-full max-w-4xl" onClick={(e) => e.stopPropagation()}>

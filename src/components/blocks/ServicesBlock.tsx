@@ -6,6 +6,7 @@ import { ArrowRight, ArrowUpRight, Check, X } from 'lucide-react';
 import type { ServicesData } from '@/lib/content/schemas';
 import { DomainIcon } from '@/components/ui/BrandIcon';
 import { Reveal } from '@/components/ui/Reveal';
+import { usePageScrollLock } from '@/hooks/usePageScrollLock';
 
 interface ServicesBlockProps {
   id?: string;
@@ -15,6 +16,8 @@ interface ServicesBlockProps {
 export function ServicesBlock({ id = 'services', services }: ServicesBlockProps) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const selected = services.items.find((item) => item.id === selectedId) ?? null;
+
+  usePageScrollLock(selected !== null);
 
   useEffect(() => {
     if (!selected) return;
@@ -151,11 +154,12 @@ export function ServicesBlock({ id = 'services', services }: ServicesBlockProps)
           role="dialog"
           aria-modal="true"
           aria-label={selected.title}
-          className="fixed inset-0 z-[250] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
+          data-lenis-prevent
+          className="fixed inset-0 z-[250] flex items-center justify-center overflow-y-auto overscroll-contain bg-black/60 backdrop-blur-sm p-4"
           onClick={() => setSelectedId(null)}
         >
           <div
-            className="relative w-full max-w-2xl rounded-3xl bg-[#111111] text-white border border-white/10 shadow-2xl overflow-hidden"
+            className="relative w-full max-w-2xl max-h-[calc(100dvh-2rem)] rounded-3xl bg-[#111111] text-white border border-white/10 shadow-2xl overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             <div
@@ -164,7 +168,7 @@ export function ServicesBlock({ id = 'services', services }: ServicesBlockProps)
                 backgroundImage: `linear-gradient(to right, ${selected.accentFrom}, ${selected.accentTo})`,
               }}
             />
-            <div className="p-6 sm:p-8 space-y-6">
+            <div data-lenis-prevent className="max-h-[calc(100dvh-2.5rem)] overflow-y-auto overscroll-contain p-6 sm:p-8 space-y-6">
               <div className="flex items-start justify-between gap-4">
                 <div className="flex items-center gap-4">
                   <span
