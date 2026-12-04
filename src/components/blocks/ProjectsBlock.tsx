@@ -8,6 +8,7 @@ import type { ProjectData } from '@/lib/content/schemas';
 import { BrandIcon } from '@/components/ui/BrandIcon';
 import { Reveal } from '@/components/ui/Reveal';
 import { ProjectPreviewPlate } from '@/components/blocks/ProjectPreviewPlate';
+import GlareHover from '@/components/react-bits/GlareHover';
 import { cn } from '@/lib/utils';
 
 interface ProjectsBlockProps {
@@ -39,36 +40,56 @@ function ProjectCard({ project }: { project: ProjectData }) {
           )}
 
           {project.screenshots.length > 1 ? (
-            <div className="flex h-full gap-2 p-2.5 overflow-x-auto">
-              {project.screenshots.slice(0, 4).map((src, idx) => {
-                const expanded = activeThumb === idx;
-                return (
-                  <button
-                    key={src}
-                    type="button"
-                    onClick={() => setActiveThumb(idx)}
-                    aria-label={`Preview screenshot ${idx + 1} of ${project.title}`}
-                    className={cn(
-                      'relative h-full shrink-0 rounded-xl overflow-hidden border transition-all duration-300 cursor-pointer',
-                      expanded
-                        ? 'w-44 border-white opacity-100'
-                        : 'w-24 border-white/10 opacity-60 hover:opacity-90'
-                    )}
-                  >
-                    <Image
-                      src={src}
-                      alt={`${project.title} screenshot ${idx + 1}`}
-                      fill
-                      sizes="180px"
-                      className="object-cover"
-                    />
-                  </button>
-                );
-              })}
-            </div>
+            <GlareHover
+              width="100%"
+              height="100%"
+              className="h-full w-full !grid !border-0"
+              borderRadius="1rem"
+              glareColor="var(--theme-accent)"
+              glareOpacity={0.42}
+              glareSize={22}
+              rimGlint={false}
+            >
+              <div className="flex h-full w-full gap-2 p-2.5 overflow-x-auto">
+                {project.screenshots.slice(0, 4).map((src, idx) => {
+                  const expanded = activeThumb === idx;
+                  return (
+                    <button
+                      key={src}
+                      type="button"
+                      onClick={() => setActiveThumb(idx)}
+                      aria-label={`Preview screenshot ${idx + 1} of ${project.title}`}
+                      className={cn(
+                        'relative h-full shrink-0 rounded-xl overflow-hidden border transition-all duration-300 cursor-pointer',
+                        expanded
+                          ? 'w-44 border-white opacity-100'
+                          : 'w-24 border-white/10 opacity-60 hover:opacity-90'
+                      )}
+                    >
+                      <Image
+                        src={src}
+                        alt={`${project.title} screenshot ${idx + 1}`}
+                        fill
+                        sizes="180px"
+                        className="object-cover"
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+            </GlareHover>
           ) : project.coverImage || project.screenshots.length === 1 ? (
             <ViewTransition name={`project-cover-${project.slug}`}>
-              <div className="relative w-full h-full">
+              <GlareHover
+                width="100%"
+                height="100%"
+                className="h-full w-full !grid !border-0"
+                borderRadius="1rem"
+                glareColor="var(--theme-accent)"
+                glareOpacity={0.42}
+                glareSize={22}
+                rimGlint={false}
+              >
                 <Image
                   src={project.coverImage ?? project.screenshots[0]}
                   alt={`${project.title} showcase`}
@@ -76,7 +97,7 @@ function ProjectCard({ project }: { project: ProjectData }) {
                   sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw"
                   className="object-cover group-hover:scale-[1.03] transition-transform duration-500"
                 />
-              </div>
+              </GlareHover>
             </ViewTransition>
           ) : (
             <ProjectPreviewPlate project={project} />

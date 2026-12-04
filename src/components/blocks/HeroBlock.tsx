@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import type { z } from 'zod';
 import type { HeroBlockSchema } from '@/lib/content/schemas';
+import SplitText from '@/components/react-bits/SplitText';
+import Magnet from '@/components/react-bits/Magnet';
 
 type HeroBlockData = z.infer<typeof HeroBlockSchema>;
 
@@ -38,12 +40,22 @@ export function HeroBlock({ block }: { block: HeroBlockData }) {
 
         {/* Massive Solid-Over-Outlined Display Type */}
         <div className="relative flex flex-col items-center w-full select-none">
-          <p className="font-display font-black uppercase text-[clamp(4.5rem,10.8vw,10.25rem)] leading-[0.84] tracking-[-0.06em] text-[var(--theme-ink)] text-center">
-            {block.displayLine1}
-          </p>
-          <p className="font-display font-black italic uppercase text-[clamp(4.5rem,10.8vw,10.25rem)] leading-[0.84] tracking-[-0.06em] text-stroke-ink text-center -mt-1">
-            {block.displayLine2}
-          </p>
+          <SplitText
+            text={block.displayLine1}
+            className="font-display font-black uppercase text-[clamp(4.5rem,10.8vw,10.25rem)] leading-[0.84] tracking-[-0.06em] text-[var(--theme-ink)] text-center"
+            trigger="load"
+            effect="rise"
+            delay={24}
+            duration={0.9}
+          />
+          <SplitText
+            text={block.displayLine2}
+            className="font-display font-black italic uppercase text-[clamp(4.5rem,10.8vw,10.25rem)] leading-[0.84] tracking-[-0.06em] text-stroke-ink text-center -mt-1"
+            trigger="load"
+            effect="rise"
+            delay={24}
+            duration={0.9}
+          />
 
           {/* Centered Monochrome Cutout Portrait */}
           {block.portrait.enabled && (
@@ -66,21 +78,25 @@ export function HeroBlock({ block }: { block: HeroBlockData }) {
 
           {/* Overlaid Dual CTAs */}
           <div className="relative z-20 -mt-14 flex items-center gap-3">
-            <a
-              href={block.primaryCta.href}
-              download={block.primaryCta.download}
-              className="inline-flex items-center gap-2 rounded-md bg-[var(--theme-btn-bg)] px-6 py-3 text-xs font-bold tracking-wide text-[var(--theme-btn-fg)] shadow-lg hover:bg-[var(--theme-accent)] hover:text-[var(--theme-accent-fg)] active:scale-95 transition-all"
-            >
-              <span>{block.primaryCta.label}</span>
-              <ArrowDown className="w-3.5 h-3.5" />
-            </a>
-            <Link
-              href={block.secondaryCta.href}
-              className="inline-flex items-center gap-2 rounded-md border border-[var(--theme-border)] bg-[var(--theme-subtle)] backdrop-blur-sm px-6 py-3 text-xs font-bold tracking-wide text-[var(--theme-ink)] shadow-sm hover:bg-[var(--theme-subtle-hover)] hover:border-[var(--theme-border-hover)] active:scale-95 transition-all"
-            >
-              <span>{block.secondaryCta.label}</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </Link>
+            <Magnet padding={80} magnetStrength={9} maxOffset={5}>
+              <a
+                href={block.primaryCta.href}
+                download={block.primaryCta.download}
+                className="inline-flex items-center gap-2 rounded-md bg-[var(--theme-btn-bg)] px-6 py-3 text-xs font-bold tracking-wide text-[var(--theme-btn-fg)] shadow-lg hover:bg-[var(--theme-accent)] hover:text-[var(--theme-accent-fg)] active:scale-95 transition-all"
+              >
+                <span>{block.primaryCta.label}</span>
+                <ArrowDown className="w-3.5 h-3.5" />
+              </a>
+            </Magnet>
+            <Magnet padding={80} magnetStrength={9} maxOffset={5}>
+              <Link
+                href={block.secondaryCta.href}
+                className="inline-flex items-center gap-2 rounded-md border border-[var(--theme-border)] bg-[var(--theme-subtle)] backdrop-blur-sm px-6 py-3 text-xs font-bold tracking-wide text-[var(--theme-ink)] shadow-sm hover:bg-[var(--theme-subtle-hover)] hover:border-[var(--theme-border-hover)] active:scale-95 transition-all"
+              >
+                <span>{block.secondaryCta.label}</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </Link>
+            </Magnet>
           </div>
         </div>
       </div>
@@ -108,12 +124,22 @@ export function HeroBlock({ block }: { block: HeroBlockData }) {
       {/* Mobile Poster Layout */}
       <div className="md:hidden relative z-10 flex flex-col gap-5 pt-2">
         <div className="select-none">
-          <p className="font-display font-black uppercase text-[14.5vw] leading-[0.86] tracking-[-0.05em] text-[var(--theme-ink)]">
-            {block.displayLine1}
-          </p>
-          <p className="font-display font-black italic uppercase text-[14.5vw] leading-[0.86] tracking-[-0.05em] text-stroke-ink">
-            {block.displayLine2}
-          </p>
+          <SplitText
+            text={block.displayLine1}
+            className="!block font-display font-black uppercase text-[14.5vw] leading-[0.86] tracking-[-0.05em] text-[var(--theme-ink)]"
+            trigger="load"
+            effect="rise"
+            delay={24}
+            duration={0.9}
+          />
+          <SplitText
+            text={block.displayLine2}
+            className="!block font-display font-black italic uppercase text-[14.5vw] leading-[0.86] tracking-[-0.05em] text-stroke-ink"
+            trigger="load"
+            effect="rise"
+            delay={24}
+            duration={0.9}
+          />
         </div>
 
         {block.portrait.enabled && (
@@ -139,21 +165,25 @@ export function HeroBlock({ block }: { block: HeroBlockData }) {
         </h1>
 
         <div className="grid grid-cols-2 gap-3">
-          <a
-            href={block.primaryCta.href}
-            download={block.primaryCta.download}
-            className="inline-flex items-center justify-center gap-2 rounded-md bg-[var(--theme-btn-bg)] px-4 py-3 text-xs font-bold text-[var(--theme-btn-fg)]"
-          >
-            <span>{block.primaryCta.label}</span>
-            <ArrowDown className="w-3.5 h-3.5" />
-          </a>
-          <Link
-            href={block.secondaryCta.href}
-            className="inline-flex items-center justify-center gap-2 rounded-md border border-[var(--theme-border)] bg-[var(--theme-subtle)] px-4 py-3 text-xs font-bold text-[var(--theme-ink)]"
-          >
-            <span>{block.secondaryCta.label}</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </Link>
+          <Magnet padding={60} magnetStrength={10} maxOffset={3} style={{ display: 'block', width: '100%' }}>
+            <a
+              href={block.primaryCta.href}
+              download={block.primaryCta.download}
+              className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-[var(--theme-btn-bg)] px-4 py-3 text-xs font-bold text-[var(--theme-btn-fg)]"
+            >
+              <span>{block.primaryCta.label}</span>
+              <ArrowDown className="w-3.5 h-3.5" />
+            </a>
+          </Magnet>
+          <Magnet padding={60} magnetStrength={10} maxOffset={3} style={{ display: 'block', width: '100%' }}>
+            <Link
+              href={block.secondaryCta.href}
+              className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-[var(--theme-border)] bg-[var(--theme-subtle)] px-4 py-3 text-xs font-bold text-[var(--theme-ink)]"
+            >
+              <span>{block.secondaryCta.label}</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
+          </Magnet>
         </div>
 
         <div className="flex flex-wrap gap-2 pt-1">
