@@ -10,7 +10,7 @@ import {
   getWritingList,
 } from '@/lib/content/loader';
 import { buildThemeCssString } from '@/lib/theme';
-import { MotionProvider } from '@/components/providers/MotionProvider';
+import { ExperienceProvider } from '@/components/providers/ExperienceProvider';
 import { ThemeProvider } from '@/components/providers/ThemeProvider';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
@@ -163,7 +163,7 @@ export default async function RootLayout({
       </head>
       <body className="antialiased selection:bg-[var(--theme-btn-bg)] selection:text-[var(--theme-btn-fg)]">
         <ThemeProvider defaultMode={theme.defaultMode} allowToggle={theme.allowToggle}>
-          <MotionProvider enableReveal={theme.motion.enableRevealAnimations}>
+          <ExperienceProvider enableEffects={theme.motion.enableRevealAnimations}>
             <Header site={site} allowThemeToggle={theme.allowToggle} />
             <main id="main" className="min-h-screen">
               {children}
@@ -175,7 +175,7 @@ export default async function RootLayout({
               placeholder={site.navigation.commandMenu.placeholder}
               entries={commandEntries}
             />
-          </MotionProvider>
+          </ExperienceProvider>
         </ThemeProvider>
       </body>
     </html>
