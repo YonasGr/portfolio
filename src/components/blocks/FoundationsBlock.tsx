@@ -4,6 +4,7 @@ import type { z } from 'zod';
 import type { FoundationsBlockSchema } from '@/lib/content/schemas';
 import { Reveal } from '@/components/ui/Reveal';
 import { TechIcon } from '@/components/ui/TechIcon';
+import { MetricCountUp } from '@/components/react-bits/MetricCountUp';
 
 type FoundationsData = z.infer<typeof FoundationsBlockSchema>;
 
@@ -69,7 +70,7 @@ export function FoundationsBlock({ block }: { block: FoundationsData }) {
                 <Zap className="w-5 h-5 text-[var(--theme-accent)]" aria-hidden="true" />
                 <div className="space-y-1.5 pt-6">
                   <p className="font-display font-black text-5xl sm:text-6xl tracking-tighter text-[var(--theme-accent)]">
-                    {block.metricCard.value}
+                    <MetricCountUp value={block.metricCard.value} />
                   </p>
                   <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-white/55">
                     {block.metricCard.label}

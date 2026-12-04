@@ -9,6 +9,7 @@ import { BrandIcon } from '@/components/ui/BrandIcon';
 import { Reveal } from '@/components/ui/Reveal';
 import { ProjectPreviewPlate } from '@/components/blocks/ProjectPreviewPlate';
 import GlareHover from '@/components/react-bits/GlareHover';
+import Magnet from '@/components/react-bits/Magnet';
 import { cn } from '@/lib/utils';
 
 interface ProjectsBlockProps {
@@ -149,14 +150,16 @@ function ProjectCard({ project }: { project: ProjectData }) {
 
       {/* Actions */}
       <div className="flex items-center gap-2.5 pt-6">
-        <Link
-          href={`/projects/${project.slug}`}
-          scroll={false}
-          className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 text-xs font-black uppercase tracking-[0.14em] text-[#111111] hover:bg-[var(--theme-accent)] hover:text-[var(--theme-accent-fg)] active:scale-95 transition-all"
-        >
-          <span>DETAILS</span>
-          <ArrowRight className="w-3.5 h-3.5" />
-        </Link>
+        <Magnet padding={40} magnetStrength={14} maxOffset={3} wrapperClassName="flex-1" style={{ display: 'block' }}>
+          <Link
+            href={`/projects/${project.slug}`}
+            scroll={false}
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 text-xs font-black uppercase tracking-[0.14em] text-[#111111] hover:bg-[var(--theme-accent)] hover:text-[var(--theme-accent-fg)] active:scale-95 transition-all"
+          >
+            <span>DETAILS</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </Magnet>
         {externalUrl && (
           <a
             href={externalUrl}

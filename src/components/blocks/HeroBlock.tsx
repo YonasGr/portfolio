@@ -45,16 +45,16 @@ export function HeroBlock({ block }: { block: HeroBlockData }) {
             className="font-display font-black uppercase text-[clamp(4.5rem,10.8vw,10.25rem)] leading-[0.84] tracking-[-0.06em] text-[var(--theme-ink)] text-center"
             trigger="load"
             effect="rise"
-            delay={24}
-            duration={0.9}
+            delay={64}
+            duration={1.15}
           />
           <SplitText
             text={block.displayLine2}
             className="font-display font-black italic uppercase text-[clamp(4.5rem,10.8vw,10.25rem)] leading-[0.84] tracking-[-0.06em] text-stroke-ink text-center -mt-1"
             trigger="load"
             effect="rise"
-            delay={24}
-            duration={0.9}
+            delay={64}
+            duration={1.15}
           />
 
           {/* Centered Monochrome Cutout Portrait */}
@@ -129,16 +129,16 @@ export function HeroBlock({ block }: { block: HeroBlockData }) {
             className="!block font-display font-black uppercase text-[14.5vw] leading-[0.86] tracking-[-0.05em] text-[var(--theme-ink)]"
             trigger="load"
             effect="rise"
-            delay={24}
-            duration={0.9}
+            delay={64}
+            duration={1.15}
           />
           <SplitText
             text={block.displayLine2}
             className="!block font-display font-black italic uppercase text-[14.5vw] leading-[0.86] tracking-[-0.05em] text-stroke-ink"
             trigger="load"
             effect="rise"
-            delay={24}
-            duration={0.9}
+            delay={64}
+            duration={1.15}
           />
         </div>
 
