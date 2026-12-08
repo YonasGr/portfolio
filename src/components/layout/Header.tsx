@@ -6,6 +6,7 @@ import { Menu, Search, X } from 'lucide-react';
 import type { SiteConfig } from '@/lib/content/schemas';
 import { BrandIcon } from '@/components/ui/BrandIcon';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
+import { useChapters } from '@/components/providers/ChapterProvider';
 import { cn } from '@/lib/utils';
 
 interface HeaderProps {
@@ -16,6 +17,8 @@ interface HeaderProps {
 export function Header({ site, allowThemeToggle = true }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { chapters, activeIndex } = useChapters();
+  const activeChapter = activeIndex > 0 ? chapters[activeIndex] : null;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -47,16 +50,37 @@ export function Header({ site, allowThemeToggle = true }: HeaderProps) {
             : 'bg-transparent'
         )}
       >
+        {chapters.length > 0 && (
+          <span
+            aria-hidden="true"
+            className="absolute left-0 right-0 bottom-0 h-px origin-left bg-[var(--theme-ink)]/70"
+            style={{ transform: 'scaleX(var(--page-progress, 0))' }}
+          />
+        )}
         <div className="max-w-[90rem] mx-auto flex items-center justify-between gap-4">
-          <Link
-            href="/"
-            className="text-2xl md:text-3xl font-black tracking-tighter text-[var(--theme-ink)] shrink-0"
-          >
-            {site.identity.wordmark}
-            {site.identity.accentDot && (
-              <span className="text-[var(--theme-ink)]/35 ml-0.5">.</span>
-            )}
-          </Link>
+          <div className="flex items-baseline gap-4 min-w-0">
+            <Link
+              href="/"
+              className="text-2xl md:text-3xl font-black tracking-tighter text-[var(--theme-ink)] shrink-0"
+            >
+              {site.identity.wordmark}
+              {site.identity.accentDot && (
+                <span className="text-[var(--theme-ink)]/35 ml-0.5">.</span>
+              )}
+            </Link>
+            {/* Current chapter, only while a page with chapters is past its intro */}
+            <span
+              aria-hidden="true"
+              className={cn(
+                'font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[var(--theme-ink)]/55 transition-opacity duration-300 truncate',
+                activeChapter ? 'opacity-100' : 'opacity-0'
+              )}
+            >
+              {activeChapter
+                ? `${String(activeIndex).padStart(2, '0')} · ${activeChapter.label}`
+                : '\u00a0'}
+            </span>
+          </div>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-5 lg:gap-7">

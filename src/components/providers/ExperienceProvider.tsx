@@ -9,26 +9,62 @@ import { isPageScrollLocked } from '@/lib/page-scroll-lock';
 // Register plugins exactly once for the lifetime of the client bundle.
 gsap.registerPlugin(ScrollTrigger);
 
+// Mobile browsers resize the viewport as the URL bar collapses; without this,
+// every pinned / scrubbed scene would recalculate (and jump) mid-scroll.
+ScrollTrigger.config({ ignoreMobileResize: true });
+
+// The live Lenis instance (null when effects are off), so programmatic jumps
+// (chapter rail, anchors) travel through the same smooth-scroll engine.
+let activeLenis: Lenis | null = null;
+
+/** Smoothly scroll to an element, via Lenis when it is running, natively otherwise. */
+export function scrollToElement(target: HTMLElement, offset = 0) {
+  if (activeLenis) {
+    activeLenis.scrollTo(target, { offset });
+    return;
+  }
+  const top = target.getBoundingClientRect().top + window.scrollY + offset;
+  window.scrollTo({ top, behavior: 'smooth' });
+}
+
 interface ExperienceContextValue {
+  /** Motion effects are on (theme flag on AND no reduced-motion preference). */
   enabled: boolean;
   reducedMotion: boolean;
+  /**
+   * Desktop-only scroll "scenes" (sticky / pinned / scrubbed layouts) may run.
+   * False on touch & small screens and whenever motion is reduced, so those
+   * visitors always get the static layout with identical content.
+   */
+  scenes: boolean;
 }
 
 const ExperienceContext = createContext<ExperienceContextValue>({
   enabled: false,
   reducedMotion: false,
+  scenes: false,
 });
 
 const reducedMotionQuery = '(prefers-reduced-motion: reduce)';
+const sceneQuery = '(min-width: 1024px) and (hover: hover) and (pointer: fine)';
 
-function subscribeToMotionPreference(onChange: () => void) {
-  const media = window.matchMedia(reducedMotionQuery);
-  media.addEventListener('change', onChange);
-  return () => media.removeEventListener('change', onChange);
+function subscribeTo(query: string) {
+  return (onChange: () => void) => {
+    const media = window.matchMedia(query);
+    media.addEventListener('change', onChange);
+    return () => media.removeEventListener('change', onChange);
+  };
 }
+
+const subscribeToMotionPreference = subscribeTo(reducedMotionQuery);
+const subscribeToSceneViewport = subscribeTo(sceneQuery);
 
 function getReducedMotionPreference() {
   return window.matchMedia(reducedMotionQuery).matches;
+}
+
+function getSceneViewport() {
+  return window.matchMedia(sceneQuery).matches;
 }
 
 interface ExperienceProviderProps {
@@ -43,16 +79,25 @@ export function ExperienceProvider({ children, enableEffects = true }: Experienc
     getReducedMotionPreference,
     () => false
   );
+  const sceneViewport = useSyncExternalStore(subscribeToSceneViewport, getSceneViewport, () => false);
   const effectsEnabled = enableEffects && !reducedMotion;
+  const scenesEnabled = effectsEnabled && sceneViewport;
 
   useEffect(() => {
     if (!effectsEnabled) return;
 
+    // Lenis is driven by GSAP's ticker (not its own rAF loop) so smooth scroll,
+    // ScrollTrigger and every scrubbed timeline share one clock and never fight.
     const lenis = new Lenis({
       lerp: 0.1,
-      autoRaf: true,
+      autoRaf: false,
       smoothWheel: true,
     });
+
+    activeLenis = lenis;
+    const tick = (time: number) => lenis.raf(time * 1000);
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
 
     const onScrollLockChange = (event: Event) => {
       if ((event as CustomEvent<boolean>).detail) lenis.stop();
@@ -62,19 +107,29 @@ export function ExperienceProvider({ children, enableEffects = true }: Experienc
     window.addEventListener('portfolio:scroll-lock', onScrollLockChange);
     if (isPageScrollLocked()) lenis.stop();
 
-    // Drive ScrollTrigger's refresh off Lenis's smooth scroll, so every
-    // scrubbed/pinned timeline samples the smoothed position.
+    // Drive ScrollTrigger off Lenis's smoothed position.
     lenis.on('scroll', ScrollTrigger.update);
 
+    // Web fonts change text metrics after first paint; pinned/scrubbed scenes
+    // measure layout, so re-measure once fonts have settled.
+    let cancelled = false;
+    document.fonts?.ready.then(() => {
+      if (!cancelled) ScrollTrigger.refresh();
+    });
+
     return () => {
+      cancelled = true;
       window.removeEventListener('portfolio:scroll-lock', onScrollLockChange);
+      gsap.ticker.remove(tick);
+      gsap.ticker.lagSmoothing(500, 33);
+      if (activeLenis === lenis) activeLenis = null;
       lenis.destroy();
     };
   }, [effectsEnabled]);
 
   const value = useMemo(
-    () => ({ enabled: effectsEnabled, reducedMotion }),
-    [effectsEnabled, reducedMotion]
+    () => ({ enabled: effectsEnabled, reducedMotion, scenes: scenesEnabled }),
+    [effectsEnabled, reducedMotion, scenesEnabled]
   );
 
   return <ExperienceContext.Provider value={value}>{children}</ExperienceContext.Provider>;

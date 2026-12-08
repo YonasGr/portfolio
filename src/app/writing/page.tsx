@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { getWritingList } from '@/lib/content/loader';
 import { Reveal } from '@/components/ui/Reveal';
+import { PageHeader, PageSubtitle } from '@/components/layout/PageHeader';
 
 export const metadata: Metadata = {
   title: 'Writing',
@@ -14,22 +15,20 @@ export default async function WritingIndexPage() {
   return (
     <div className="pt-28 pb-24 px-4 sm:px-6 md:px-12">
       <div className="max-w-5xl mx-auto space-y-14">
-        <div className="space-y-3">
-          <p className="text-[10px] font-bold uppercase tracking-[0.35em] text-[var(--theme-ink)]/55">
-            PERSONAL / FIELD NOTES
-          </p>
-          <h1 className="font-display font-black uppercase text-4xl sm:text-6xl leading-[0.9] tracking-[-0.04em]">
-            <span className="block">WRITING &amp;</span>
-            <span className="block italic text-[var(--theme-ink)]/35">ENGINEERING NOTES.</span>
-          </h1>
-          <p className="text-sm sm:text-base text-[var(--theme-ink)]/70 max-w-2xl leading-relaxed">
+        <PageHeader
+          eyebrow="PERSONAL / FIELD NOTES"
+          line1="WRITING &"
+          line2="ENGINEERING NOTES."
+          className="space-y-3"
+        >
+          <PageSubtitle>
             Essays and technical notes rendered directly from typed JSON blocks inside{' '}
             <code className="font-mono text-xs bg-[var(--theme-code-inline)] px-1.5 py-0.5 rounded">
               content/writing/*.json
             </code>
             .
-          </p>
-        </div>
+          </PageSubtitle>
+        </PageHeader>
 
         <div className="divide-y divide-[var(--theme-border)] border-y border-[var(--theme-border)]">
           {posts.map((post, idx) => (

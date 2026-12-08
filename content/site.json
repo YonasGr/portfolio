@@ -31,8 +31,8 @@
   "navigation": {
     "skipLabel": "Skip to content",
     "items": [
-      { "label": "Services", "href": "/#services" },
       { "label": "Projects", "href": "/#projects" },
+      { "label": "Services", "href": "/#services" },
       { "label": "Experience", "href": "/#experience" },
       { "label": "Writing", "href": "/writing" },
       { "label": "About", "href": "/about" },
@@ -133,8 +133,8 @@
   "footer": {
     "tagline": "Engineering resilient full-stack systems & tactile interfaces.",
     "links": [
-      { "label": "SERVICES", "href": "/#services" },
       { "label": "PROJECTS", "href": "/#projects" },
+      { "label": "SERVICES", "href": "/#services" },
       { "label": "EXPERIENCE", "href": "/#experience" },
       { "label": "WRITING", "href": "/writing" },
       { "label": "NOW", "href": "/now" },

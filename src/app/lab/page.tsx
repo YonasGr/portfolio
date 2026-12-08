@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { getExperiments } from '@/lib/content/loader';
 import { Reveal } from '@/components/ui/Reveal';
+import { PageHeader, PageSubtitle } from '@/components/layout/PageHeader';
 
 export const metadata: Metadata = {
   title: 'Lab',
@@ -14,18 +15,14 @@ export default async function LabPage() {
   return (
     <div className="pt-28 pb-24 px-4 sm:px-6 md:px-12">
       <div className="max-w-7xl mx-auto space-y-14">
-        <div className="space-y-3">
-          <p className="text-[10px] font-bold uppercase tracking-[0.35em] text-[var(--theme-ink)]/55">
-            {lab.eyebrow}
-          </p>
-          <h1 className="font-display font-black uppercase text-4xl sm:text-6xl leading-[0.9] tracking-[-0.04em]">
-            <span className="block">{lab.headlineLine1}</span>
-            <span className="block italic text-[var(--theme-ink)]/35">{lab.headlineLine2}</span>
-          </h1>
-          <p className="text-sm sm:text-base text-[var(--theme-ink)]/70 max-w-2xl leading-relaxed">
-            {lab.subtitle}
-          </p>
-        </div>
+        <PageHeader
+          eyebrow={lab.eyebrow}
+          line1={lab.headlineLine1}
+          line2={lab.headlineLine2}
+          className="space-y-3"
+        >
+          <PageSubtitle>{lab.subtitle}</PageSubtitle>
+        </PageHeader>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {lab.items.map((item, idx) => {

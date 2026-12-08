@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { getNow } from '@/lib/content/loader';
 import { Reveal } from '@/components/ui/Reveal';
+import { PageHeader, PageSubtitle } from '@/components/layout/PageHeader';
 
 export const metadata: Metadata = {
   title: 'Now',
@@ -12,14 +13,7 @@ export default async function NowPage() {
   return (
     <div className="pt-28 pb-24 px-4 sm:px-6 md:px-12">
       <div className="max-w-4xl mx-auto space-y-14">
-        <div className="space-y-4">
-          <p className="text-[10px] font-bold uppercase tracking-[0.35em] text-[var(--theme-ink)]/55">
-            {now.eyebrow}
-          </p>
-          <h1 className="font-display font-black uppercase text-4xl sm:text-6xl leading-[0.9] tracking-[-0.04em]">
-            <span className="block">{now.headlineLine1}</span>
-            <span className="block italic text-[var(--theme-ink)]/35">{now.headlineLine2}</span>
-          </h1>
+        <PageHeader eyebrow={now.eyebrow} line1={now.headlineLine1} line2={now.headlineLine2}>
           <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-[var(--theme-ink)]/60">
             <span className="inline-flex items-center gap-2 rounded-full border border-[var(--theme-border)] bg-[var(--theme-subtle)] px-3 py-1">
               Updated {now.updatedAt}
@@ -27,10 +21,8 @@ export default async function NowPage() {
             <span>·</span>
             <span>{now.location}</span>
           </div>
-          <p className="text-sm sm:text-base text-[var(--theme-ink)]/70 leading-relaxed max-w-2xl">
-            {now.summary}
-          </p>
-        </div>
+          <PageSubtitle>{now.summary}</PageSubtitle>
+        </PageHeader>
 
         <div className="space-y-6">
           {now.sections.map((section, idx) => (

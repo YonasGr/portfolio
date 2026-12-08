@@ -25,6 +25,10 @@
                 "default": true,
                 "type": "boolean"
               },
+              "chapter": {
+                "type": "string",
+                "minLength": 1
+              },
               "availabilityBadge": {
                 "type": "string",
                 "minLength": 1
@@ -157,6 +161,10 @@
               "visible": {
                 "default": true,
                 "type": "boolean"
+              },
+              "chapter": {
+                "type": "string",
+                "minLength": 1
               },
               "eyebrow": {
                 "type": "string",
@@ -353,6 +361,10 @@
               "visible": {
                 "default": true,
                 "type": "boolean"
+              },
+              "chapter": {
+                "type": "string",
+                "minLength": 1
               }
             },
             "required": [
@@ -376,6 +388,10 @@
               "visible": {
                 "default": true,
                 "type": "boolean"
+              },
+              "chapter": {
+                "type": "string",
+                "minLength": 1
               }
             },
             "required": [
@@ -399,6 +415,10 @@
               "visible": {
                 "default": true,
                 "type": "boolean"
+              },
+              "chapter": {
+                "type": "string",
+                "minLength": 1
               },
               "eyebrow": {
                 "type": "string",
@@ -448,6 +468,10 @@
                 "default": true,
                 "type": "boolean"
               },
+              "chapter": {
+                "type": "string",
+                "minLength": 1
+              },
               "eyebrow": {
                 "type": "string",
                 "minLength": 1
@@ -493,6 +517,10 @@
                 "default": true,
                 "type": "boolean"
               },
+              "chapter": {
+                "type": "string",
+                "minLength": 1
+              },
               "eyebrow": {
                 "type": "string",
                 "minLength": 1
@@ -535,6 +563,10 @@
               "visible": {
                 "default": true,
                 "type": "boolean"
+              },
+              "chapter": {
+                "type": "string",
+                "minLength": 1
               },
               "eyebrow": {
                 "type": "string",
@@ -597,6 +629,10 @@
                 "default": true,
                 "type": "boolean"
               },
+              "chapter": {
+                "type": "string",
+                "minLength": 1
+              },
               "eyebrow": {
                 "type": "string",
                 "minLength": 1
@@ -657,6 +693,10 @@
               "visible": {
                 "default": true,
                 "type": "boolean"
+              },
+              "chapter": {
+                "type": "string",
+                "minLength": 1
               },
               "eyebrow": {
                 "type": "string",

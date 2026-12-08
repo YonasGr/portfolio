@@ -4,6 +4,7 @@ import { getContact, getSiteConfig } from '@/lib/content/loader';
 import { BrandIcon, DomainIcon } from '@/components/ui/BrandIcon';
 import { CopyButton } from '@/components/ui/CopyButton';
 import { Reveal } from '@/components/ui/Reveal';
+import { PageHeader, PageSubtitle } from '@/components/layout/PageHeader';
 
 export const metadata: Metadata = {
   title: 'Contact',
@@ -16,18 +17,9 @@ export default async function ContactPage() {
     <div className="pt-28 pb-24 px-4 sm:px-6 md:px-12">
       <div className="max-w-5xl mx-auto space-y-16">
         {/* Intro */}
-        <div className="space-y-4">
-          <p className="text-[10px] font-bold uppercase tracking-[0.35em] text-[var(--theme-ink)]/55">
-            {contact.eyebrow}
-          </p>
-          <h1 className="font-display font-black uppercase text-4xl sm:text-6xl leading-[0.9] tracking-[-0.04em]">
-            <span className="block">{contact.headlineLine1}</span>
-            <span className="block italic text-[var(--theme-ink)]/35">{contact.headlineLine2}</span>
-          </h1>
-          <p className="text-sm sm:text-base text-[var(--theme-ink)]/70 max-w-2xl leading-relaxed">
-            {contact.subtitle}
-          </p>
-        </div>
+        <PageHeader eyebrow={contact.eyebrow} line1={contact.headlineLine1} line2={contact.headlineLine2}>
+          <PageSubtitle>{contact.subtitle}</PageSubtitle>
+        </PageHeader>
 
         {/* Direct Directory */}
         <Reveal className="space-y-4">

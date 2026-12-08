@@ -5,6 +5,7 @@
       "id": "hero",
       "type": "hero",
       "visible": true,
+      "chapter": "Intro",
       "eyebrow": "YONAS GIRMA, FULL-STACK SOFTWARE ENGINEER",
       "displayLine1": "SOFTWARE",
       "displayLine2": "DEVELOPER",
@@ -24,6 +25,7 @@
       "id": "about",
       "type": "foundations",
       "visible": true,
+      "chapter": "Manifesto",
       "eyebrow": "ARCHITECTURE & CRAFT",
       "headlineLine1": "DIGITAL FOUNDATIONS",
       "headlineLine2": "ARCHITECTED.",
@@ -74,19 +76,10 @@
       }
     },
     {
-      "id": "services",
-      "type": "services",
-      "visible": true
-    },
-    {
-      "id": "experience",
-      "type": "experience",
-      "visible": true
-    },
-    {
       "id": "projects",
       "type": "projects",
       "visible": true,
+      "chapter": "Work",
       "eyebrow": "CASE STUDIES",
       "headlineLine1": "Selected",
       "headlineLine2": "Works.",
@@ -94,9 +87,22 @@
       "showAll": true
     },
     {
+      "id": "services",
+      "type": "services",
+      "visible": true,
+      "chapter": "Capabilities"
+    },
+    {
+      "id": "experience",
+      "type": "experience",
+      "visible": true,
+      "chapter": "Journey"
+    },
+    {
       "id": "personal-pulse",
       "type": "personal-pulse",
       "visible": true,
+      "chapter": "Pulse",
       "eyebrow": "PERSONAL SPACES",
       "headlineLine1": "Notes, Now",
       "headlineLine2": "& Playground.",
@@ -106,6 +112,7 @@
       "id": "contact",
       "type": "contact",
       "visible": true,
+      "chapter": "Contact",
       "eyebrow": "START A CONVERSATION",
       "headlineLine1": "Let's Connect &",
       "headlineLine2": "Build Together.",

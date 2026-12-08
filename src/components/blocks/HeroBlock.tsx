@@ -5,6 +5,7 @@ import type { z } from 'zod';
 import type { HeroBlockSchema } from '@/lib/content/schemas';
 import SplitText from '@/components/react-bits/SplitText';
 import Magnet from '@/components/react-bits/Magnet';
+import { HeroScene } from '@/components/blocks/HeroScene';
 
 type HeroBlockData = z.infer<typeof HeroBlockSchema>;
 
@@ -14,6 +15,8 @@ export function HeroBlock({ block }: { block: HeroBlockData }) {
       id={block.id}
       className="relative min-h-screen flex flex-col justify-between overflow-hidden pt-24 pb-8 md:pb-10 px-4 sm:px-6 md:px-12"
     >
+      <HeroScene rootId={block.id} />
+
       {/* Tactile fractal grain overlay */}
       <div
         className="noise-overlay pointer-events-none absolute inset-0"
@@ -28,7 +31,10 @@ export function HeroBlock({ block }: { block: HeroBlockData }) {
       />
 
       {/* Desktop Editorial Poster Stack */}
-      <div className="hidden md:flex flex-1 flex-col items-center justify-center relative z-10 max-w-[90rem] w-full mx-auto pt-4">
+      <div
+        data-hero-stack
+        className="hidden md:flex flex-1 flex-col items-center justify-center relative z-10 max-w-[90rem] w-full mx-auto pt-4"
+      >
         {/* Hairline-flanked Eyebrow */}
         <div className="flex items-center gap-4 mb-6">
           <span className="w-8 h-px bg-[var(--theme-ink)]/30" aria-hidden="true" />
@@ -50,7 +56,7 @@ export function HeroBlock({ block }: { block: HeroBlockData }) {
           />
           <SplitText
             text={block.displayLine2}
-            className="font-display font-black italic uppercase text-[clamp(4.5rem,10.8vw,10.25rem)] leading-[0.84] tracking-[-0.06em] text-stroke-ink text-center -mt-1"
+            className="font-display font-black italic uppercase text-[clamp(4.5rem,10.8vw,10.25rem)] leading-[0.84] tracking-[-0.06em] text-stroke-ink text-center -mt-1 px-[0.3em] -mx-[0.3em]"
             trigger="load"
             effect="rise"
             delay={64}
@@ -59,7 +65,7 @@ export function HeroBlock({ block }: { block: HeroBlockData }) {
 
           {/* Centered Monochrome Cutout Portrait */}
           {block.portrait.enabled && (
-            <div className="relative -mt-[7.5vw] lg:-mt-[6.5rem] w-[260px] lg:w-[320px] aspect-[4/4.3] pointer-events-none z-10 [mask-image:linear-gradient(to_bottom,black_76%,transparent_100%)]">
+            <div data-hero-portrait className="relative -mt-[7.5vw] lg:-mt-[6.5rem] w-[260px] lg:w-[320px] aspect-[4/4.3] pointer-events-none z-10 [mask-image:linear-gradient(to_bottom,black_76%,transparent_100%)]">
               <div
                 aria-hidden="true"
                 className="absolute inset-2 rounded-full"
@@ -102,7 +108,10 @@ export function HeroBlock({ block }: { block: HeroBlockData }) {
       </div>
 
       {/* Desktop Bottom Corner Metadata */}
-      <div className="hidden md:flex items-end justify-between gap-8 max-w-[90rem] w-full mx-auto relative z-10 pt-6">
+      <div
+        data-hero-meta
+        className="hidden md:flex items-end justify-between gap-8 max-w-[90rem] w-full mx-auto relative z-10 pt-6"
+      >
         <div className="space-y-1 max-w-sm">
           <p className="text-xs font-bold text-[var(--theme-ink)]">{block.locationNote}</p>
           <h1 className="text-[10px] font-black uppercase tracking-[0.2em] text-[var(--theme-ink)]/55 leading-relaxed">
@@ -134,7 +143,7 @@ export function HeroBlock({ block }: { block: HeroBlockData }) {
           />
           <SplitText
             text={block.displayLine2}
-            className="!block font-display font-black italic uppercase text-[14.5vw] leading-[0.86] tracking-[-0.05em] text-stroke-ink"
+            className="!block font-display font-black italic uppercase text-[14.5vw] leading-[0.86] tracking-[-0.05em] text-stroke-ink px-[0.3em] -mx-[0.3em]"
             trigger="load"
             effect="rise"
             delay={64}

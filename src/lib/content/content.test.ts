@@ -147,5 +147,26 @@ describe('JSON Content Architecture', () => {
       }
     }
   });
+  it('keeps homepage chapters ordered, labelled and aligned with navigation', async () => {
+    const loaders = createContentLoaders(path.join(process.cwd(), 'content'));
+    const [home, site] = await Promise.all([loaders.getHomePage(), loaders.getSiteConfig()]);
+
+    const chapters = home.blocks.filter((block) => block.visible && block.chapter);
+    const labels = chapters.map((block) => block.chapter);
+    expect(new Set(labels).size, 'chapter labels must be unique').toBe(labels.length);
+    expect(chapters[0]?.type, 'the first chapter is the hero').toBe('hero');
+
+    // Proof comes before pitch: Work (projects) precedes Capabilities (services).
+    const ids = chapters.map((block) => block.id);
+    expect(ids.indexOf('projects')).toBeGreaterThan(-1);
+    expect(ids.indexOf('projects')).toBeLessThan(ids.indexOf('services'));
+
+    // The primary nav must follow the same on-page order for every in-page anchor it links to.
+    const anchorOrder = site.navigation.items
+      .filter((item) => item.href.startsWith('/#'))
+      .map((item) => item.href.slice(2));
+    const pageOrder = ids.filter((id) => anchorOrder.includes(id));
+    expect(anchorOrder).toEqual(pageOrder);
+  });
 });
 
