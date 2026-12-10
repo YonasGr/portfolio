@@ -20,10 +20,6 @@ gsap.registerPlugin(ScrollTrigger);
 // every pinned / scrubbed scene would recalculate (and jump) mid-scroll.
 ScrollTrigger.config({ ignoreMobileResize: true });
 
-<<<<<<< ours
-<<<<<<< ours
-=======
->>>>>>> theirs
 // The live Lenis instance (null when effects are off), so programmatic jumps
 // (chapter rail, anchors) travel through the same smooth-scroll engine.
 let activeLenis: Lenis | null = null;
@@ -38,11 +34,6 @@ export function scrollToElement(target: HTMLElement, offset = 0) {
   window.scrollTo({ top, behavior: 'smooth' });
 }
 
-<<<<<<< ours
-=======
->>>>>>> theirs
-=======
->>>>>>> theirs
 interface ExperienceContextValue {
   /** Motion effects are on (theme flag on AND no reduced-motion preference). */
   enabled: boolean;
@@ -114,14 +105,7 @@ export function ExperienceProvider({ children, enableEffects = true }: Experienc
       smoothWheel: true,
     });
 
-<<<<<<< ours
-<<<<<<< ours
     activeLenis = lenis;
-=======
->>>>>>> theirs
-=======
-    activeLenis = lenis;
->>>>>>> theirs
     const tick = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
@@ -149,14 +133,7 @@ export function ExperienceProvider({ children, enableEffects = true }: Experienc
       window.removeEventListener('portfolio:scroll-lock', onScrollLockChange);
       gsap.ticker.remove(tick);
       gsap.ticker.lagSmoothing(500, 33);
-<<<<<<< ours
-<<<<<<< ours
       if (activeLenis === lenis) activeLenis = null;
-=======
->>>>>>> theirs
-=======
-      if (activeLenis === lenis) activeLenis = null;
->>>>>>> theirs
       lenis.destroy();
     };
   }, [effectsEnabled]);
