@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import type { ReactNode } from 'react';
+import { ViewTransition, type ReactNode } from 'react';
 import { Inter, JetBrains_Mono, Outfit } from 'next/font/google';
 import './globals.css';
 import {
@@ -15,6 +15,7 @@ import { ChapterProvider } from '@/components/providers/ChapterProvider';
 import { ThemeProvider } from '@/components/providers/ThemeProvider';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
+import { NextChapter } from '@/components/layout/NextChapter';
 import { CommandMenu, type CommandEntry } from '@/components/layout/CommandMenu';
 
 const outfit = Outfit({
@@ -81,8 +82,20 @@ export default async function RootLayout({
       subtitle: item.href,
       href: item.href,
     })),
-    { id: 'page-now', group: 'Pages', label: 'Now', subtitle: 'Current focus & builds', href: '/now' },
-    { id: 'page-lab', group: 'Pages', label: 'Lab & Experiments', subtitle: 'Prototypes & benchmarks', href: '/lab' },
+    {
+      id: 'page-now',
+      group: 'Pages',
+      label: 'Now',
+      subtitle: 'Current focus & builds',
+      href: '/now',
+    },
+    {
+      id: 'page-lab',
+      group: 'Pages',
+      label: 'Lab & Experiments',
+      subtitle: 'Prototypes & benchmarks',
+      href: '/lab',
+    },
     ...customPages.map((page) => ({
       id: `custom-${page.slug}`,
       group: 'Pages' as const,
@@ -165,19 +178,28 @@ export default async function RootLayout({
       <body className="antialiased selection:bg-[var(--theme-btn-bg)] selection:text-[var(--theme-btn-fg)]">
         <ThemeProvider defaultMode={theme.defaultMode} allowToggle={theme.allowToggle}>
           <ExperienceProvider enableEffects={theme.motion.enableRevealAnimations}>
-           <ChapterProvider>
-            <Header site={site} allowThemeToggle={theme.allowToggle} />
-            <main id="main" className="min-h-screen">
-              {children}
-            </main>
-            {modal}
-            <Footer site={site} />
-            <CommandMenu
-              enabled={site.navigation.commandMenu.enabled}
-              placeholder={site.navigation.commandMenu.placeholder}
-              entries={commandEntries}
-            />
-           </ChapterProvider>
+            <ChapterProvider>
+              <Header site={site} allowThemeToggle={theme.allowToggle} />
+              <main id="main" className="min-h-screen">
+                <ViewTransition
+                  default="none"
+                  update={{ 'nav-forward': 'vt-page', default: 'none' }}
+                >
+                  {children}
+                  <NextChapter
+                    pages={site.footer.links.filter((link) => !link.href.startsWith('/#'))}
+                    homeLabel={site.identity.wordmark}
+                  />
+                </ViewTransition>
+              </main>
+              {modal}
+              <Footer site={site} />
+              <CommandMenu
+                enabled={site.navigation.commandMenu.enabled}
+                placeholder={site.navigation.commandMenu.placeholder}
+                entries={commandEntries}
+              />
+            </ChapterProvider>
           </ExperienceProvider>
         </ThemeProvider>
       </body>

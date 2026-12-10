@@ -40,7 +40,8 @@ export function ChapterProvider({ children }: { children: ReactNode }) {
 
   const setChapters = useCallback((next: Chapter[]) => {
     setChaptersState((prev) =>
-      prev.length === next.length && prev.every((c, i) => c.id === next[i].id && c.label === next[i].label)
+      prev.length === next.length &&
+      prev.every((c, i) => c.id === next[i].id && c.label === next[i].label)
         ? prev
         : next
     );
@@ -49,10 +50,7 @@ export function ChapterProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const root = document.documentElement;
 
-    if (chapters.length === 0) {
-      root.style.removeProperty('--page-progress');
-      return;
-    }
+    if (chapters.length === 0) return;
 
     let frame = 0;
 
@@ -66,10 +64,14 @@ export function ChapterProvider({ children }: { children: ReactNode }) {
       }
       setActiveId((prev) => (prev === current ? prev : current));
 
-      // Progress lives in a CSS variable so scrolling never re-renders React.
+      // Progress is written straight onto the few elements that show it. (A CSS variable on
+      // :root would invalidate style for the whole document on every scroll frame.)
       const max = root.scrollHeight - window.innerHeight;
       const progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-      root.style.setProperty('--page-progress', progress.toFixed(4));
+      document.querySelectorAll<HTMLElement>('[data-page-progress]').forEach((el) => {
+        el.style.transform =
+          el.dataset.pageProgress === 'y' ? `scaleY(${progress})` : `scaleX(${progress})`;
+      });
     };
 
     const schedule = () => {
@@ -83,7 +85,6 @@ export function ChapterProvider({ children }: { children: ReactNode }) {
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
       if (frame) cancelAnimationFrame(frame);
-      root.style.removeProperty('--page-progress');
     };
   }, [chapters]);
 

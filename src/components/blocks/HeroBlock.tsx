@@ -65,7 +65,10 @@ export function HeroBlock({ block }: { block: HeroBlockData }) {
 
           {/* Centered Monochrome Cutout Portrait */}
           {block.portrait.enabled && (
-            <div data-hero-portrait className="relative -mt-[7.5vw] lg:-mt-[6.5rem] w-[260px] lg:w-[320px] aspect-[4/4.3] pointer-events-none z-10 [mask-image:linear-gradient(to_bottom,black_76%,transparent_100%)]">
+            <div
+              data-hero-portrait
+              className="relative -mt-[7.5vw] lg:-mt-[6.5rem] w-[260px] lg:w-[320px] aspect-[4/4.3] pointer-events-none z-10 [mask-image:linear-gradient(to_bottom,black_76%,transparent_100%)]"
+            >
               <div
                 aria-hidden="true"
                 className="absolute inset-2 rounded-full"
@@ -174,7 +177,12 @@ export function HeroBlock({ block }: { block: HeroBlockData }) {
         </h1>
 
         <div className="grid grid-cols-2 gap-3">
-          <Magnet padding={60} magnetStrength={10} maxOffset={3} style={{ display: 'block', width: '100%' }}>
+          <Magnet
+            padding={60}
+            magnetStrength={10}
+            maxOffset={3}
+            style={{ display: 'block', width: '100%' }}
+          >
             <a
               href={block.primaryCta.href}
               download={block.primaryCta.download}
@@ -184,7 +192,12 @@ export function HeroBlock({ block }: { block: HeroBlockData }) {
               <ArrowDown className="w-3.5 h-3.5" />
             </a>
           </Magnet>
-          <Magnet padding={60} magnetStrength={10} maxOffset={3} style={{ display: 'block', width: '100%' }}>
+          <Magnet
+            padding={60}
+            magnetStrength={10}
+            maxOffset={3}
+            style={{ display: 'block', width: '100%' }}
+          >
             <Link
               href={block.secondaryCta.href}
               className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-[var(--theme-border)] bg-[var(--theme-subtle)] px-4 py-3 text-xs font-bold text-[var(--theme-ink)]"

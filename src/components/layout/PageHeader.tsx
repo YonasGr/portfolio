@@ -17,7 +17,13 @@ interface PageHeaderProps {
  * Shared chapter header for every subpage (/now, /lab, /writing, /contact, custom pages).
  * One implementation so the whole site opens its pages the same way.
  */
-export function PageHeader({ eyebrow, line1, line2, className = 'space-y-4', children }: PageHeaderProps) {
+export function PageHeader({
+  eyebrow,
+  line1,
+  line2,
+  className = 'space-y-4',
+  children,
+}: PageHeaderProps) {
   return (
     <div className={className}>
       <p className="text-[10px] font-bold uppercase tracking-[0.35em] text-[var(--theme-ink)]/55">
@@ -35,7 +41,12 @@ export function PageHeader({ eyebrow, line1, line2, className = 'space-y-4', chi
 /** Standard lead paragraph that sits under a PageHeader headline. */
 export function PageSubtitle({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <p className={cn('text-sm sm:text-base text-[var(--theme-ink)]/70 max-w-2xl leading-relaxed', className)}>
+    <p
+      className={cn(
+        'text-sm sm:text-base text-[var(--theme-ink)]/70 max-w-2xl leading-relaxed',
+        className
+      )}
+    >
       {children}
     </p>
   );

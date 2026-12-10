@@ -1,119 +1,308 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, Check, X } from 'lucide-react';
+import gsap from 'gsap';
+import { ArrowRight, ArrowUpRight, Check, ChevronDown } from 'lucide-react';
 import type { ServicesData } from '@/lib/content/schemas';
 import { DomainIcon } from '@/components/ui/BrandIcon';
 import { Reveal } from '@/components/ui/Reveal';
-import { usePageScrollLock } from '@/hooks/usePageScrollLock';
+import { useExperience } from '@/components/providers/ExperienceProvider';
+import { cn } from '@/lib/utils';
 
 interface ServicesBlockProps {
   id?: string;
   services: ServicesData;
 }
 
+type ServiceItem = ServicesData['items'][number];
+
+/** Everything a capability has to say. Used inline (mobile) and in the sticky panel (desktop). */
+function ServiceDetail({ item, showSummary }: { item: ServiceItem; showSummary: boolean }) {
+  return (
+    <div className="space-y-6">
+      <div className="flex items-center gap-4">
+        <span
+          className="w-12 h-12 rounded-xl flex items-center justify-center text-white shrink-0"
+          style={{
+            backgroundImage: `linear-gradient(135deg, ${item.accentFrom}, ${item.accentTo})`,
+          }}
+        >
+          <DomainIcon name={item.icon} className="w-6 h-6" />
+        </span>
+        <div>
+          <p className="text-[10px] font-mono uppercase tracking-[0.25em] text-white/45">
+            CAPABILITY {item.number}
+          </p>
+          <h3 className="font-display font-black uppercase text-xl sm:text-2xl tracking-tight">
+            {item.title}
+          </h3>
+        </div>
+      </div>
+
+      {showSummary && <p className="text-sm text-white/55 leading-relaxed">{item.summary}</p>}
+      <p className="text-sm text-white/75 leading-relaxed">{item.description}</p>
+
+      <div className="space-y-3">
+        <p className="text-[10px] font-bold uppercase tracking-[0.26em] text-white/45">
+          WHAT YOU GET
+        </p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          {item.deliverables.map((deliverable) => (
+            <div
+              key={deliverable}
+              className="flex items-start gap-2.5 rounded-xl border border-white/8 bg-white/[0.03] px-3.5 py-2.5 text-xs text-white/80"
+            >
+              <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+              <span>{deliverable}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="flex items-center justify-end pt-2 border-t border-white/10">
+        <Link
+          href="/contact"
+          className="mt-4 inline-flex items-center gap-2 rounded-md bg-white px-5 py-3 text-xs font-black uppercase tracking-[0.14em] text-[#111111] hover:bg-white/90 transition-colors"
+        >
+          <span>{item.ctaLabel}</span>
+          <ArrowUpRight className="w-4 h-4" />
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+const isDesktop = () => window.matchMedia('(min-width: 1024px)').matches;
+
+const panelClass =
+  'rounded-3xl bg-[var(--theme-dark)] text-[var(--theme-ink-dark)] border border-[var(--theme-border-dark-card)] overflow-hidden';
+
 export function ServicesBlock({ id = 'services', services }: ServicesBlockProps) {
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-  const selected = services.items.find((item) => item.id === selectedId) ?? null;
+  const { enabled } = useExperience();
+  // `null` = nothing chosen yet: desktop shows the first capability, mobile keeps every row collapsed.
+  const [openId, setOpenId] = useState<string | null>(null);
+  const selected = services.items.find((item) => item.id === openId) ?? services.items[0];
+  const panel = useRef<HTMLDivElement>(null);
+  const firstRender = useRef(true);
 
-  usePageScrollLock(selected !== null);
-
+  // Soft cross-fade of the desktop panel whenever the selection changes.
+  // Whatever happens to the tween (finished, killed, motion switched off mid-flight), the
+  // panel's inline styles are cleared afterwards so it can never be left hidden.
   useEffect(() => {
-    if (!selected) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setSelectedId(null);
+    const el = panel.current;
+    if (!el) return;
+    const restore = () => gsap.set(el, { clearProps: 'opacity,visibility,transform' });
+
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    if (!enabled) {
+      restore();
+      return;
+    }
+    const tween = gsap.fromTo(
+      el,
+      { autoAlpha: 0, y: 12 },
+      { autoAlpha: 1, y: 0, duration: 0.35, ease: 'power3.out', onComplete: restore }
+    );
+    return () => {
+      tween.kill();
+      restore();
     };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [selected]);
+  }, [selected.id, enabled]);
 
   return (
     <section
       id={id}
       className="scroll-mt-20 md:scroll-mt-24 px-4 sm:px-6 md:px-12 py-20 md:py-28 border-t border-[var(--theme-border)]"
     >
-      <div className="max-w-7xl mx-auto space-y-12">
-        {/* Heading */}
-        <Reveal className="space-y-2">
-          <p className="text-[10px] font-bold uppercase tracking-[0.35em] text-[var(--theme-ink)]/50">
-            {services.eyebrow}
-          </p>
-          <h2 className="font-display font-black text-4xl sm:text-5xl tracking-[-0.04em] leading-[1.05] text-[var(--theme-ink)]">
-            <span className="block">{services.headlineLine1}</span>
-            <span className="block italic text-[var(--theme-ink)]/35">{services.headlineLine2}</span>
-          </h2>
-        </Reveal>
+      <div className="max-w-7xl mx-auto space-y-14">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Heading + capability list */}
+          <div className="space-y-10 lg:col-span-6">
+            <Reveal className="space-y-2">
+              <p className="text-[10px] font-bold uppercase tracking-[0.35em] text-[var(--theme-ink)]/50">
+                {services.eyebrow}
+              </p>
+              <h2 className="font-display font-black text-4xl sm:text-5xl tracking-[-0.04em] leading-[1.05] text-[var(--theme-ink)]">
+                <span className="block">{services.headlineLine1}</span>
+                <span className="block italic text-[var(--theme-ink)]/35">
+                  {services.headlineLine2}
+                </span>
+              </h2>
+            </Reveal>
 
-        {/* Interactive Rows */}
-        <div className="space-y-3">
-          {services.items.map((item, idx) => (
-            <Reveal key={item.id} delay={idx * 0.03}>
-              <button
-                type="button"
-                onClick={() => setSelectedId(item.id)}
-                className="group relative w-full text-left overflow-hidden rounded-2xl border border-[var(--theme-border)] bg-[var(--theme-card-light)] hover:bg-[var(--theme-card-light-hover)] hover:border-[var(--theme-border-hover)] hover:shadow-lg transition-all duration-300 px-5 sm:px-7 py-5 cursor-pointer"
+            <div
+              role="tablist"
+              aria-orientation="vertical"
+              aria-label={services.eyebrow}
+              className="space-y-3"
+              onKeyDown={(event) => {
+                // ARIA tabs pattern: arrows / Home / End move between tabs.
+                const keys = ['ArrowDown', 'ArrowUp', 'Home', 'End'];
+                if (!keys.includes(event.key)) return;
+                const tabs = Array.from(
+                  event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]')
+                );
+                const current = tabs.indexOf(document.activeElement as HTMLButtonElement);
+                if (current === -1) return;
+                event.preventDefault();
+                const next =
+                  event.key === 'Home'
+                    ? 0
+                    : event.key === 'End'
+                      ? tabs.length - 1
+                      : (current + (event.key === 'ArrowDown' ? 1 : -1) + tabs.length) %
+                        tabs.length;
+                tabs[next].focus();
+                if (!isDesktop()) setOpenId(services.items[next].id);
+              }}
+            >
+              {services.items.map((item, idx) => {
+                const isSelected = item.id === selected.id;
+                const isOpenOnMobile = item.id === openId;
+                return (
+                  <Reveal key={item.id} delay={idx * 0.03}>
+                    <div
+                      className={cn(
+                        'group relative overflow-hidden rounded-2xl border bg-[var(--theme-card-light)] transition-all duration-300',
+                        isSelected
+                          ? 'lg:border-[var(--theme-border-hover)] lg:shadow-lg border-[var(--theme-border)]'
+                          : 'border-[var(--theme-border)] hover:bg-[var(--theme-card-light-hover)] hover:border-[var(--theme-border-hover)]'
+                      )}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          'absolute left-0 top-0 bottom-0 w-1 transition-opacity duration-300',
+                          isSelected ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
+                        )}
+                        style={{
+                          backgroundImage: `linear-gradient(to bottom, ${item.accentFrom}, ${item.accentTo})`,
+                        }}
+                      />
+                      <button
+                        type="button"
+                        role="tab"
+                        id={`service-tab-${item.id}`}
+                        aria-selected={isSelected}
+                        aria-controls={
+                          isOpenOnMobile
+                            ? `service-panel-${item.id}`
+                            : isSelected
+                              ? 'service-panel-desktop'
+                              : undefined
+                        }
+                        aria-expanded={isOpenOnMobile}
+                        // Desktop: click / focus / hover simply select. Mobile: tap toggles the accordion row.
+                        onClick={() =>
+                          setOpenId((prev) => (isDesktop() || prev !== item.id ? item.id : null))
+                        }
+                        onFocus={() => {
+                          if (isDesktop()) setOpenId(item.id);
+                        }}
+                        onMouseEnter={() => {
+                          if (isDesktop() && window.matchMedia('(hover: hover)').matches)
+                            setOpenId(item.id);
+                        }}
+                        className="flex w-full items-center gap-4 px-5 py-4 text-left cursor-pointer sm:px-6"
+                      >
+                        <span className="text-xs font-mono font-bold text-[var(--theme-ink)]/40 w-6 shrink-0">
+                          {item.number}
+                        </span>
+                        <span
+                          className="w-11 h-11 rounded-xl flex items-center justify-center text-white shrink-0 shadow-sm group-hover:scale-110 transition-transform duration-300"
+                          style={{
+                            backgroundImage: `linear-gradient(135deg, ${item.accentFrom}, ${item.accentTo})`,
+                          }}
+                        >
+                          <DomainIcon name={item.icon} className="w-5 h-5" />
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="flex flex-wrap items-center gap-2">
+                            <span className="font-display font-black uppercase text-sm sm:text-base tracking-tight text-[var(--theme-ink)]">
+                              {item.title}
+                            </span>
+                            {item.popular && (
+                              <span className="rounded-full bg-[var(--theme-code-inline)] px-2.5 py-0.5 text-[9px] font-black uppercase tracking-[0.18em] text-[var(--theme-ink)]/65">
+                                POPULAR
+                              </span>
+                            )}
+                          </span>
+                          <span className="mt-0.5 block text-xs text-[var(--theme-ink)]/55">
+                            {item.tagline}
+                          </span>
+                        </span>
+                        <span className="hidden lg:flex w-9 h-9 shrink-0 items-center justify-center rounded-lg border border-[var(--theme-border)] text-[var(--theme-ink)]/55">
+                          <ArrowRight
+                            className={cn(
+                              'w-4 h-4 transition-transform duration-300',
+                              isSelected && 'translate-x-0.5'
+                            )}
+                          />
+                        </span>
+                        <ChevronDown
+                          className={cn(
+                            'w-4 h-4 shrink-0 text-[var(--theme-ink)]/55 transition-transform duration-300 lg:hidden',
+                            isOpenOnMobile && 'rotate-180'
+                          )}
+                        />
+                      </button>
+
+                      {/* Mobile: the capability opens in place */}
+                      {isOpenOnMobile && (
+                        <div
+                          role="tabpanel"
+                          id={`service-panel-${item.id}`}
+                          aria-labelledby={`service-tab-${item.id}`}
+                          className="m-2 mt-0 lg:hidden"
+                        >
+                          <div className={cn(panelClass, 'p-5 sm:p-6')}>
+                            <ServiceDetail item={item} showSummary />
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </Reveal>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Desktop: sticky detail panel */}
+          <div className="hidden lg:col-span-6 lg:block">
+            <div className="sticky top-28">
+              <div
+                ref={panel}
+                role="tabpanel"
+                id="service-panel-desktop"
+                aria-labelledby={`service-tab-${selected.id}`}
+                className={panelClass}
               >
-                {/* Hover Left Gradient Stripe */}
-                <span
-                  aria-hidden="true"
-                  className="absolute left-0 top-0 bottom-0 w-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                <div
+                  className="h-1.5 w-full"
                   style={{
-                    backgroundImage: `linear-gradient(to bottom, ${item.accentFrom}, ${item.accentTo})`,
+                    backgroundImage: `linear-gradient(to right, ${selected.accentFrom}, ${selected.accentTo})`,
                   }}
                 />
-
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-                  <div className="md:col-span-6 flex items-center gap-4 min-w-0">
-                    <span className="text-xs font-mono font-bold text-[var(--theme-ink)]/40 w-6 shrink-0">
-                      {item.number}
-                    </span>
-                    <span
-                      className="w-11 h-11 rounded-xl flex items-center justify-center text-white shrink-0 shadow-sm group-hover:scale-110 transition-transform duration-300"
-                      style={{
-                        backgroundImage: `linear-gradient(135deg, ${item.accentFrom}, ${item.accentTo})`,
-                      }}
-                    >
-                      <DomainIcon name={item.icon} className="w-5 h-5" />
-                    </span>
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="font-display font-black uppercase text-sm sm:text-base tracking-tight text-[var(--theme-ink)]">
-                          {item.title}
-                        </h3>
-                        {item.popular && (
-                          <span className="rounded-full bg-[var(--theme-code-inline)] px-2.5 py-0.5 text-[9px] font-black uppercase tracking-[0.18em] text-[var(--theme-ink)]/65">
-                            POPULAR
-                          </span>
-                        )}
-                      </div>
-                      <p className="text-xs text-[var(--theme-ink)]/55 mt-0.5">{item.tagline}</p>
-                    </div>
-                  </div>
-
-                  <p className="md:col-span-5 text-xs sm:text-sm text-[var(--theme-ink)]/60 md:text-right leading-relaxed">
-                    {item.summary}
-                  </p>
-
-                  <div className="hidden md:flex md:col-span-1 justify-end">
-                    <span className="w-9 h-9 rounded-lg border border-[var(--theme-border)] flex items-center justify-center text-[var(--theme-ink)]/55 group-hover:bg-[var(--theme-btn-bg)] group-hover:text-[var(--theme-btn-fg)] group-hover:border-transparent transition-colors">
-                      <ArrowRight className="w-4 h-4" />
-                    </span>
-                  </div>
+                <div className="p-8 xl:p-10">
+                  <ServiceDetail item={selected} showSummary />
                 </div>
-              </button>
-            </Reveal>
-          ))}
+              </div>
+            </div>
+          </div>
         </div>
 
-        {/* Stat Tiles */}
-        <Reveal className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        {/* Stat strip */}
+        <Reveal className="grid grid-cols-1 border-y border-[var(--theme-border)] sm:grid-cols-3">
           {services.stats.map((stat) => (
             <div
               key={stat.label}
-              className="rounded-2xl border border-[var(--theme-border)] bg-[var(--theme-card-light)] p-6 space-y-1"
+              className="space-y-1 border-[var(--theme-border)] py-7 sm:px-8 sm:py-9 [&:not(:first-child)]:border-t sm:[&:not(:first-child)]:border-t-0 sm:[&:not(:first-child)]:border-l sm:first:pl-0"
             >
-              <p className="font-display font-black text-3xl sm:text-4xl tracking-tight text-[var(--theme-ink)]">
+              <p className="font-display font-black text-4xl sm:text-5xl tracking-tight text-[var(--theme-ink)]">
                 {stat.value}
               </p>
               <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[var(--theme-ink)]/55">
@@ -123,7 +312,7 @@ export function ServicesBlock({ id = 'services', services }: ServicesBlockProps)
           ))}
         </Reveal>
 
-        {/* Dark CTA Banner */}
+        {/* Dark CTA banner: hands the visitor on to the finale */}
         <Reveal>
           <div className="rounded-2xl bg-[var(--theme-dark)] text-[var(--theme-ink-dark)] border border-[var(--theme-border-dark-card)] p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-2 max-w-xl">
@@ -147,91 +336,6 @@ export function ServicesBlock({ id = 'services', services }: ServicesBlockProps)
           </div>
         </Reveal>
       </div>
-
-      {/* Service Detail Modal */}
-      {selected && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={selected.title}
-          data-lenis-prevent
-          className="fixed inset-0 z-[250] flex items-center justify-center overflow-y-auto overscroll-contain bg-black/60 backdrop-blur-sm p-4"
-          onClick={() => setSelectedId(null)}
-        >
-          <div
-            className="relative w-full max-w-2xl max-h-[calc(100dvh-2rem)] rounded-3xl bg-[#111111] text-white border border-white/10 shadow-2xl overflow-hidden"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div
-              className="h-1.5 w-full"
-              style={{
-                backgroundImage: `linear-gradient(to right, ${selected.accentFrom}, ${selected.accentTo})`,
-              }}
-            />
-            <div data-lenis-prevent className="max-h-[calc(100dvh-2.5rem)] overflow-y-auto overscroll-contain p-6 sm:p-8 space-y-6">
-              <div className="flex items-start justify-between gap-4">
-                <div className="flex items-center gap-4">
-                  <span
-                    className="w-12 h-12 rounded-xl flex items-center justify-center text-white shrink-0"
-                    style={{
-                      backgroundImage: `linear-gradient(135deg, ${selected.accentFrom}, ${selected.accentTo})`,
-                    }}
-                  >
-                    <DomainIcon name={selected.icon} className="w-6 h-6" />
-                  </span>
-                  <div>
-                    <p className="text-[10px] font-mono uppercase tracking-[0.25em] text-white/45">
-                      CAPABILITY {selected.number}
-                    </p>
-                    <h3 className="font-display font-black uppercase text-xl sm:text-2xl tracking-tight">
-                      {selected.title}
-                    </h3>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setSelectedId(null)}
-                  aria-label="Close service details"
-                  className="rounded-full p-2 bg-white/5 hover:bg-white/15 text-white/70 hover:text-white transition-colors cursor-pointer"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-
-              <p className="text-sm text-white/75 leading-relaxed">{selected.description}</p>
-
-              <div className="space-y-3">
-                <p className="text-[10px] font-bold uppercase tracking-[0.26em] text-white/45">
-                  WHAT YOU GET
-                </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {selected.deliverables.map((item) => (
-                    <div
-                      key={item}
-                      className="flex items-start gap-2.5 rounded-xl border border-white/8 bg-white/[0.03] px-3.5 py-2.5 text-xs text-white/80"
-                    >
-                      <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
-                      <span>{item}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="flex items-center justify-end gap-3 pt-2 border-t border-white/10">
-                <Link
-                  href="/contact"
-                  onClick={() => setSelectedId(null)}
-                  className="inline-flex items-center gap-2 rounded-md bg-white px-5 py-3 text-xs font-black uppercase tracking-[0.14em] text-[#111111] hover:bg-white/90 transition-colors"
-                >
-                  <span>{selected.ctaLabel}</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   );
 }
-

@@ -87,3 +87,27 @@ html.dark .noise-overlay {
   animation-duration: 240ms;
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+/* Forward page navigations (Next chapter links, Pulse doorways) slide; everything else stays instant. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(*.vt-page) {
+    animation: 260ms cubic-bezier(0.22, 1, 0.36, 1) both vt-page-out;
+  }
+  ::view-transition-new(*.vt-page) {
+    animation: 460ms cubic-bezier(0.22, 1, 0.36, 1) both vt-page-in;
+  }
+}
+
+@keyframes vt-page-out {
+  to {
+    opacity: 0;
+    transform: translateX(-3rem);
+  }
+}
+
+@keyframes vt-page-in {
+  from {
+    opacity: 0;
+    transform: translateX(3rem);
+  }
+}

@@ -31,18 +31,18 @@ export default async function HomePage() {
   return (
     <>
       <ChapterRegistry chapters={chapters} />
-      <ChapterRail />
       <BlockRenderer
-      blocks={home.blocks}
-      site={site}
-      services={services}
-      experience={experience}
-      projects={projects}
-      writing={writing}
-      now={now}
-      contact={contact}
+        blocks={home.blocks}
+        site={site}
+        services={services}
+        experience={experience}
+        projects={projects}
+        writing={writing}
+        now={now}
+        contact={contact}
       />
+      {/* Fixed-position, so it sits last in DOM/tab order: page content comes first for keyboard users. */}
+      <ChapterRail />
     </>
   );
 }
-

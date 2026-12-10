@@ -32,12 +32,13 @@ export function ChapterRail() {
         {/* Track + scroll progress */}
         <span
           aria-hidden="true"
-          className="absolute right-[5px] top-2 bottom-2 w-px bg-[var(--theme-border)]"
+          className="absolute right-[5px] top-2 bottom-2 w-px bg-white/25 mix-blend-difference"
         />
         <span
           aria-hidden="true"
-          className="absolute right-[5px] top-2 bottom-2 w-px origin-top bg-[var(--theme-ink)]/60"
-          style={{ transform: 'scaleY(var(--page-progress, 0))' }}
+          className="absolute right-[5px] top-2 bottom-2 w-px origin-top bg-white mix-blend-difference"
+          data-page-progress="y"
+          style={{ transform: 'scaleY(0)' }}
         />
         <ol className="relative flex flex-col items-end gap-4">
           {chapters.map((chapter, index) => {
@@ -54,9 +55,8 @@ export function ChapterRail() {
                   <span
                     className={cn(
                       'rounded-md border border-[var(--theme-border)] bg-[var(--theme-bg)]/90 px-2 py-1 backdrop-blur-sm transition-all duration-300',
-                      active
-                        ? 'translate-x-0 opacity-100 text-[var(--theme-ink)]'
-                        : 'translate-x-1 opacity-0 text-[var(--theme-ink)]/60 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100'
+                      // The header already names the current chapter, so labels only appear on hover/focus.
+                      'translate-x-1 opacity-0 text-[var(--theme-ink)]/70 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100'
                     )}
                   >
                     {pad(index)} · {chapter.label}
@@ -64,10 +64,8 @@ export function ChapterRail() {
                   <span
                     aria-hidden="true"
                     className={cn(
-                      'block rounded-full border transition-all duration-300 bg-[var(--theme-bg)]',
-                      active
-                        ? 'h-[11px] w-[11px] border-[var(--theme-ink)] bg-[var(--theme-ink)]'
-                        : 'h-[11px] w-[11px] scale-[0.55] border-[var(--theme-ink)]/45 group-hover:scale-75'
+                      'block h-[11px] w-[11px] rounded-full bg-white mix-blend-difference transition-all duration-300',
+                      active ? 'scale-100' : 'scale-[0.45] group-hover:scale-75'
                     )}
                   />
                 </a>

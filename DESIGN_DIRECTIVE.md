@@ -49,6 +49,7 @@ This document is the authoritative architectural and visual rulebook for **any A
 ### B. Adding a Personal Page or Homepage Section
 * **New standalone page (e.g., `/books`, `/talks`):** Run `npm run content:new page <slug> "<TITLE>"` or create `content/pages/<slug>.json`. `src/app/[slug]/page.tsx` renders it automatically using `CustomBlockRenderer` (`custom-bento`, `custom-list`, `custom-prose`). Add a link in `content/site.json` (`navigation.items` or `footer.links`) if desired.
 * **New homepage section:** Add a `custom-bento`, `custom-list`, or `custom-prose` entry directly inside `content/pages/home.json` (`blocks[]`), or reorder/hide existing blocks via `"visible": false`.
+* **Homepage chapters & order:** `blocks[]` order *is* the page order, and it must match the order of the in-page anchors in `content/site.json` (`navigation.items`, `footer.links`); a test enforces this. Give a block an optional short `chapter` label (e.g. `"Work"`) to put it in the chapter rail and header indicator; blocks without one are simply not listed. Labels must be unique and the first chapter must be the hero. Page order is deliberately *proof before pitch* (Manifesto → Work → Capabilities → Journey → Pulse → Contact).
 * **New essay / field note:** Run `npm run content:new writing <slug> "<Title>"` and author typed content blocks (`paragraph`, `heading`, `code`, `quote`, `callout`, `image`, `list`).
 
 ### C. Adding Tech Stack Items (`CORE ECOSYSTEM` or `/about#stack`)
@@ -83,9 +84,25 @@ This document is the authoritative architectural and visual rulebook for **any A
    * Note: Tailwind `dark:` variants work via `@custom-variant dark (&:where(.dark, .dark *));` in `src/app/globals.css`.
 4. **Performance & Motion Discipline:**
    * Keep `src/lib/content/loader.ts` and `src/lib/tech-icons.ts` strictly on the server (React Server Components).
-   * Use `m` from `'motion/react'` under `<LazyMotion features={domAnimation}>` (`src/components/providers/MotionProvider.tsx`)—never import full `motion` bundles.
-   * Respect `prefers-reduced-motion` across CSS scroll/view transitions and Motion config.
+   * Motion is **GSAP + ScrollTrigger + Lenis** (no `motion/react`; there is no `MotionProvider`). `src/components/providers/ExperienceProvider.tsx` is the single owner: Lenis is driven by `gsap.ticker` (never its own rAF loop), `ScrollTrigger` is configured once there, and it exposes `useExperience()` → `{ enabled, reducedMotion, scenes }`.
+   * **Scenes** (sticky / pinned / scrubbed layouts: hero descent, Work plate drift, Journey spine, Finale converge) run only when `scenes` is true (≥1024px, hover + fine pointer, motion allowed). Every scene must be fully reverted on cleanup (`gsap.context().revert()` or explicit style removal) and the non-scene layout must show **identical content**. Never hijack the wheel; map native scroll to animation (scrub) instead.
+   * Anything a tween can leave hidden (`autoAlpha`, `opacity`, `visibility`) must be restored on completion *and* cancellation (`clearProps`) so reduced-motion and interrupted states can never strand content invisible.
+   * Never write per-frame state to CSS variables on `:root` (it invalidates style for the whole document and was measured at ~20x more long tasks). Write directly to the few elements that need it (see `data-page-progress` in `ChapterProvider`).
+   * Page-to-page transitions use the `<ViewTransition>` boundary in `src/app/layout.tsx`: only links with `transitionTypes={['nav-forward']}` animate (the Next-chapter link and Pulse doorways); plain navigation and Back stay instant. Reduced motion disables the animation in CSS.
+   * Respect `prefers-reduced-motion` everywhere (the `scenes`/`enabled` flags already do).
    * Preserve Next.js Intercepting Routes (`src/app/@modal/(.)projects/[slug]/page.tsx`) and React `<ViewTransition>` shared transitions.
+
+---
+
+## 3b. Site Structure: Chapters, Not Boxes
+
+The homepage is a sequence of **chapters**, each with its own composition rather than a shared card grid: Hero (descends under the next chapter) → Manifesto → **Work** (full-bleed dark chapter: sticky project index + large plates; snap carousel below `lg`) → **Capabilities** (master-detail with a sticky panel; accordion below `lg`; no modal) → **Journey** (spine that fills on scroll) → **Pulse** (four doorways) → **Contact** (poster-scale finale that mirrors the hero). Keep it that way:
+
+* A new chapter should get a distinct composition and a `chapter` label, not another copy of the eyebrow + headline + grid skeleton.
+* Subpages share `PageHeader`; `NextChapter` (rendered once in the root layout from `footer.links`) chains them (Writing → Now → Lab → Uses → About → Contact → Home). Add a page to the sequence by adding it to `footer.links` in `site.json`; do not hand-roll next/prev links.
+* `/projects/[slug]` is a case-study page (`ProjectCaseStudy`); the intercepting-route modal (`ProjectDetailView`) is the quick-look and must keep working.
+* The fixed chapter rail renders **last** in the DOM so page content is first in the tab order; dots/track use blend-mode so they read on both light canvas and dark chapters.
+* Preserve all content strings exactly when restructuring; verify by diffing extracted text per section against the previous version.
 
 ---
 
@@ -105,7 +122,7 @@ If a future feature genuinely requires a new block type or schema field (not ach
 
 ## 5. Mandatory Verification Gate (Run Before Finishing Any Change)
 
-Every AI agent modifying code or `.json` content **must** run and pass all checks from `/home/yonas/github/portfolio`:
+Every AI agent modifying code or `.json` content **must** run and pass all checks from the repository root:
 
 ```bash
 npm run content:schemas   # Required whenever src/lib/content/schemas.ts changes

@@ -227,7 +227,12 @@ export const WritingBlockSchema = z.discriminatedUnion('type', [
   }),
   z.object({ type: z.literal('quote'), text: z.string().min(1), cite: z.string().optional() }),
   z.object({ type: z.literal('callout'), label: z.string().min(1), text: z.string().min(1) }),
-  z.object({ type: z.literal('image'), src: z.string().min(1), alt: z.string().min(1), caption: z.string().optional() }),
+  z.object({
+    type: z.literal('image'),
+    src: z.string().min(1),
+    alt: z.string().min(1),
+    caption: z.string().optional(),
+  }),
   z.object({ type: z.literal('list'), items: z.array(z.string().min(1)).min(1) }),
 ]);
 
@@ -562,4 +567,3 @@ export type CustomPageData = z.infer<typeof CustomPageSchema>;
 export type CustomSection = z.infer<typeof CustomSectionSchema>;
 export type HomePageData = z.infer<typeof HomePageSchema>;
 export type HomeBlock = z.infer<typeof HomeBlockSchema>;
-

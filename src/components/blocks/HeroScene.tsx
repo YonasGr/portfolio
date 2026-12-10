@@ -43,6 +43,15 @@ export function HeroScene({ rootId }: { rootId: string }) {
           end: 'top top',
           scrub: true,
           invalidateOnRefresh: true,
+          // Once the curtain fully covers the hero it must disappear: a sticky element stays
+          // stuck for the rest of the page, so it would otherwise show through every section
+          // below that has no opaque background (and its buttons would remain focusable).
+          onUpdate: (self) => {
+            hero.style.visibility = self.progress >= 1 ? 'hidden' : '';
+          },
+          onRefresh: (self) => {
+            hero.style.visibility = self.progress >= 1 ? 'hidden' : '';
+          },
         },
       });
 
@@ -59,6 +68,7 @@ export function HeroScene({ rootId }: { rootId: string }) {
       ctx.revert();
       hero.style.removeProperty('position');
       hero.style.removeProperty('top');
+      hero.style.removeProperty('visibility');
       next.style.removeProperty('position');
       next.style.removeProperty('z-index');
       next.style.removeProperty('background-color');

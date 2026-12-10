@@ -54,7 +54,8 @@ export function Header({ site, allowThemeToggle = true }: HeaderProps) {
           <span
             aria-hidden="true"
             className="absolute left-0 right-0 bottom-0 h-px origin-left bg-[var(--theme-ink)]/70"
-            style={{ transform: 'scaleX(var(--page-progress, 0))' }}
+            data-page-progress="x"
+            style={{ transform: 'scaleX(0)' }}
           />
         )}
         <div className="max-w-[90rem] mx-auto flex items-center justify-between gap-4">
@@ -72,7 +73,8 @@ export function Header({ site, allowThemeToggle = true }: HeaderProps) {
             <span
               aria-hidden="true"
               className={cn(
-                'font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[var(--theme-ink)]/55 transition-opacity duration-300 truncate',
+                // Only where there is room: the compact (mobile) header and wide desktops, never the tight tablet nav.
+                'hidden min-[380px]:max-md:block xl:block font-mono text-[10px] font-bold uppercase tracking-[0.1em] md:tracking-[0.22em] text-[var(--theme-ink)]/55 transition-opacity duration-300 truncate',
                 activeChapter ? 'opacity-100' : 'opacity-0'
               )}
             >

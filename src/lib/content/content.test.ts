@@ -10,21 +10,33 @@ import { resolveTechIcon } from '../tech-icons';
 describe('JSON Content Architecture', () => {
   it('validates all production content JSON files without errors', async () => {
     const loaders = createContentLoaders(path.join(process.cwd(), 'content'));
-    const [site, theme, home, services, experience, about, contact, now, experiments, projects, writing, pages] =
-      await Promise.all([
-        loaders.getSiteConfig(),
-        loaders.getThemeConfig(),
-        loaders.getHomePage(),
-        loaders.getServices(),
-        loaders.getExperience(),
-        loaders.getAbout(),
-        loaders.getContact(),
-        loaders.getNow(),
-        loaders.getExperiments(),
-        loaders.getProjects(),
-        loaders.getWritingList(),
-        loaders.getCustomPages(),
-      ]);
+    const [
+      site,
+      theme,
+      home,
+      services,
+      experience,
+      about,
+      contact,
+      now,
+      experiments,
+      projects,
+      writing,
+      pages,
+    ] = await Promise.all([
+      loaders.getSiteConfig(),
+      loaders.getThemeConfig(),
+      loaders.getHomePage(),
+      loaders.getServices(),
+      loaders.getExperience(),
+      loaders.getAbout(),
+      loaders.getContact(),
+      loaders.getNow(),
+      loaders.getExperiments(),
+      loaders.getProjects(),
+      loaders.getWritingList(),
+      loaders.getCustomPages(),
+    ]);
 
     expect(site.identity.fullName).toBe('Yonas Girma');
     expect(theme.light.background).toBe('#f5f4f0');
@@ -101,7 +113,9 @@ describe('JSON Content Architecture', () => {
     try {
       const badFile = path.join(tmpDir, 'bad-project.json');
       await fs.writeFile(badFile, JSON.stringify({ slug: 'missing-fields' }));
-      await expect(readValidatedJson(badFile, ProjectSchema)).rejects.toThrow(/Schema validation failed/);
+      await expect(readValidatedJson(badFile, ProjectSchema)).rejects.toThrow(
+        /Schema validation failed/
+      );
     } finally {
       await fs.rm(tmpDir, { recursive: true, force: true });
     }
@@ -136,14 +150,20 @@ describe('JSON Content Architecture', () => {
     if (foundations && foundations.type === 'foundations') {
       for (const tool of foundations.ecosystem.tools) {
         const icon = resolveTechIcon(tool.icon);
-        expect(icon, `Missing SVG icon for ecosystem tool: ${tool.name} (${tool.icon})`).not.toBeNull();
+        expect(
+          icon,
+          `Missing SVG icon for ecosystem tool: ${tool.name} (${tool.icon})`
+        ).not.toBeNull();
       }
     }
 
     for (const category of about.techCategories) {
       for (const skill of category.skills) {
         const icon = resolveTechIcon(skill.icon);
-        expect(icon, `Missing SVG icon for about skill: ${skill.name} (${skill.icon})`).not.toBeNull();
+        expect(
+          icon,
+          `Missing SVG icon for about skill: ${skill.name} (${skill.icon})`
+        ).not.toBeNull();
       }
     }
   });
@@ -169,4 +189,3 @@ describe('JSON Content Architecture', () => {
     expect(anchorOrder).toEqual(pageOrder);
   });
 });
-
