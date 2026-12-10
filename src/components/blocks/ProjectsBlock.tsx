@@ -1,11 +1,10 @@
 'use client';
 
-import { useEffect, useRef, useState, ViewTransition } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore, ViewTransition } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight, Globe, Play } from 'lucide-react';
 import type { ProjectData } from '@/lib/content/schemas';
 import { BrandIcon } from '@/components/ui/BrandIcon';
@@ -13,10 +12,20 @@ import { Reveal } from '@/components/ui/Reveal';
 import { ProjectPreviewPlate } from '@/components/blocks/ProjectPreviewPlate';
 import GlareHover from '@/components/react-bits/GlareHover';
 import Magnet from '@/components/react-bits/Magnet';
-import { scrollToElement, useExperience } from '@/components/providers/ExperienceProvider';
+import { useExperience } from '@/components/providers/ExperienceProvider';
+import { computeDeckSlot } from '@/components/blocks/projects-deck';
 import { cn } from '@/lib/utils';
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+gsap.registerPlugin(useGSAP);
+
+const desktopQuery = '(min-width: 1024px)';
+const subscribeDesktop = (onChange: () => void) => {
+  const media = window.matchMedia(desktopQuery);
+  media.addEventListener('change', onChange);
+  return () => media.removeEventListener('change', onChange);
+};
+const getDesktopSnapshot = () => window.matchMedia(desktopQuery).matches;
+const getDesktopServerSnapshot = () => false;
 
 interface ProjectsBlockProps {
   id?: string;
@@ -33,12 +42,10 @@ function ProjectPlate({
   project,
   index,
   total,
-  lead,
 }: {
   project: ProjectData;
   index: number;
   total: number;
-  lead: boolean;
 }) {
   const [activeThumb, setActiveThumb] = useState(0);
   const visibleStack = project.stack.slice(0, 4);
@@ -51,15 +58,10 @@ function ProjectPlate({
     <article
       id={`project-${project.slug}`}
       data-plate
-      className="group flex h-full flex-col rounded-[2rem] border border-white/10 bg-white/[0.03] p-4 sm:p-6"
+      className="group flex h-full flex-col rounded-[2rem] border border-white/12 bg-[#161616] p-4 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.85)] sm:p-6"
     >
       {/* Media frame */}
-      <div
-        className={cn(
-          'relative h-52 sm:h-64 rounded-2xl bg-[var(--theme-media-dark)] border border-white/8 overflow-hidden',
-          lead ? 'lg:h-[27rem]' : 'lg:h-[22rem]'
-        )}
-      >
+      <div className="relative h-52 sm:h-64 lg:h-[24rem] rounded-2xl bg-[var(--theme-media-dark)] border border-white/8 overflow-hidden">
         {project.hasVideo && (
           <span className="absolute top-3 left-3 z-20 inline-flex items-center gap-1 rounded-full bg-black/75 backdrop-blur-sm border border-white/15 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.18em] text-white">
             <Play className="w-2.5 h-2.5 fill-current" />
@@ -143,14 +145,7 @@ function ProjectPlate({
           <div className="space-y-1.5">
             <div className="flex items-start justify-between gap-3">
               <ViewTransition name={`project-title-${project.slug}`}>
-                <h3
-                  className={cn(
-                    'font-display font-black italic uppercase tracking-tight text-white',
-                    lead
-                      ? 'text-2xl lg:text-4xl leading-[1.02]'
-                      : 'text-xl lg:text-3xl leading-[1.04]'
-                  )}
-                >
+                <h3 className="font-display text-xl lg:text-3xl leading-[1.04] font-black italic uppercase tracking-tight text-white">
                   {project.title}
                 </h3>
               </ViewTransition>
@@ -235,38 +230,32 @@ export function ProjectsBlock({
   subtitle,
   projects,
 }: ProjectsBlockProps) {
-  const { scenes } = useExperience();
+  const { enabled } = useExperience();
+  const isDesktop = useSyncExternalStore(
+    subscribeDesktop,
+    getDesktopSnapshot,
+    getDesktopServerSnapshot
+  );
   const section = useRef<HTMLElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
+  const prevActiveRef = useRef(0);
 
-  // Which project is "current": desktop = plate crossing the middle band of the
-  // viewport; mobile/tablet carousel = plate nearest the scroller's centre.
+  const safeActive = projects.length > 0 ? Math.min(active, projects.length - 1) : 0;
+
+  // Mobile/tablet carousel: track plate nearest the scroller's centre.
   useEffect(() => {
     const el = track.current;
-    if (!el) return;
-    const plates = Array.from(el.querySelectorAll<HTMLElement>('[data-plate]'));
-    const desktop = window.matchMedia('(min-width: 1024px)');
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (!desktop.matches) return;
-        for (const entry of entries) {
-          if (entry.isIntersecting) setActive(plates.indexOf(entry.target as HTMLElement));
-        }
-      },
-      { rootMargin: '-45% 0px -45% 0px' }
-    );
-    plates.forEach((plate) => observer.observe(plate));
+    if (!el || projects.length === 0) return;
+    const cards = Array.from(el.querySelectorAll<HTMLElement>('[data-deck-card]'));
 
     const onScroll = () => {
-      if (desktop.matches) return;
+      if (window.matchMedia(desktopQuery).matches) return;
       const center = el.scrollLeft + el.clientWidth / 2;
       let best = 0;
       let bestDistance = Infinity;
-      plates.forEach((plate, i) => {
-        const wrapper = plate.parentElement as HTMLElement;
-        const distance = Math.abs(wrapper.offsetLeft + wrapper.offsetWidth / 2 - center);
+      cards.forEach((card, i) => {
+        const distance = Math.abs(card.offsetLeft + card.offsetWidth / 2 - center);
         if (distance < bestDistance) {
           bestDistance = distance;
           best = i;
@@ -274,49 +263,94 @@ export function ProjectsBlock({
       });
       setActive(best);
     };
-    el.addEventListener('scroll', onScroll, { passive: true });
 
-    return () => {
-      observer.disconnect();
-      el.removeEventListener('scroll', onScroll);
-    };
+    el.addEventListener('scroll', onScroll, { passive: true });
+    return () => el.removeEventListener('scroll', onScroll);
   }, [projects.length]);
 
-  // Desktop scene: each project's media drifts gently against the scroll.
+  // Desktop Offset Card Deck: GSAP shuffle when active changes; instant snap when motion is off.
   useGSAP(
     () => {
-      if (!scenes) return;
-      gsap.utils.toArray<HTMLElement>('[data-plate]').forEach((plate) => {
-        const media = plate.querySelector<HTMLElement>('[data-plate-media]');
-        if (!media) return;
-        gsap.fromTo(
-          media,
-          { yPercent: -4, scale: 1.07 },
-          {
-            yPercent: 4,
-            scale: 1,
-            ease: 'none',
-            scrollTrigger: { trigger: plate, start: 'top bottom', end: 'bottom top', scrub: true },
+      const container = track.current;
+      if (!container || projects.length === 0) return;
+
+      const mm = gsap.matchMedia();
+      mm.add(desktopQuery, () => {
+        const cards = gsap.utils.toArray<HTMLElement>('[data-deck-card]', container);
+        const prevActive = prevActiveRef.current;
+        const isTransition = prevActive !== safeActive && enabled;
+
+        cards.forEach((card, idx) => {
+          const slot = computeDeckSlot(idx, safeActive, projects.length);
+
+          if (!isTransition) {
+            gsap.set(card, {
+              x: slot.x,
+              y: slot.y,
+              scale: slot.scale,
+              rotation: slot.rotation,
+              opacity: slot.opacity,
+              zIndex: slot.zIndex,
+              transformOrigin: 'center center',
+            });
+            return;
           }
-        );
+
+          if (idx === prevActive) {
+            const tl = gsap.timeline();
+            tl.to(card, {
+              x: -32,
+              y: 14,
+              rotation: -2.2,
+              scale: 0.97,
+              duration: 0.18,
+              ease: 'power2.in',
+              overwrite: 'auto',
+            })
+              .set(card, { zIndex: slot.zIndex })
+              .to(card, {
+                x: slot.x,
+                y: slot.y,
+                rotation: slot.rotation,
+                scale: slot.scale,
+                opacity: slot.opacity,
+                duration: 0.4,
+                ease: 'power3.out',
+              });
+          } else {
+            gsap.to(card, {
+              x: slot.x,
+              y: slot.y,
+              scale: slot.scale,
+              rotation: slot.rotation,
+              opacity: slot.opacity,
+              zIndex: slot.zIndex,
+              duration: 0.5,
+              ease: 'power3.out',
+              overwrite: 'auto',
+            });
+          }
+        });
+
+        prevActiveRef.current = safeActive;
       });
+
+      return () => mm.revert();
     },
-    { scope: section, dependencies: [scenes, projects.length], revertOnUpdate: true }
+    { scope: section, dependencies: [safeActive, enabled, projects.length] }
   );
 
   const goTo = (index: number) => {
+    if (index < 0 || index >= projects.length) return;
+    setActive(index);
     const el = track.current;
-    const plate = el?.querySelectorAll<HTMLElement>('[data-plate]')[index];
-    if (!el || !plate) return;
-    if (window.matchMedia('(min-width: 1024px)').matches) {
-      scrollToElement(plate, -112);
-    } else {
-      const wrapper = plate.parentElement as HTMLElement;
-      el.scrollTo({
-        left: wrapper.offsetLeft - (el.clientWidth - wrapper.offsetWidth) / 2,
-        behavior: 'smooth',
-      });
-    }
+    if (!el || window.matchMedia(desktopQuery).matches) return;
+    const card = el.querySelectorAll<HTMLElement>('[data-deck-card]')[index];
+    if (!card) return;
+    el.scrollTo({
+      left: card.offsetLeft - (el.clientWidth - card.offsetWidth) / 2,
+      behavior: enabled ? 'smooth' : 'auto',
+    });
   };
 
   return (
@@ -348,9 +382,9 @@ export function ProjectsBlock({
           </Reveal>
 
           <nav aria-label="Projects index" className="hidden lg:block">
-            <ol className="border-t border-white/10">
+            <ol className="border-t border-white/10 lg:max-h-[calc(100vh-24rem)] lg:overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {projects.map((project, i) => {
-                const current = i === active;
+                const current = i === safeActive;
                 return (
                   <li key={project.slug} className="border-b border-white/10">
                     <button
@@ -385,48 +419,81 @@ export function ProjectsBlock({
           </nav>
         </div>
 
-        {/* Plates: vertical stack on desktop, snap carousel below */}
+        {/* Offset Card Deck on desktop, horizontal snap carousel below */}
         <div className="min-w-0">
-          <div
-            ref={track}
-            className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6 md:-mx-12 md:px-12 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:mx-0 lg:block lg:space-y-10 lg:overflow-visible lg:px-0 lg:pb-0 lg:snap-none"
-          >
-            {projects.map((project, idx) => (
-              <Reveal
-                key={project.slug}
-                className="w-[88%] shrink-0 snap-center sm:w-[70%] md:w-[58%] lg:w-auto"
+          {projects.length > 0 && (
+            <Reveal>
+              <div
+                ref={track}
+                className={cn(
+                  '-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6 md:-mx-12 md:px-12 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:mx-0 lg:grid lg:grid-cols-1 lg:gap-0 lg:overflow-visible lg:px-0 lg:pb-0 lg:snap-none',
+                  projects.length > 1 && 'lg:pt-10 lg:pr-10 xl:pt-12 xl:pr-12'
+                )}
               >
-                <ProjectPlate
-                  project={project}
-                  index={idx}
-                  total={projects.length}
-                  lead={idx === 0}
-                />
-              </Reveal>
-            ))}
-          </div>
+                {projects.map((project, idx) => {
+                  const slot = computeDeckSlot(idx, safeActive, projects.length);
+                  const isBuriedDesktop = isDesktop && !slot.isFront;
+                  const canClickPeek = !slot.isFront && slot.visible;
+
+                  return (
+                    <div
+                      key={project.slug}
+                      data-deck-card
+                      aria-hidden={isBuriedDesktop ? true : undefined}
+                      className={cn(
+                        'relative w-[88%] shrink-0 snap-center sm:w-[70%] md:w-[58%] lg:col-start-1 lg:row-start-1 lg:w-full',
+                        !slot.visible && 'lg:pointer-events-none'
+                      )}
+                    >
+                      <div
+                        inert={isBuriedDesktop ? true : undefined}
+                        className="h-full"
+                      >
+                        <ProjectPlate
+                          project={project}
+                          index={idx}
+                          total={projects.length}
+                        />
+                      </div>
+
+                      {canClickPeek && (
+                        <button
+                          type="button"
+                          onClick={() => goTo(idx)}
+                          aria-label={`Show ${project.title}`}
+                          className="hidden lg:block absolute inset-0 z-30 cursor-pointer rounded-[2rem] transition-colors hover:border hover:border-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]"
+                        />
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </Reveal>
+          )}
 
           {/* Carousel position (hidden on desktop, where the index does this job) */}
-          <div className="mt-4 flex items-center justify-between lg:hidden">
-            <p className="font-mono text-[11px] font-bold tracking-[0.22em] text-white/60">
-              {pad(active + 1)} / {pad(projects.length)}
-            </p>
-            <div className="flex items-center gap-2">
-              {projects.map((project, i) => (
-                <button
-                  key={project.slug}
-                  type="button"
-                  onClick={() => goTo(i)}
-                  aria-label={`Show ${project.title}`}
-                  aria-current={i === active ? 'true' : undefined}
-                  className={cn(
-                    'h-1.5 rounded-full transition-all duration-300',
-                    i === active ? 'w-6 bg-white' : 'w-1.5 bg-white/30'
-                  )}
-                />
-              ))}
+          {projects.length > 1 && (
+            <div className="mt-4 flex items-center justify-between gap-4 lg:hidden">
+              <p className="font-mono text-[11px] font-bold tracking-[0.22em] text-white/60 shrink-0">
+                {pad(safeActive + 1)} / {pad(projects.length)}
+              </p>
+              <div className="flex flex-wrap items-center justify-end gap-2">
+                {projects.map((project, i) => (
+                  <button
+                    key={project.slug}
+                    type="button"
+                    onClick={() => goTo(i)}
+                    aria-label={`Show ${project.title}`}
+                    aria-current={i === safeActive ? 'true' : undefined}
+                    className={cn(
+                      'h-1.5 rounded-full transition-all duration-300',
+                      i === safeActive ? 'w-6 bg-white' : 'w-1.5 bg-white/30'
+                    )}
+                  />
+                ))}
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </div>
     </section>
