@@ -19,7 +19,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = await getWritingBySlug(slug);
   if (!post) return { title: 'Note Not Found' };
-  return { title: post.title, description: post.subtitle };
+  return {
+    title: post.title,
+    description: post.subtitle,
+    alternates: { canonical: `/writing/${post.slug}` },
+  };
 }
 
 function renderWritingBlock(block: WritingBlock, idx: number) {

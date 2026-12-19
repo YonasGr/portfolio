@@ -52,6 +52,14 @@ export async function generateMetadata(): Promise<Metadata> {
       description: site.seo.description,
       type: 'website',
       url: site.seo.siteUrl,
+      siteName: site.identity.fullName,
+      images: ['/opengraph-image'],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: site.seo.title,
+      description: site.seo.description,
+      images: ['/opengraph-image'],
     },
   };
 }

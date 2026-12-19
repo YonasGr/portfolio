@@ -10,6 +10,9 @@ import { SectionIndex } from '@/components/about/SectionIndex';
 
 export const metadata: Metadata = {
   title: 'About',
+  description:
+    'Learn about Yonas Girma, a software engineer and full-stack developer based in Addis Ababa, Ethiopia, and explore his experience, education, and technical work.',
+  alternates: { canonical: '/about' },
 };
 
 export default async function AboutPage() {

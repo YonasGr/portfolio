@@ -14,10 +14,10 @@
     "logoUrl": "/media/y-logo.png"
   },
   "seo": {
-    "title": "Yonas Girma — Full-Stack & Creative Developer",
+    "title": "Yonas Girma | Software Engineer & Developer",
     "titleTemplate": "%s — Yonas Girma",
-    "description": "Personal portfolio and engineering journal of Yonas Girma—architecting resilient distributed backends, offline-first mobile apps, and tactile web experiences.",
-    "siteUrl": "https://yonasgr.dev",
+    "description": "Yonas Girma is a software engineer and full-stack developer in Addis Ababa, Ethiopia. Explore his React Native, TypeScript, Next.js, and backend projects.",
+    "siteUrl": "https://yonasgr.me",
     "keywords": [
       "Yonas Girma",
       "Full-Stack Engineer",
